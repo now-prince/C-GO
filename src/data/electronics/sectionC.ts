@@ -14,7 +14,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'Limitation: S=1, R=1 produces an indeterminate/invalid state.',
     ],
     analogy:
-      'An SR flip-flop is like a light switch with separate ON (Set) and OFF (Reset) buttons—pressing both at once creates a conflict.',
+      'An SR flip-flop is like a fan with separate ON and OFF buttons—pressing both at the same time confuses it.',
     diagramIds: ['flip-flop-sr'],
   },
   {
@@ -30,7 +30,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'Solved by using Edge Triggering or a Master–Slave JK flip-flop.',
     ],
     analogy:
-      'Race-around is like holding down a push-button toggle switch that flips faster than your finger can lift—you never know if it ends up ON or OFF.',
+      'Race-around is like holding down a button that keeps flipping a light ON and OFF so fast that you cannot tell which state it will stop in.',
     diagramIds: ['flip-flop-jk-d-t'],
   },
   {
@@ -46,7 +46,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'T Flip-Flop with T=1 acts as a divide-by-2 frequency divider.',
     ],
     analogy:
-      'A D flip-flop is like a camera shutter that captures exactly what is in front of it at the instant of the click, while a T flip-flop is like a ballpoint pen clicker that alternates between out and in.',
+      'A D flip-flop is like a photo that saves exactly what you see at the moment you click, while a T flip-flop is like a pen button that clicks out and back in each time.',
     diagramIds: ['flip-flop-jk-d-t'],
   },
   {
@@ -61,7 +61,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'Master–Slave isolates input from output so toggling happens at most once per clock period.',
     ],
     analogy:
-      'A Master–Slave flip-flop works like an airlock with two doors: the outer door closes completely before the inner door opens, so nothing rushes straight through.',
+      'A Master–Slave flip-flop is like a bank double door where the first door closes before the second door opens, so nobody rushes straight through.',
   },
   {
     id: 'shift-registers',
@@ -77,7 +77,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'PIPO: loads and reads all n bits in a single clock pulse.',
     ],
     analogy:
-      'A shift register is like a bucket brigade where each person holds one bucket and passes it one step down the line on every whistle blow.',
+      'A shift register is like students standing in a line passing a notebook from one person to the next on each bell.',
     diagramIds: ['shift-registers'],
   },
   {
@@ -94,7 +94,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'Applications: Digital clocks, frequency division, event counting, and program counters.',
     ],
     analogy:
-      'A ripple counter is like dominoes falling one after another, whereas a synchronous counter is like a marching band turning together on a single drumbeat.',
+      'A ripple counter is like dominoes falling one by one, while a synchronous counter is like soldiers turning together on one whistle.',
     diagramIds: ['counters-ripple-sync'],
   },
   {
@@ -111,7 +111,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'Full Subtractor: D = A ⊕ B ⊕ Bin, Bout = A\'B + A\'Bin + BBin.',
     ],
     analogy:
-      'A Half Adder is like adding single-digit numbers without a carry-in column, while a Full Adder includes the carry carried over from the previous column.',
+      'A Half Adder is like adding two single digits with no carry from before, while a Full Adder also adds the carry from the previous column.',
     diagramIds: ['half-full-adder', 'half-full-subtractor'],
   },
   {
@@ -128,7 +128,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
       'Encoder: 2ⁿ → n compression; Decoder: n → 2ⁿ expansion.',
     ],
     analogy:
-      'A Multiplexer is a railway track merge directing one of four incoming trains onto a single main line, while a Demultiplexer is the track splitter at the destination.',
+      'A Multiplexer is like choosing one TV channel out of four to watch on one screen, while a Demultiplexer sends one call to one chosen phone out of four.',
     diagramIds: ['mux-demux', 'encoder-decoder'],
     extraQuestions: [
       {

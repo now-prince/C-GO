@@ -15,7 +15,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Applications: Half-wave and full-wave rectifiers, clippers, clampers, and protection circuits.',
     ],
     analogy:
-      'A PN junction diode works like a one-way turnstile at a metro station that lets people pass forward after a small push but blocks anyone trying to walk backward.',
+      'A diode is like a one-way door at a shop that opens when you push forward but stays locked if you push from the other side.',
     diagramIds: ['pn-diode-vi'],
   },
   {
@@ -32,7 +32,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Applications: Voltage regulator, over-voltage protection, and waveform clipping.',
     ],
     analogy:
-      'A Zener diode acts like an overflow valve on a water tank that stays shut during normal pressure and opens smoothly to hold the water level constant when pressure rises.',
+      'A Zener diode is like an overflow pipe in a water tank that keeps the water at one steady height even when extra water pours in.',
     diagramIds: ['zener-diode'],
     numericalExamples: [
       {
@@ -71,7 +71,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Applications: Power indicators, 7-segment displays, optical fiber communication, and TV remotes.',
     ],
     analogy:
-      'An LED is like a glowing toll booth that lights up a bulb every time a car crosses from one side to the other in the allowed direction.',
+      'An LED is like a tiny doorbell light that glows whenever electricity flows through it in the right direction.',
     diagramIds: ['led-circuit'],
     numericalExamples: [
       {
@@ -100,7 +100,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Cutoff (both reverse) = Switch OFF; Saturation (both forward) = Switch ON.',
     ],
     analogy:
-      'A BJT is like a tap valve where a small twist of your fingers on the handle (base current) controls a strong gush of water through the main pipe (collector current).',
+      'A BJT is like a water tap where a tiny turn of your fingers lets a strong stream of water flow out.',
     diagramIds: ['bjt-types'],
     numericalExamples: [
       {
@@ -129,7 +129,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'MOSFETs form the backbone of modern microprocessors and memory chips (CMOS).',
     ],
     analogy:
-      'An FET is like pinching a garden hose from the outside: your hand (Gate voltage) narrows or widens the water path without any water touching your hand.',
+      'An FET is like squeezing a garden hose from the outside to control the water flow without touching the water.',
     diagramIds: ['fet-mosfet'],
   },
   {
@@ -145,7 +145,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Real-world physical quantities are analog; computers process digital data via ADC/DAC.',
     ],
     analogy:
-      'An analog signal is like a smooth ramp where you can stand at any height, while a digital signal is like a staircase where you can only stand on fixed steps.',
+      'An analog signal is like a smooth ramp with every height in between, while a digital signal is like stairs with fixed steps.',
     diagramIds: ['analog-digital'],
   },
   {
@@ -161,7 +161,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Aliasing occurs when fs < 2 · fmax and is prevented using an anti-aliasing low-pass filter.',
     ],
     analogy:
-      'Sampling is like taking snapshots of a spinning fan: if you snap photos fast enough, you see its true rotation, but if you snap too slowly, the blades appear to spin backward.',
+      'Sampling is like taking photos of a moving car—if you take enough photos quickly, you can tell where it went.',
     diagramIds: ['sampling-theorem'],
     numericalExamples: [
       {
@@ -190,7 +190,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
       'Parity bit (Even/Odd): adds 1 extra bit so total 1s are even (even parity) or odd (odd parity) for single-bit error detection.',
     ],
     analogy:
-      'Number bases are like measuring the same distance in inches, feet, or meters—the quantity stays identical, only the grouping unit changes.',
+      'Number systems are like counting the same apples individually or in dozens—the number of apples stays the same, only the group size changes.',
     numericalExamples: [
       {
         question: 'Convert (57)₁₀ into Binary and Octal.',

@@ -14,7 +14,7 @@ export const SECTION_B_TOPICS: ElectronicsTopic[] = [
       'Arithmetic / comparison gates: XOR (inequality detector) and XNOR (equality detector).',
     ],
     analogy:
-      'An AND gate is like two switches in series where both must be ON to light a bulb, whereas an OR gate is two switches in parallel where either switch turns the bulb ON.',
+      'An AND gate is like needing both your key and a password to open a locker, while an OR gate is like opening the door with either a key or a card.',
     diagramIds: ['logic-gates-basic', 'logic-gates-universal-xor'],
   },
   {
@@ -31,7 +31,7 @@ export const SECTION_B_TOPICS: ElectronicsTopic[] = [
       'NOR follows the exact dual pattern for NOT, OR, and AND.',
     ],
     analogy:
-      'Universal gates are like standard 2×2 LEGO bricks—even though there is only one brick shape, you can snap them together to build any structure.',
+      'Universal gates are like plain building blocks—using just that one shape, you can build any toy house or tower.',
     diagramIds: ['universal-nand-nor'],
   },
   {
@@ -51,7 +51,7 @@ export const SECTION_B_TOPICS: ElectronicsTopic[] = [
       'Absorption: A + AB = A,  and  A(A + B) = A',
     ],
     analogy:
-      'Boolean simplification is like editing a long, wordy sentence down to a crisp three-word instruction that still means the exact same thing.',
+      'Simplifying Boolean rules is like shortening a long shopping list by removing repeated items so you finish faster.',
     numericalExamples: [
       {
         question: 'Prove the Absorption Law: A + AB = A.',
@@ -97,7 +97,7 @@ export const SECTION_B_TOPICS: ElectronicsTopic[] = [
       'Essential for converting SOP/POS expressions into NAND-only or NOR-only logic.',
     ],
     analogy:
-      'Saying "neither tea nor coffee is available" is identical to saying "tea is not available AND coffee is not available."',
+      'Saying "I want neither tea nor coffee" means the exact same thing as "no tea AND no coffee."',
     numericalExamples: [
       {
         question: 'Apply De Morgan’s theorem to simplify Y = ((A + B\') · C)\'.',
@@ -124,7 +124,7 @@ export const SECTION_B_TOPICS: ElectronicsTopic[] = [
       'Don’t Care (X): invalid/unused input combinations included in a group only if they enlarge it.',
     ],
     analogy:
-      'A K-Map is like seating guests on a wrap-around grid so neighbors who share the same preference can be merged into one big table order.',
+      'A K-Map is like grouping friends sitting next to each other at a table so they can share one big pizza order instead of ordering separately.',
     diagramIds: ['kmap-2-3-4'],
     numericalExamples: [
       {

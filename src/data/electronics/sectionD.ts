@@ -14,7 +14,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'R–2R Ladder is preferred over Weighted Resistor DAC because it needs only two resistor values.',
     ],
     analogy:
-      'A DAC is like a set of calibrated weights (8g, 4g, 2g, 1g) placed on a balance scale—combining them produces any smooth total weight.',
+      'A DAC is like turning digital music numbers back into real sound coming out of your speaker.',
     diagramIds: ['dac-weighted-r2r'],
     numericalExamples: [
       {
@@ -53,7 +53,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Dual-Slope ADC: slower but highly noise-immune (used in digital multimeters).',
     ],
     analogy:
-      'A Flash ADC is like checking someone’s height against 7 height marks all at once, while a SAR ADC is like guessing a number between 1 and 100 by repeatedly asking "higher or lower?"',
+      'A Flash ADC checks someone’s height against a wall chart all at once, while a SAR ADC guesses a number by asking "higher or lower?" step by step.',
     diagramIds: ['adc-flash-sar'],
   },
   {
@@ -71,7 +71,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Figure of Merit (Speed-Power Product) = Propagation Delay × Power Dissipation (smaller is better).',
     ],
     analogy:
-      'Fan-out is like how many extension lamps you can plug into one wall socket before the voltage sags and dims them.',
+      'Fan-out is like how many plugs you can connect to one power strip before it gets overloaded.',
   },
   {
     id: 'semiconductor-memory',
@@ -86,7 +86,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'SRAM (flip-flop cells): faster, costlier, no refresh needed; DRAM (capacitor cells): denser, cheaper, needs refresh.',
     ],
     analogy:
-      'Address selection logic works like a hotel receptionist reading your room number (address) and unlocking only that specific door (word line).',
+      'Address selection is like a hotel clerk reading your room number and handing you the key to only that room.',
     diagramIds: ['memory-hierarchy'],
     numericalExamples: [
       {
@@ -113,7 +113,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'EEPROM / Flash: Electrically erasable and reprogrammable without removing from circuit.',
     ],
     analogy:
-      'ROM is a printed book, PROM is filling out a form in permanent ink, EPROM is a whiteboard erased under a UV lamp, and EEPROM is a tablet where you edit single words anytime.',
+      'ROM is a printed book, PROM is writing in pen, EPROM is a board you wipe clean in sunlight, and EEPROM is a notebook you can erase and rewrite anytime.',
   },
   {
     id: 'keyboard-interfacing',
@@ -128,7 +128,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Other common input devices: Mouse (optical/rotary encoder), Scanner (CCD/CIS), and Light Pen.',
     ],
     analogy:
-      'A matrix keyboard is like a chessboard coordinate system—pressing a square connects one row and one column to reveal its exact address.',
+      'A keyboard grid is like a bingo card where pressing one box tells the computer its exact row and column.',
   },
   {
     id: 'seven-segment-display',
@@ -142,7 +142,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Multiplexing saves microcontroller pins, hardware cost, and average current.',
     ],
     analogy:
-      'A multiplexed display works like a sparkler spun quickly in the dark—even though only one spot glows at a time, your eye sees a complete, steady circle.',
+      'A multiplexed display flashes digits one by one so fast that your eyes see all of them glowing together.',
     diagramIds: ['7-segment-mux'],
   },
   {
@@ -158,7 +158,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Replaced in modern systems by flat, low-power LCD/OLED panels.',
     ],
     analogy:
-      'A CRT works like painting with a fast flashlight beam across glow-in-the-dark wallpaper so quickly that the entire picture stays lit.',
+      'A CRT screen works like moving a tiny glowing dot across a dark wall so fast that your eyes see a full picture.',
     diagramIds: ['crt-display'],
   },
   {
@@ -174,7 +174,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Speed is measured in CPS (characters/sec) or PPM (pages/min); quality in DPI (dots/inch).',
     ],
     analogy:
-      'An impact printer is like a typewriter hitting ribbon onto paper, whereas a laser printer is like a photocopier baking dry ink onto the page.',
+      'An impact printer stamps letters onto paper like a typewriter, while a non-impact printer sprays ink or toner quietly without touching the paper.',
   },
   {
     id: 'parallel-serial-interfaces',
@@ -189,7 +189,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
       'Serial modes: Asynchronous (start/stop bits, e.g., UART) vs Synchronous (shared clock line, e.g., SPI).',
     ],
     analogy:
-      'Parallel communication is an 8-lane highway where 8 cars arrive side-by-side over a short bridge, while serial is a fast single-lane bullet train track built for long cross-country trips.',
+      'Parallel transfer is like 8 friends walking side by side through a wide gate, while serial transfer is like walking single file through a narrow door.',
     diagramIds: ['parallel-serial'],
   },
 ];
