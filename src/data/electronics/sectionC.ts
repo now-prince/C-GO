@@ -6,6 +6,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-c',
     order: 14,
     title: 'SR Flip-Flop',
+    isImportant: true,
     explanation:
       'A flip-flop is a 1-bit sequential memory element (bistable multivibrator) with two stable states (0 and 1) and two complementary outputs, Q and Q\'. The SR (Set–Reset) flip-flop has two control inputs, S (Set) and R (Reset), plus a clock (CLK) input.\n\nWhen CLK is active: S=1, R=0 sets Q=1; S=0, R=1 resets Q=0; S=0, R=0 holds the previous state; and S=1, R=1 is invalid/forbidden because it forces both Q and Q\' to the same state, making the next state unpredictable.',
     keyPoints: [
@@ -22,6 +23,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-c',
     order: 15,
     title: 'JK Flip-Flop and Race-Around Condition',
+    isImportant: true,
     explanation:
       'The JK flip-flop improves on the SR flip-flop by eliminating the invalid state. Its inputs J (like Set) and K (like Reset) behave identically to S and R for 00, 01, and 10, while J=1, K=1 causes the output to toggle (Q(n+1) = Q(n)\').\n\nIn a level-triggered JK flip-flop, when J=1, K=1 and the clock pulse width (tp) is longer than the propagation delay (tpd), the output toggles continuously back and forth during a single clock pulse. This instability is called the Race-Around Condition, leaving the final output unpredictable when the clock goes LOW.',
     keyPoints: [
@@ -38,6 +40,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-c',
     order: 16,
     title: 'D and T Flip-Flops',
+    isImportant: true,
     explanation:
       'The D (Data or Delay) flip-flop has a single data input D connected to S and its complement D\' connected to R. Whatever bit is present at D appears at Q on the active clock edge (Q(n+1) = D), making it ideal for registers and data storage.\n\nThe T (Toggle) flip-flop ties J and K together into one input T. When T=0, Q holds its value; when T=1, Q toggles on every clock pulse (Q(n+1) = Qn ⊕ T). Because it divides input frequency by 2, the T flip-flop is the core building block of binary counters.',
     keyPoints: [
@@ -68,6 +71,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-c',
     order: 18,
     title: 'Shift Registers (SISO, SIPO, PISO, PIPO)',
+    isImportant: true,
     explanation:
       'A shift register is a group of flip-flops (usually D flip-flops) connected in cascade sharing a common clock, used to store and shift binary data one bit per clock pulse. An n-bit register stores n bits.\n\nDepending on how data enters and leaves, there are four modes: SISO (Serial-In Serial-Out, time delay), SIPO (Serial-In Parallel-Out, serial-to-parallel conversion), PISO (Parallel-In Serial-Out, parallel-to-serial conversion), and PIPO (Parallel-In Parallel-Out, fast temporary storage).',
     keyPoints: [
@@ -119,6 +123,7 @@ export const SECTION_C_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-c',
     order: 21,
     title: 'Multiplexers, Demultiplexers, Encoders & Decoders',
+    isImportant: true,
     explanation:
       'A Multiplexer (MUX, data selector) has 2ⁿ data inputs, n select lines, and 1 output—it routes one selected input to the output. A Demultiplexer (DEMUX, data distributor) has 1 input, n select lines, and 2ⁿ outputs—it sends the single input to one selected output line.\n\nAn Encoder converts 2ⁿ active input lines into an n-bit binary code (e.g., 4:2 or 8:3 priority encoder). A Decoder performs the reverse operation, converting an n-bit binary input into 2ⁿ distinct output lines (e.g., 2:4 or 3:8 decoder used in memory address selection).',
     keyPoints: [

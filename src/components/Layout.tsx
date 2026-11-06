@@ -212,6 +212,15 @@ export function Layout({ children }: { children: ReactNode }) {
                             <span className="truncate">
                               {topic.order}. {topic.title}
                             </span>
+                            {topic.isImportant && (
+                              <span
+                                className="ml-auto shrink-0 text-[11px] leading-none text-red-500"
+                                aria-label="Important topic"
+                                title="Teacher-recommended topic"
+                              >
+                                ★
+                              </span>
+                            )}
                           </NavLink>
                         );
                       })}

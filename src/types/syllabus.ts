@@ -48,6 +48,7 @@ export interface ElectronicsTopic {
   sectionId: ElectronicsSectionId;
   order: number;
   title: string;
+  isImportant?: boolean;
   explanation: string;
   keyPoints?: string[];
   analogy: string;

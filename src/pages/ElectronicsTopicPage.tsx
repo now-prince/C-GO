@@ -88,6 +88,15 @@ export function ElectronicsTopicPage() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-[#F5F6F7]">
             {topic.title}
+            {topic.isImportant && (
+              <span
+                className="ml-2 inline-block align-middle text-base leading-none text-red-500"
+                aria-label="Important topic"
+                title="Teacher-recommended topic"
+              >
+                ★
+              </span>
+            )}
           </h1>
         </div>
 

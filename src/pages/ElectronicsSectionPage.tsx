@@ -82,6 +82,15 @@ export function ElectronicsSectionPage() {
                     <h2 className="truncate text-sm font-semibold text-[#F5F6F7] group-hover:text-[#B5F36A]">
                       {topic.title}
                     </h2>
+                    {topic.isImportant && (
+                      <span
+                        className="shrink-0 text-xs leading-none text-red-500"
+                        aria-label="Important topic"
+                        title="Teacher-recommended topic"
+                      >
+                        ★
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

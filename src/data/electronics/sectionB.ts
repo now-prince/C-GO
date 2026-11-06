@@ -115,6 +115,7 @@ export const SECTION_B_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-b',
     order: 13,
     title: 'Karnaugh Map (K-Map) Simplification',
+    isImportant: true,
     explanation:
       'A Karnaugh Map (K-Map) is a graphical grid method for simplifying Boolean expressions without writing lengthy algebraic steps. Cells are arranged in Gray code order (00, 01, 11, 10) so any two adjacent cells—including wrap-around edges—differ by only one variable.\n\nIn Sum of Products (SOP, Σm), place 1s in minterm cells and group adjacent 1s into the largest powers of 2 (Octet = 8, Quad = 4, Pair = 2). Variables that change inside a group are eliminated. Don’t Care conditions (X or d) may be treated as 1 or 0—whichever forms a larger group.',
     keyPoints: [

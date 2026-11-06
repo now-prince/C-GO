@@ -6,6 +6,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-a',
     order: 1,
     title: 'PN Junction Diode',
+    isImportant: true,
     explanation:
       'A PN junction diode is a two-terminal semiconductor device formed by joining P-type (excess holes) and N-type (excess electrons) silicon or germanium. At the boundary, charge carriers diffuse and leave behind a narrow depletion region that acts as a potential barrier.\n\nIn forward bias (positive terminal to P, negative to N), the barrier shrinks and current flows freely once the applied voltage crosses the knee voltage (≈ 0.7 V for Silicon, ≈ 0.3 V for Germanium). In reverse bias (negative to P, positive to N), the barrier widens and only a tiny leakage current flows until breakdown.',
     keyPoints: [
@@ -23,6 +24,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-a',
     order: 2,
     title: 'Zener Diode',
+    isImportant: true,
     explanation:
       'A Zener diode is a heavily doped PN junction diode specifically designed to operate safely in the reverse breakdown region without getting damaged. Because of heavy doping, its depletion layer is very thin.\n\nIn forward bias it behaves like a normal diode, but in reverse bias, once the voltage reaches the Zener breakdown voltage (Vz), the voltage across it remains nearly constant even when current changes. This property makes it ideal as a voltage regulator.',
     keyPoints: [
@@ -62,6 +64,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-a',
     order: 3,
     title: 'Light Emitting Diode (LED)',
+    isImportant: true,
     explanation:
       'An LED is a specially doped PN junction diode made from direct-bandgap materials (such as GaAs or GaP) that emits visible or infrared light when forward biased. When electrons cross the junction and recombine with holes, energy is released as photons—a process called electroluminescence.\n\nAn LED always requires a series current-limiting resistor to prevent excessive current from burning it out. The emitted colour depends on the semiconductor bandgap.',
     keyPoints: [
@@ -91,6 +94,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-a',
     order: 4,
     title: 'Bipolar Junction Transistor (BJT)',
+    isImportant: true,
     explanation:
       'A BJT is a three-terminal, current-controlled semiconductor device with three doped regions: Emitter (heavily doped, supplies carriers), Base (very thin and lightly doped), and Collector (moderately doped, largest area to dissipate heat). It comes in NPN and PNP types.\n\nA small base current (Ib) controls a much larger collector current (Ic = β · Ib). Depending on biasing, a BJT operates in three regions: Active (amplifier), Cutoff (OFF switch), and Saturation (ON switch).',
     keyPoints: [
@@ -120,6 +124,7 @@ export const SECTION_A_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-a',
     order: 5,
     title: 'FET and MOSFET',
+    isImportant: true,
     explanation:
       'A Field Effect Transistor (FET) is a three-terminal (Gate, Drain, Source), voltage-controlled, unipolar device where current flows through only one type of carrier (electrons in n-channel or holes in p-channel). The voltage applied at the Gate creates an electric field that controls channel conductivity, giving FETs a very high input impedance.\n\nA MOSFET (Metal-Oxide-Semiconductor FET) insulates the Gate from the channel with a thin SiO2 layer, pushing input impedance even higher. MOSFETs exist in Depletion type (normally ON) and Enhancement type (normally OFF—widely used in CMOS digital ICs).',
     keyPoints: [

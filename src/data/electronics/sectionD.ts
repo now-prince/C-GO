@@ -6,6 +6,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-d',
     order: 22,
     title: 'Digital-to-Analog Converters (DAC)',
+    isImportant: true,
     explanation:
       'A DAC converts an n-bit binary number into a proportional analog voltage or current so digital computers can drive real-world actuators like speakers and motors.\n\nTwo classic DAC designs are:\n1. Binary Weighted Resistor DAC: uses an op-amp summing amplifier with resistor values R, 2R, 4R, 8R… weighted by bit position. Simple, but requires very large, precise resistor ratios for high bit counts.\n2. R–2R Ladder DAC: uses only two resistor values (R and 2R) in a ladder network, making it easy to fabricate accurately inside ICs.',
     keyPoints: [
@@ -45,6 +46,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-d',
     order: 23,
     title: 'Analog-to-Digital Converters (ADC)',
+    isImportant: true,
     explanation:
       'An ADC converts a continuous analog voltage (such as sensor output) into an n-bit binary number through sampling, quantization, and encoding.\n\nTwo major ADC types are:\n1. Flash (Parallel) ADC: compares the input simultaneously against 2ⁿ - 1 reference voltages using parallel comparators and a priority encoder. It is the fastest ADC, though hardware grows exponentially with n.\n2. Successive Approximation Register (SAR) ADC: uses a binary search algorithm with an internal DAC and comparator, testing one bit per clock cycle from MSB to LSB (n clock cycles total).',
     keyPoints: [
@@ -61,6 +63,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-d',
     order: 24,
     title: 'Logic Families and IC Parameters',
+    isImportant: true,
     explanation:
       'Digital ICs are grouped into logic families based on the transistors used inside them. The two dominant families are TTL (Transistor-Transistor Logic, built with BJTs, 5 V supply, fast) and CMOS (Complementary MOSFET, built with NMOS + PMOS pairs, extremely low static power consumption, wide 3 V–15 V range).\n\nKey IC performance parameters determine speed, power, and compatibility when connecting gates together.',
     keyPoints: [
@@ -78,6 +81,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-d',
     order: 25,
     title: 'Semiconductor Memory & Address Selection',
+    isImportant: true,
     explanation:
       'Semiconductor memory stores binary instructions and data in an array of storage cells organized into words. A memory chip with k address lines can uniquely address 2ᵏ memory locations.\n\nAddress Selection Logic uses an address decoder to activate exactly one word line corresponding to the binary address on the Address Bus, while Read/Write (R/W) and Chip Select (CS) lines control whether data flows in or out over the Data Bus. RAM (Random Access Memory) is volatile read/write memory—SRAM uses flip-flops (fast, cache) while DRAM uses tiny capacitors (dense, needs periodic refresh).',
     keyPoints: [
@@ -105,6 +109,7 @@ export const SECTION_D_TOPICS: ElectronicsTopic[] = [
     sectionId: 'section-d',
     order: 26,
     title: 'ROM, PROM, EPROM, and EEPROM',
+    isImportant: true,
     explanation:
       'ROM (Read-Only Memory) is non-volatile memory that retains firmware and boot instructions even without power.\n\n• Masked ROM: permanently programmed by the manufacturer during fabrication.\n• PROM (Programmable ROM): bought blank and programmed once by blowing microscopic fuses with a PROM programmer (OTP).\n• EPROM (Erasable PROM): erased completely by exposing its quartz window to UV light for ~20 minutes, then reprogrammed.\n• EEPROM (Electrically Erasable PROM): erased and rewritten byte-by-byte electrically in-circuit (basis of Flash memory).',
     keyPoints: [
