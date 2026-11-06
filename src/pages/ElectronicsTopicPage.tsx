@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,10 +16,14 @@ import { ElectronicsDiagram } from '../components/ElectronicsDiagrams';
 
 export function ElectronicsTopicPage() {
   const { topicId } = useParams<{ topicId: string }>();
+  const navigate = useNavigate();
   const topic = topicId ? getElectronicsTopicById(topicId) : undefined;
 
-  const { isElectronicsTopicCompleted, toggleElectronicsTopicCompletion } =
-    useProgress();
+  const {
+    isElectronicsTopicCompleted,
+    markElectronicsTopicCompleted,
+    toggleElectronicsTopicCompletion,
+  } = useProgress();
 
   if (!topic) {
     return <Navigate to="/electronics" replace />;
@@ -35,6 +39,12 @@ export function ElectronicsTopicPage() {
       : undefined;
 
   const completed = isElectronicsTopicCompleted(topic.id);
+
+  const handleNextTopic = () => {
+    if (!nextTopic) return;
+    markElectronicsTopicCompleted(topic.id);
+    navigate(`/electronics/topic/${nextTopic.id}`);
+  };
 
   return (
     <article className="space-y-6">
@@ -86,14 +96,14 @@ export function ElectronicsTopicPage() {
           onClick={() => toggleElectronicsTopicCompletion(topic.id)}
           className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors ${
             completed
-              ? 'border-[#B5F36A]/40 bg-[#B5F36A]/15 text-[#B5F36A]'
+              ? 'border-[#B5F36A]/40 bg-[#B5F36A]/15 text-[#B5F6F7]'
               : 'border-white/15 bg-[#1B2025] text-[#F5F6F7] hover:bg-white/10'
           }`}
         >
           {completed ? (
             <>
-              <CheckCircle2 className="h-4 w-4" />
-              <span>Completed</span>
+              <CheckCircle2 className="h-4 w-4 text-[#B5F36A]" />
+              <span className="text-[#B5F36A]">Completed</span>
             </>
           ) : (
             <>
@@ -176,7 +186,7 @@ export function ElectronicsTopicPage() {
                     Formula: <span className="text-[#F5F6F7]">{ex.formula}</span>
                   </div>
                 )}
-                <ol className="space-y-1 pl-4 text-xs text-[#9BA3AB] list-decimal">
+                <ol className="list-decimal space-y-1 pl-4 text-xs text-[#9BA3AB]">
                   {ex.steps.map((step, sIdx) => (
                     <li key={sIdx}>{step}</li>
                   ))}
@@ -222,8 +232,8 @@ export function ElectronicsTopicPage() {
             className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#14181C] px-3.5 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-[#1B2025]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="truncate max-w-[180px] sm:max-w-xs">
-              {prevTopic.order}. {prevTopic.title}
+            <span className="max-w-[180px] truncate sm:max-w-xs">
+              Previous Topic: {prevTopic.order}. {prevTopic.title}
             </span>
           </Link>
         ) : (
@@ -231,15 +241,16 @@ export function ElectronicsTopicPage() {
         )}
 
         {nextTopic && (
-          <Link
-            to={`/electronics/topic/${nextTopic.id}`}
-            className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#14181C] px-3.5 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-[#1B2025]"
+          <button
+            type="button"
+            onClick={handleNextTopic}
+            className="inline-flex items-center gap-2 rounded-md bg-[#B5F36A] px-3.5 py-2 text-xs font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
           >
-            <span className="truncate max-w-[180px] sm:max-w-xs">
-              {nextTopic.order}. {nextTopic.title}
+            <span className="max-w-[180px] truncate sm:max-w-xs">
+              Next Topic: {nextTopic.order}. {nextTopic.title}
             </span>
             <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          </button>
         )}
       </footer>
     </article>

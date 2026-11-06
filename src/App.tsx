@@ -9,12 +9,6 @@ import {
 import { ProgressProvider } from './context/ProgressContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-import { EnglishOverviewPage } from './pages/EnglishOverviewPage';
-import { ReadingsListPage } from './pages/ReadingsListPage';
-import { ReadingDetailPage } from './pages/ReadingDetailPage';
-import { VocabularyPage } from './pages/VocabularyPage';
-import { ReportWritingPage } from './pages/ReportWritingPage';
-import { LetterWritingPage } from './pages/LetterWritingPage';
 import { ElectronicsPage } from './pages/ElectronicsPage';
 import { ElectronicsSectionPage } from './pages/ElectronicsSectionPage';
 import { ElectronicsTopicPage } from './pages/ElectronicsTopicPage';
@@ -37,21 +31,6 @@ export function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/english" element={<EnglishOverviewPage />} />
-            <Route path="/english/readings" element={<ReadingsListPage />} />
-            <Route
-              path="/english/readings/:readingId"
-              element={<ReadingDetailPage />}
-            />
-            <Route path="/english/vocabulary" element={<VocabularyPage />} />
-            <Route
-              path="/english/report-writing"
-              element={<ReportWritingPage />}
-            />
-            <Route
-              path="/english/letter-writing"
-              element={<LetterWritingPage />}
-            />
             <Route path="/electronics" element={<ElectronicsPage />} />
             <Route
               path="/electronics/section/:sectionId"

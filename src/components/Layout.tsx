@@ -1,34 +1,63 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  BookOpen,
   Calculator,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Circle,
   Cpu,
   Download,
-  FileSpreadsheet,
   FileText,
   GraduationCap,
   Home,
-  Layers,
-  LayoutGrid,
-  Mail,
   Menu,
   RotateCcw,
   X,
 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
-import { ELECTRONICS_SECTIONS } from '../data/syllabus';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
+import { ELECTRONICS_SECTIONS } from '../data/syllabus';
+import {
+  getElectronicsTopicById,
+  getElectronicsTopicsBySection,
+} from '../data/electronics';
 import { ProgressBar } from './ProgressBar';
 import { ResetProgressDialog } from './ResetProgressDialog';
+import type { ElectronicsSectionId } from '../types/syllabus';
 
 export function Layout({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
-  const { overallProgress, electronicsProgress, resetProgress } = useProgress();
+  const [expandedSections, setExpandedSections] = useState<
+    Record<string, boolean>
+  >({});
+
+  const { pathname } = useLocation();
+  const {
+    electronicsProgress,
+    isElectronicsTopicCompleted,
+    resetProgress,
+  } = useProgress();
   const { canInstall, promptInstall, dismissInstall } = useInstallPrompt();
 
   const closeDrawer = () => setDrawerOpen(false);
+
+  // Automatically expand the section of the currently viewed topic or section page
+  useEffect(() => {
+    const sectionMatch = pathname.match(/^\/electronics\/section\/([^/]+)/);
+    if (sectionMatch) {
+      setExpandedSections((prev) => ({ ...prev, [sectionMatch[1]]: true }));
+      return;
+    }
+    const topicMatch = pathname.match(/^\/electronics\/topic\/([^/]+)/);
+    if (topicMatch) {
+      const topic = getElectronicsTopicById(topicMatch[1]);
+      if (topic) {
+        setExpandedSections((prev) => ({ ...prev, [topic.sectionId]: true }));
+      }
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -41,10 +70,18 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [drawerOpen]);
 
+  const toggleSectionExpand = (sectionId: ElectronicsSectionId) => {
+    setExpandedSections((prev) => ({
+      ...prev,
+      [sectionId]: !prev[sectionId],
+    }));
+  };
+
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive
-      ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
-      : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
+    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+      isActive
+        ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
+        : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
     }`;
 
   const sidebarContent = (
@@ -56,8 +93,8 @@ export function Layout({ children }: { children: ReactNode }) {
             onClick={closeDrawer}
             className="flex items-center gap-2.5 text-[#F5F6F7]"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#B5F36A]/30 bg-[#B5F36A]/10 text-[#B5F36A]">
-              <GraduationCap className="h-4 w-4" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#B5F36A]/30 bg-[#B5F36A]/10 text-[#B5F6F7]">
+              <GraduationCap className="h-4 w-4 text-[#B5F36A]" />
             </div>
             <div>
               <div className="text-sm font-semibold tracking-tight">
@@ -75,66 +112,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Home className="h-4 w-4" />
             <span>Home</span>
           </NavLink>
-          <NavLink
-            to="/english"
-            end
-            className={navLinkClass}
-            onClick={closeDrawer}
-          >
-            <LayoutGrid className="h-4 w-4" />
-            <span>English Overview</span>
-          </NavLink>
         </nav>
-
-        <div>
-          <div className="mb-2 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            <span>Communicative English</span>
-            <span className="font-mono">
-              {overallProgress.completed}/{overallProgress.total}
-            </span>
-          </div>
-          <div className="mb-3 px-3">
-            <ProgressBar
-              completed={overallProgress.completed}
-              total={overallProgress.total}
-              showCount={false}
-            />
-          </div>
-          <nav className="space-y-1" aria-label="Communicative English sections">
-            <NavLink
-              to="/english/readings"
-              className={navLinkClass}
-              onClick={closeDrawer}
-            >
-              <BookOpen className="h-4 w-4 shrink-0" />
-              <span>1. Academic Readings</span>
-            </NavLink>
-            <NavLink
-              to="/english/vocabulary"
-              className={navLinkClass}
-              onClick={closeDrawer}
-            >
-              <Layers className="h-4 w-4 shrink-0" />
-              <span>2. Vocabulary</span>
-            </NavLink>
-            <NavLink
-              to="/english/report-writing"
-              className={navLinkClass}
-              onClick={closeDrawer}
-            >
-              <FileSpreadsheet className="h-4 w-4 shrink-0" />
-              <span>3. Report Writing</span>
-            </NavLink>
-            <NavLink
-              to="/english/letter-writing"
-              className={navLinkClass}
-              onClick={closeDrawer}
-            >
-              <Mail className="h-4 w-4 shrink-0" />
-              <span>4. Letter Writing</span>
-            </NavLink>
-          </nav>
-        </div>
 
         <div>
           <div className="mb-2 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
@@ -150,7 +128,10 @@ export function Layout({ children }: { children: ReactNode }) {
               showCount={false}
             />
           </div>
-          <nav className="space-y-1" aria-label="Fundamentals of Electronics sections">
+          <nav
+            className="space-y-1"
+            aria-label="Fundamentals of Electronics sections"
+          >
             <NavLink
               to="/electronics"
               end
@@ -160,19 +141,85 @@ export function Layout({ children }: { children: ReactNode }) {
               <Cpu className="h-4 w-4 shrink-0" />
               <span>Overview</span>
             </NavLink>
-            {ELECTRONICS_SECTIONS.map((sec) => (
-              <NavLink
-                key={sec.id}
-                to={`/electronics/section/${sec.id}`}
-                className={navLinkClass}
-                onClick={closeDrawer}
-              >
-                <span className="w-4 shrink-0 text-center font-mono text-[11px] font-bold">
-                  {sec.label.replace('Section ', '')}
-                </span>
-                <span className="truncate">{sec.title}</span>
-              </NavLink>
-            ))}
+
+            {ELECTRONICS_SECTIONS.map((sec) => {
+              const isExpanded = !!expandedSections[sec.id];
+              const sectionTopics = getElectronicsTopicsBySection(sec.id);
+
+              return (
+                <div key={sec.id} className="space-y-0.5">
+                  <div className="flex items-center gap-1">
+                    <NavLink
+                      to={`/electronics/section/${sec.id}`}
+                      className={({ isActive }) =>
+                        `flex flex-1 min-w-0 items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                          isActive
+                            ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
+                            : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
+                        }`
+                      }
+                      onClick={closeDrawer}
+                    >
+                      <span className="w-4 shrink-0 text-center font-mono text-[11px] font-bold">
+                        {sec.label.replace('Section ', '')}
+                      </span>
+                      <span className="truncate">{sec.title}</span>
+                    </NavLink>
+                    <button
+                      type="button"
+                      onClick={() => toggleSectionExpand(sec.id)}
+                      aria-label={`Toggle ${sec.label} topics`}
+                      aria-expanded={isExpanded}
+                      className="rounded p-1.5 text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]"
+                    >
+                      {isExpanded ? (
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      ) : (
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                  </div>
+
+                  {isExpanded && (
+                    <div className="ml-4 space-y-0.5 border-l border-white/10 pl-2">
+                      {sectionTopics.map((topic) => {
+                        const completed = isElectronicsTopicCompleted(topic.id);
+                        return (
+                          <NavLink
+                            key={topic.id}
+                            to={`/electronics/topic/${topic.id}`}
+                            onClick={closeDrawer}
+                            className={({ isActive }) =>
+                              `flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                                isActive
+                                  ? 'bg-[#B5F36A]/10 font-medium text-[#B5F36A]'
+                                  : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
+                              }`
+                            }
+                          >
+                            {completed ? (
+                              <CheckCircle2
+                                className="h-3.5 w-3.5 shrink-0 text-[#B5F36A]"
+                                aria-label="Completed"
+                              />
+                            ) : (
+                              <Circle
+                                className="h-3.5 w-3.5 shrink-0 text-[#9BA3AB]/60"
+                                aria-label="Incomplete"
+                              />
+                            )}
+                            <span className="truncate">
+                              {topic.order}. {topic.title}
+                            </span>
+                          </NavLink>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
             <NavLink
               to="/electronics/numerical-practice"
               className={navLinkClass}
@@ -218,10 +265,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={() => setResetDialogOpen(true)}
-          disabled={
-            overallProgress.completed === 0 &&
-            electronicsProgress.completed === 0
-          }
+          disabled={electronicsProgress.completed === 0}
           className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-[#9BA3AB] transition-colors hover:bg-[#1B2025] hover:text-[#F5F6F7] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -247,7 +291,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs text-[#9BA3AB]">
-            {overallProgress.completed}/{overallProgress.total}
+            {electronicsProgress.completed}/{electronicsProgress.total}
           </span>
           <button
             type="button"
@@ -300,9 +344,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <ResetProgressDialog
         isOpen={resetDialogOpen}
-        completedCount={
-          overallProgress.completed + electronicsProgress.completed
-        }
+        completedCount={electronicsProgress.completed}
         onCancel={() => setResetDialogOpen(false)}
         onConfirm={() => {
           resetProgress();
