@@ -2,9 +2,11 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   BookOpen,
+  Calculator,
   Cpu,
   Download,
   FileSpreadsheet,
+  FileText,
   GraduationCap,
   Home,
   Layers,
@@ -15,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
+import { ELECTRONICS_SECTIONS } from '../data/syllabus';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
 import { ProgressBar } from './ProgressBar';
 import { ResetProgressDialog } from './ResetProgressDialog';
@@ -22,7 +25,7 @@ import { ResetProgressDialog } from './ResetProgressDialog';
 export function Layout({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
-  const { overallProgress, resetProgress } = useProgress();
+  const { overallProgress, electronicsProgress, resetProgress } = useProgress();
   const { canInstall, promptInstall, dismissInstall } = useInstallPrompt();
 
   const closeDrawer = () => setDrawerOpen(false);
@@ -39,10 +42,9 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [drawerOpen]);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-      isActive
-        ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
-        : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
+    `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive
+      ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
+      : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
     }`;
 
   const sidebarContent = (
@@ -135,20 +137,59 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
 
         <div>
-          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            Second Exam
-          </div>
-          <NavLink
-            to="/electronics"
-            className={navLinkClass}
-            onClick={closeDrawer}
-          >
-            <Cpu className="h-4 w-4 shrink-0" />
-            <span className="truncate">Electronics</span>
-            <span className="ml-auto rounded border border-white/10 bg-[#1B2025] px-1.5 py-0.5 text-[10px] text-[#9BA3AB]">
-              Soon
+          <div className="mb-2 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
+            <span>Electronics (ELE1091)</span>
+            <span className="font-mono">
+              {electronicsProgress.completed}/{electronicsProgress.total}
             </span>
-          </NavLink>
+          </div>
+          <div className="mb-3 px-3">
+            <ProgressBar
+              completed={electronicsProgress.completed}
+              total={electronicsProgress.total}
+              showCount={false}
+            />
+          </div>
+          <nav className="space-y-1" aria-label="Fundamentals of Electronics sections">
+            <NavLink
+              to="/electronics"
+              end
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <Cpu className="h-4 w-4 shrink-0" />
+              <span>Overview</span>
+            </NavLink>
+            {ELECTRONICS_SECTIONS.map((sec) => (
+              <NavLink
+                key={sec.id}
+                to={`/electronics/section/${sec.id}`}
+                className={navLinkClass}
+                onClick={closeDrawer}
+              >
+                <span className="w-4 shrink-0 text-center font-mono text-[11px] font-bold">
+                  {sec.label.replace('Section ', '')}
+                </span>
+                <span className="truncate">{sec.title}</span>
+              </NavLink>
+            ))}
+            <NavLink
+              to="/electronics/numerical-practice"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <Calculator className="h-4 w-4 shrink-0" />
+              <span>Numerical Practice</span>
+            </NavLink>
+            <NavLink
+              to="/electronics/pyqs"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <FileText className="h-4 w-4 shrink-0" />
+              <span>Previous-Year Qs</span>
+            </NavLink>
+          </nav>
         </div>
       </div>
 
@@ -177,7 +218,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={() => setResetDialogOpen(true)}
-          disabled={overallProgress.completed === 0}
+          disabled={
+            overallProgress.completed === 0 &&
+            electronicsProgress.completed === 0
+          }
           className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-[#9BA3AB] transition-colors hover:bg-[#1B2025] hover:text-[#F5F6F7] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -256,7 +300,9 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <ResetProgressDialog
         isOpen={resetDialogOpen}
-        completedCount={overallProgress.completed}
+        completedCount={
+          overallProgress.completed + electronicsProgress.completed
+        }
         onCancel={() => setResetDialogOpen(false)}
         onConfirm={() => {
           resetProgress();

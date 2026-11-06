@@ -28,3 +28,4 @@ export function getAdjacentReadings(id: string): {
     next: index < ACADEMIC_READINGS.length - 1 ? ACADEMIC_READINGS[index + 1] : null,
   };
 }
+

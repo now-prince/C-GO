@@ -8,9 +8,14 @@ import {
   type ReactNode,
 } from 'react';
 import { ACADEMIC_READINGS, getReadingsByUnit } from '../data/readings';
-import type { ReadingUnitId } from '../types/syllabus';
+import {
+  ELECTRONICS_TOPICS,
+  getElectronicsTopicsBySection,
+} from '../data/electronics';
+import type { ElectronicsSectionId, ReadingUnitId } from '../types/syllabus';
 
 const STORAGE_KEY = 'sem1_english_readings_progress_v2';
+const ELECTRONICS_STORAGE_KEY = 'sem1_electronics_progress_v1';
 
 interface ProgressStats {
   completed: number;
@@ -26,17 +31,22 @@ interface ProgressContextValue {
   overallProgress: ProgressStats;
   getUnitProgress: (unitId: ReadingUnitId) => ProgressStats;
   nextIncompleteReadingId: string;
+  completedElectronicsIds: string[];
+  isElectronicsTopicCompleted: (topicId: string) => boolean;
+  toggleElectronicsTopicCompletion: (topicId: string) => void;
+  electronicsProgress: ProgressStats;
+  getElectronicsSectionProgress: (sectionId: ElectronicsSectionId) => ProgressStats;
+  nextIncompleteElectronicsTopicId: string;
 }
 
 const ProgressContext = createContext<ProgressContextValue | undefined>(undefined);
 
-function loadStoredProgress(): string[] {
+function loadStoredProgress(key: string, validIds: Set<string>): string[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(key);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    const validIds = new Set(ACADEMIC_READINGS.map((r) => r.id));
     return parsed.filter(
       (id): id is string => typeof id === 'string' && validIds.has(id)
     );
@@ -47,7 +57,15 @@ function loadStoredProgress(): string[] {
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [completedReadingIds, setCompletedReadingIds] = useState<string[]>(() =>
-    loadStoredProgress()
+    loadStoredProgress(STORAGE_KEY, new Set(ACADEMIC_READINGS.map((r) => r.id)))
+  );
+  const [completedElectronicsIds, setCompletedElectronicsIds] = useState<
+    string[]
+  >(() =>
+    loadStoredProgress(
+      ELECTRONICS_STORAGE_KEY,
+      new Set(ELECTRONICS_TOPICS.map((t) => t.id))
+    )
   );
 
   useEffect(() => {
@@ -61,9 +79,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   }, [completedReadingIds]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        ELECTRONICS_STORAGE_KEY,
+        JSON.stringify(completedElectronicsIds)
+      );
+    } catch {
+      // Ignore storage errors gracefully
+    }
+  }, [completedElectronicsIds]);
+
   const completedSet = useMemo(
     () => new Set(completedReadingIds),
     [completedReadingIds]
+  );
+
+  const completedElectronicsSet = useMemo(
+    () => new Set(completedElectronicsIds),
+    [completedElectronicsIds]
   );
 
   const isReadingCompleted = useCallback(
@@ -79,10 +113,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const isElectronicsTopicCompleted = useCallback(
+    (topicId: string) => completedElectronicsSet.has(topicId),
+    [completedElectronicsSet]
+  );
+
+  const toggleElectronicsTopicCompletion = useCallback((topicId: string) => {
+    setCompletedElectronicsIds((prev) =>
+      prev.includes(topicId)
+        ? prev.filter((id) => id !== topicId)
+        : [...prev, topicId]
+    );
+  }, []);
+
   const resetProgress = useCallback(() => {
     setCompletedReadingIds([]);
+    setCompletedElectronicsIds([]);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(ELECTRONICS_STORAGE_KEY);
     } catch {
       // Ignore storage errors
     }
@@ -115,6 +164,33 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     return firstIncomplete ? firstIncomplete.id : ACADEMIC_READINGS[0].id;
   }, [completedSet]);
 
+  const electronicsProgress = useMemo<ProgressStats>(() => {
+    const total = ELECTRONICS_TOPICS.length;
+    const completed = completedElectronicsIds.length;
+    const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+    return { completed, total, percentage };
+  }, [completedElectronicsIds]);
+
+  const getElectronicsSectionProgress = useCallback(
+    (sectionId: ElectronicsSectionId): ProgressStats => {
+      const sectionTopics = getElectronicsTopicsBySection(sectionId);
+      const total = sectionTopics.length;
+      const completed = sectionTopics.filter((t) =>
+        completedElectronicsSet.has(t.id)
+      ).length;
+      const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+      return { completed, total, percentage };
+    },
+    [completedElectronicsSet]
+  );
+
+  const nextIncompleteElectronicsTopicId = useMemo(() => {
+    const firstIncomplete = ELECTRONICS_TOPICS.find(
+      (t) => !completedElectronicsSet.has(t.id)
+    );
+    return firstIncomplete ? firstIncomplete.id : ELECTRONICS_TOPICS[0].id;
+  }, [completedElectronicsSet]);
+
   const value = useMemo<ProgressContextValue>(
     () => ({
       completedReadingIds,
@@ -124,6 +200,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       overallProgress,
       getUnitProgress,
       nextIncompleteReadingId,
+      completedElectronicsIds,
+      isElectronicsTopicCompleted,
+      toggleElectronicsTopicCompletion,
+      electronicsProgress,
+      getElectronicsSectionProgress,
+      nextIncompleteElectronicsTopicId,
     }),
     [
       completedReadingIds,
@@ -133,6 +215,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       overallProgress,
       getUnitProgress,
       nextIncompleteReadingId,
+      completedElectronicsIds,
+      isElectronicsTopicCompleted,
+      toggleElectronicsTopicCompletion,
+      electronicsProgress,
+      getElectronicsSectionProgress,
+      nextIncompleteElectronicsTopicId,
     ]
   );
 

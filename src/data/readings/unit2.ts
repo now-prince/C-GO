@@ -230,3 +230,4 @@ export const UNIT_2_READINGS: AcademicReading[] = [
       'Modern immigration brings long-term vitality alongside real short-term challenges such as local service strain and resentment among disadvantaged native-born groups. Addressing underclass education, reforming policy, and fostering mutual understanding allow diverse societies to thrive.'
   }
 ];
+

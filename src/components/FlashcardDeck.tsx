@@ -173,3 +173,4 @@ export function FlashcardDeck({ words }: FlashcardDeckProps) {
     </div>
   );
 }
+

@@ -16,6 +16,10 @@ import { VocabularyPage } from './pages/VocabularyPage';
 import { ReportWritingPage } from './pages/ReportWritingPage';
 import { LetterWritingPage } from './pages/LetterWritingPage';
 import { ElectronicsPage } from './pages/ElectronicsPage';
+import { ElectronicsSectionPage } from './pages/ElectronicsSectionPage';
+import { ElectronicsTopicPage } from './pages/ElectronicsTopicPage';
+import { ElectronicsNumericalPage } from './pages/ElectronicsNumericalPage';
+import { ElectronicsPYQPage } from './pages/ElectronicsPYQPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -49,6 +53,19 @@ export function App() {
               element={<LetterWritingPage />}
             />
             <Route path="/electronics" element={<ElectronicsPage />} />
+            <Route
+              path="/electronics/section/:sectionId"
+              element={<ElectronicsSectionPage />}
+            />
+            <Route
+              path="/electronics/topic/:topicId"
+              element={<ElectronicsTopicPage />}
+            />
+            <Route
+              path="/electronics/numerical-practice"
+              element={<ElectronicsNumericalPage />}
+            />
+            <Route path="/electronics/pyqs" element={<ElectronicsPYQPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>
