@@ -14,6 +14,7 @@ import { ElectronicsSectionPage } from './pages/ElectronicsSectionPage';
 import { ElectronicsTopicPage } from './pages/ElectronicsTopicPage';
 import { ElectronicsNumericalPage } from './pages/ElectronicsNumericalPage';
 import { ElectronicsPYQPage } from './pages/ElectronicsPYQPage';
+import { ElectronicsDifferencesPage } from './pages/ElectronicsDifferencesPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -45,6 +46,10 @@ export function App() {
               element={<ElectronicsNumericalPage />}
             />
             <Route path="/electronics/pyqs" element={<ElectronicsPYQPage />} />
+            <Route
+              path="/electronics/differences"
+              element={<ElectronicsDifferencesPage />}
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>

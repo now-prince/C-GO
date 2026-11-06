@@ -93,3 +93,11 @@ export interface ElectronicsPYQPaper {
   instructions: string;
   sections: ElectronicsPYQSection[];
 }
+
+export interface ElectronicsDifference {
+  id: string;
+  title: string;
+  columns: string[];
+  rows: string[][];
+  diagramId?: ElectronicsDiagramId;
+}

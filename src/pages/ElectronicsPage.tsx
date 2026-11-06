@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Cpu,
   FileText,
+  GitCompare,
 } from 'lucide-react';
 import { ELECTRONICS_EXAM_META, ELECTRONICS_SECTIONS } from '../data/syllabus';
 import {
@@ -13,6 +14,7 @@ import {
 } from '../data/electronics';
 import { NUMERICAL_PRACTICE_CATEGORIES } from '../data/electronics/numericalPractice';
 import { ELECTRONICS_PYQ_PAPERS } from '../data/electronics/pyqs';
+import { ELECTRONICS_DIFFERENCES } from '../data/electronics/differences';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar } from '../components/ProgressBar';
 
@@ -144,7 +146,7 @@ export function ElectronicsPage() {
         <h2 className="text-sm font-semibold uppercase tracking-wider text-[#9BA3AB]">
           Practice &amp; Previous-Year Papers
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <Link
             to="/electronics/numerical-practice"
             className="group flex flex-col justify-between rounded-lg border border-white/10 bg-[#14181C] p-5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#1B2025]/70"
@@ -169,6 +171,34 @@ export function ElectronicsPage() {
             </div>
             <div className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#B5F36A]">
               <span>Open Numerical Practice</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </div>
+          </Link>
+
+          <Link
+            to="/electronics/differences"
+            className="group flex flex-col justify-between rounded-lg border border-white/10 bg-[#14181C] p-5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#1B2025]/70"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#B5F36A]">
+                  <GitCompare className="h-4 w-4" />
+                  DIFFERENCES
+                </span>
+                <span className="text-xs text-[#9BA3AB]">
+                  {ELECTRONICS_DIFFERENCES.length} Tables
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-[#F5F6F7] group-hover:text-[#B5F36A]">
+                Exam-Focused Comparisons
+              </h3>
+              <p className="text-xs leading-relaxed text-[#9BA3AB]">
+                Direct comparison tables covering key syllabus differences and
+                supporting diagrams.
+              </p>
+            </div>
+            <div className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#B5F36A]">
+              <span>Open Differences</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>

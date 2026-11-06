@@ -68,7 +68,7 @@ export function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <Link
                 to="/electronics"
                 className="flex items-center justify-center rounded-md border border-white/10 bg-[#1B2025] px-2 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-white/10"
@@ -80,6 +80,12 @@ export function HomePage() {
                 className="flex items-center justify-center rounded-md border border-white/10 bg-[#1B2025] px-2 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-white/10"
               >
                 Numericals
+              </Link>
+              <Link
+                to="/electronics/differences"
+                className="flex items-center justify-center rounded-md border border-white/10 bg-[#1B2025] px-2 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-white/10"
+              >
+                Differences
               </Link>
               <Link
                 to="/electronics/pyqs"

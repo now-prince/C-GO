@@ -9,6 +9,7 @@ import {
   Cpu,
   Download,
   FileText,
+  GitCompare,
   GraduationCap,
   Home,
   Menu,
@@ -227,6 +228,14 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               <Calculator className="h-4 w-4 shrink-0" />
               <span>Numerical Practice</span>
+            </NavLink>
+            <NavLink
+              to="/electronics/differences"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <GitCompare className="h-4 w-4 shrink-0" />
+              <span>Differences</span>
             </NavLink>
             <NavLink
               to="/electronics/pyqs"
