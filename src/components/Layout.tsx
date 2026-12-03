@@ -2,15 +2,20 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   BookOpen,
+  Cpu,
+  Download,
   FileText,
+  GraduationCap,
   HelpCircle,
   Home,
+  LayoutGrid,
   Menu,
   RotateCcw,
   X,
 } from 'lucide-react';
-import { SECTIONS } from '../data/syllabus';
+import { ENGLISH_SECTIONS } from '../data/syllabus';
 import { useProgress } from '../context/ProgressContext';
+import { useInstallPrompt } from '../hooks/useInstallPrompt';
 import { ProgressBar } from './ProgressBar';
 import { ResetProgressDialog } from './ResetProgressDialog';
 
@@ -19,6 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const location = useLocation();
   const { overallProgress, getSectionProgress, resetProgress } = useProgress();
+  const { canInstall, promptInstall, dismissInstall } = useInstallPrompt();
 
   const closeDrawer = () => setDrawerOpen(false);
 
@@ -49,24 +55,18 @@ export function Layout({ children }: { children: ReactNode }) {
             onClick={closeDrawer}
             className="flex items-center gap-2.5 text-[#F5F6F7]"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#B5F36A]/30 bg-[#B5F36A]/10 font-mono text-sm font-bold text-[#B5F36A]">
-              C
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#B5F36A]/30 bg-[#B5F36A]/10 text-[#B5F36A]">
+              <GraduationCap className="h-4 w-4" />
             </div>
             <div>
               <div className="text-sm font-semibold tracking-tight">
-                C QUEST
+                EXAM PREP
               </div>
-              <div className="text-[11px] text-[#9BA3AB]">CSL1010 Textbook</div>
+              <div className="text-[11px] text-[#9BA3AB]">
+                MCA FYIP · Semester-I
+              </div>
             </div>
           </Link>
-        </div>
-
-        <div className="px-3">
-          <ProgressBar
-            completed={overallProgress.completed}
-            total={overallProgress.total}
-            label="Overall Progress"
-          />
         </div>
 
         <nav className="space-y-1" aria-label="Primary navigation">
@@ -75,7 +75,16 @@ export function Layout({ children }: { children: ReactNode }) {
             <span>Home</span>
           </NavLink>
           <NavLink
-            to="/questions"
+            to="/english"
+            end
+            className={navLinkClass}
+            onClick={closeDrawer}
+          >
+            <LayoutGrid className="h-4 w-4" />
+            <span>English-I Overview</span>
+          </NavLink>
+          <NavLink
+            to="/english/questions"
             className={navLinkClass}
             onClick={closeDrawer}
           >
@@ -83,7 +92,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span>Question Bank</span>
           </NavLink>
           <NavLink
-            to="/revision"
+            to="/english/revision"
             className={navLinkClass}
             onClick={closeDrawer}
           >
@@ -93,22 +102,32 @@ export function Layout({ children }: { children: ReactNode }) {
         </nav>
 
         <div>
-          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            Syllabus Sections
+          <div className="mb-2 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
+            <span>English-I Sections</span>
+            <span className="font-mono">
+              {overallProgress.completed}/{overallProgress.total}
+            </span>
           </div>
-          <nav className="space-y-1" aria-label="Syllabus sections">
-            {SECTIONS.map((section) => {
+          <div className="mb-3 px-3">
+            <ProgressBar
+              completed={overallProgress.completed}
+              total={overallProgress.total}
+              showCount={false}
+            />
+          </div>
+          <nav className="space-y-1" aria-label="English sections">
+            {ENGLISH_SECTIONS.map((section) => {
               const stats = getSectionProgress(section.id);
               const isSectionActive =
-                location.pathname === `/section/${section.id}`;
+                location.pathname === `/english/section/${section.id}`;
               return (
                 <Link
                   key={section.id}
-                  to={`/section/${section.id}`}
+                  to={`/english/section/${section.id}`}
                   onClick={closeDrawer}
                   className={`flex items-center justify-between rounded-md px-3 py-2 text-sm transition-colors ${
                     isSectionActive
-                      ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
+                      ? 'bg-[#B5F36A]/10 text-[#B5F6F7] text-[#B5F36A]'
                       : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
                   }`}
                 >
@@ -126,9 +145,47 @@ export function Layout({ children }: { children: ReactNode }) {
             })}
           </nav>
         </div>
+
+        <div>
+          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
+            Second Exam
+          </div>
+          <NavLink
+            to="/electronics"
+            className={navLinkClass}
+            onClick={closeDrawer}
+          >
+            <Cpu className="h-4 w-4 shrink-0" />
+            <span className="truncate">Electronics</span>
+            <span className="ml-auto rounded border border-white/10 bg-[#1B2025] px-1.5 py-0.5 text-[10px] text-[#9BA3AB]">
+              Soon
+            </span>
+          </NavLink>
+        </div>
       </div>
 
-      <div className="border-t border-white/10 pt-4">
+      <div className="space-y-2 border-t border-white/10 pt-4">
+        {canInstall && (
+          <div className="flex items-center gap-1 rounded-md border border-[#B5F36A]/25 bg-[#B5F36A]/10 px-2.5 py-1.5">
+            <button
+              type="button"
+              onClick={() => void promptInstall()}
+              className="flex flex-1 items-center gap-2 text-left text-xs font-medium text-[#B5F36A] hover:underline"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span>Install App</span>
+            </button>
+            <button
+              type="button"
+              onClick={dismissInstall}
+              aria-label="Dismiss install prompt"
+              className="rounded p-1 text-[#9BA3AB] hover:bg-white/10 hover:text-[#F5F6F7]"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </div>
+        )}
+
         <button
           type="button"
           onClick={() => setResetDialogOpen(true)}
@@ -150,10 +207,10 @@ export function Layout({ children }: { children: ReactNode }) {
           to="/"
           className="flex items-center gap-2 font-semibold tracking-tight text-[#F5F6F7]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded border border-[#B5F36A]/30 bg-[#B5F36A]/10 font-mono text-xs font-bold text-[#B5F36A]">
-            C
+          <span className="flex h-7 w-7 items-center justify-center rounded border border-[#B5F36A]/30 bg-[#B5F36A]/10 text-[#B5F36A]">
+            <GraduationCap className="h-4 w-4" />
           </span>
-          <span className="text-sm">C QUEST</span>
+          <span className="text-sm">SEMESTER-I EXAM PREP</span>
         </Link>
 
         <div className="flex items-center gap-3">

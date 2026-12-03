@@ -7,10 +7,10 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { TOPICS, getTopicsBySection } from '../data/syllabus';
+import { ENGLISH_TOPICS, getTopicsBySection } from '../data/syllabus';
 import type { SectionId } from '../types/syllabus';
 
-const STORAGE_KEY = 'c_quest_completed_topics_v1';
+const STORAGE_KEY = 'sem1_exam_prep_progress_v1';
 
 interface ProgressStats {
   completed: number;
@@ -37,7 +37,7 @@ function loadStoredProgress(): string[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    const validTopicIds = new Set(TOPICS.map((t) => t.id));
+    const validTopicIds = new Set(ENGLISH_TOPICS.map((t) => t.id));
     return parsed.filter(
       (id): id is string => typeof id === 'string' && validTopicIds.has(id)
     );
@@ -58,7 +58,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         JSON.stringify(completedTopicIds)
       );
     } catch {
-      // Ignore storage quota or private-browsing write errors gracefully
+      // Ignore storage errors gracefully
     }
   }, [completedTopicIds]);
 
@@ -102,7 +102,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const overallProgress = useMemo<ProgressStats>(() => {
-    const total = TOPICS.length;
+    const total = ENGLISH_TOPICS.length;
     const completed = completedTopicIds.length;
     const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed, total, percentage };
@@ -122,8 +122,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   );
 
   const nextIncompleteTopicId = useMemo(() => {
-    const firstIncomplete = TOPICS.find((t) => !completedSet.has(t.id));
-    return firstIncomplete ? firstIncomplete.id : TOPICS[0].id;
+    const firstIncomplete = ENGLISH_TOPICS.find((t) => !completedSet.has(t.id));
+    return firstIncomplete ? firstIncomplete.id : ENGLISH_TOPICS[0].id;
   }, [completedSet]);
 
   const value = useMemo<ProgressContextValue>(

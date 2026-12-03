@@ -1,316 +1,194 @@
 import type { SectionId, SectionMeta, TopicRecord } from '../types/syllabus';
 import { LESSONS } from './lessons';
 
-export const SECTIONS: SectionMeta[] = [
+export const ENGLISH_EXAM_META = {
+  id: 'communicative-english' as const,
+  title: 'Communicative English-I',
+  courseCode: 'ENL1001',
+  programme: 'MCA (Five Year Integrated Programme) · Semester-I',
+  totalMarks: 100,
+  duration: '3 Hours',
+  paperPattern:
+    'Eight questions of equal marks are set (two from each of the four sections). Attempt five questions in total: at least one from each section, and the fifth from any section.',
+};
+
+export const ELECTRONICS_EXAM_META = {
+  id: 'fundamentals-of-electronics' as const,
+  title: 'Fundamentals of Electronics',
+  programme: 'MCA (Five Year Integrated Programme) · Semester-I',
+};
+
+export const ENGLISH_SECTIONS: SectionMeta[] = [
   {
     id: 'section-a',
     code: 'A',
-    title: 'Programming Fundamentals',
+    title: 'Vocabulary',
+    referenceText: 'The Written Word by Vandana R. Singh',
     description:
-      'Foundational problem-solving concepts including the Program Development Life Cycle, algorithms, flowcharts, pseudocode, and decision tables.',
+      'High-frequency word list, meanings in context, and correct usage of commonly used words and phrases.',
     order: 1,
   },
   {
     id: 'section-b',
     code: 'B',
-    title: 'C Language Basics',
+    title: 'Letter and Report Writing',
+    referenceText: 'The Written Word by Vandana R. Singh',
     description:
-      'Core C syntax, data types, operators, standard I/O, preprocessor directives, control flow statements, and 1D/2D arrays.',
+      'Formal letter format and model letters, report writing format and models, plus supplementary PYQ formats.',
     order: 2,
   },
   {
     id: 'section-c',
     code: 'C',
-    title: 'Functions and Pointers',
+    title: 'Academic Reading',
+    referenceText: 'Making Connections (2nd Ed.) — Section 1',
     description:
-      'Memory addresses, pointer arithmetic, modular functions, argument passing, recursion, storage classes, and dynamic memory allocation.',
+      'Reading tactics, purposes of reading, continuing ideas, cause and effect, passive voice, and Section 1 comprehension.',
     order: 3,
   },
   {
     id: 'section-d',
     code: 'D',
-    title: 'Advanced C Concepts',
+    title: 'Advanced Academic Reading',
+    referenceText: 'Making Connections (2nd Ed.) — Section 2',
     description:
-      'Strings, structures and unions, reference variables (C vs C++), searching and sorting algorithms, and file handling in C.',
+      'Finding main ideas (EHFT strategy), inferences, author’s tone/purpose, paragraph prediction, and Section 2 practice.',
     order: 4,
   },
 ];
 
-const RAW_TOPICS: TopicRecord[] = [
-  // SECTION A — Programming Fundamentals
+const RAW_ENGLISH_TOPICS: Omit<TopicRecord, 'isContentReady' | 'content'>[] = [
+  // SECTION A — Vocabulary
   {
-    id: 'a1-pdlc',
+    id: 'eng-a1-word-list',
+    examId: 'communicative-english',
     sectionId: 'section-a',
     orderInSection: 1,
     globalOrder: 1,
-    title: 'Program Development Life Cycle (PDLC)',
+    title: 'High-Frequency Word List',
     shortDescription:
-      'Structured stages of designing, coding, testing, documenting, and maintaining software.',
-    isProgrammingTopic: false,
-    isContentReady: false,
+      'Essential words from Chapter 2 (The Written Word) with simple meanings, usage, and examples.',
   },
   {
-    id: 'a2-algorithms-flowcharts-pseudocode',
+    id: 'eng-a2-correct-usage',
+    examId: 'communicative-english',
     sectionId: 'section-a',
     orderInSection: 2,
     globalOrder: 2,
-    title: 'Algorithms, Flowcharts and Pseudocode',
+    title: 'Correct Usage of Commonly Used Words and Phrases',
     shortDescription:
-      'Step-by-step problem representation using structured logic, visual symbols, and English-like notation.',
-    isProgrammingTopic: false,
-    isContentReady: false,
+      'Common errors, redundant phrases, and exact prepositions (Use These vs Avoid These).',
   },
+
+  // SECTION B — Letter and Report Writing
   {
-    id: 'a3-decision-tables',
-    sectionId: 'section-a',
-    orderInSection: 3,
+    id: 'eng-b1-formal-letters',
+    examId: 'communicative-english',
+    sectionId: 'section-b',
+    orderInSection: 1,
     globalOrder: 3,
-    title: 'Decision Tables',
+    title: 'Formal Letter Writing',
     shortDescription:
-      'Tabular representation of complex conditions, alternatives, actions, and decision rules.',
-    isProgrammingTopic: false,
-    isContentReady: false,
+      'Exact formal letter format, part-by-part guide, and model letters (library order, editor, complaint).',
   },
-
-  // SECTION B — C Language Basics
   {
-    id: 'b1-intro-structure',
+    id: 'eng-b2-report-writing',
+    examId: 'communicative-english',
     sectionId: 'section-b',
-    orderInSection: 1,
+    orderInSection: 2,
     globalOrder: 4,
-    title: 'Introduction and Structure of C Program',
+    title: 'Report Writing',
     shortDescription:
-      'Characteristics of C, anatomy of a C source file, headers, main(), comments, and compilation flow.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Informative & analytical reports, rules, 5-part format, and exam-ready model reports.',
   },
   {
-    id: 'b2-data-types-variables',
+    id: 'eng-b3-effective-writing-supplementary',
+    examId: 'communicative-english',
     sectionId: 'section-b',
-    orderInSection: 2,
+    orderInSection: 3,
     globalOrder: 5,
-    title: 'Data Types, Variables and Type Conversion',
+    title: 'Effective Writing & Supplementary PYQ Formats',
     shortDescription:
-      'Primitive and derived types, identifiers, constants, modifiers, implicit promotion, and explicit casting.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Guidelines for effective writing (PYQ) plus clearly labelled supplementary Notice & Resume formats.',
+    isSupplementary: true,
   },
+
+  // SECTION C — Academic Reading (Section 1)
   {
-    id: 'b3-operators-expressions',
-    sectionId: 'section-b',
-    orderInSection: 3,
+    id: 'eng-c1-reading-skills-purposes',
+    examId: 'communicative-english',
+    sectionId: 'section-c',
+    orderInSection: 1,
     globalOrder: 6,
-    title: 'Operators, Expressions and Precedence',
+    title: 'Reading Skills, Meaning & Purposes of Reading',
     shortDescription:
-      'Arithmetic, relational, logical, bitwise, assignment, and conditional operators with precedence rules.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Tactics to enhance reading (skim, scan, preview), reading for meaning, and purposes of reading.',
   },
   {
-    id: 'b4-io-functions',
-    sectionId: 'section-b',
-    orderInSection: 4,
+    id: 'eng-c2-continuing-ideas',
+    examId: 'communicative-english',
+    sectionId: 'section-c',
+    orderInSection: 2,
     globalOrder: 7,
-    title: 'Input/Output Functions (printf, scanf, getchar, putchar)',
+    title: 'Skills & Strategies 1: Continuing Ideas',
     shortDescription:
-      'Formatted and character-based standard I/O, format specifiers, escape sequences, and address-of usage.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Tracking reference markers (this, these, such) and summary nouns across sentences.',
   },
   {
-    id: 'b5-preprocessor-directives',
-    sectionId: 'section-b',
-    orderInSection: 5,
+    id: 'eng-c3-cause-and-effect',
+    examId: 'communicative-english',
+    sectionId: 'section-c',
+    orderInSection: 3,
     globalOrder: 8,
-    title: 'Preprocessor Directives (#include, #define)',
+    title: 'Skills & Strategies 2: Cause and Effect',
     shortDescription:
-      'Compile-time text substitution, header inclusion, object-like and function-like macros.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Spotting cause-and-effect markers (because of, due to, resulted in) and causal chains.',
   },
   {
-    id: 'b6-conditional-statements',
-    sectionId: 'section-b',
-    orderInSection: 6,
+    id: 'eng-c4-passive-voice-comprehension',
+    examId: 'communicative-english',
+    sectionId: 'section-c',
+    orderInSection: 4,
     globalOrder: 9,
-    title: 'Conditional Statements (if-else, switch)',
+    title: 'Skills & Strategies 3: Passive Voice & Practice Passage',
     shortDescription:
-      'Branching control flow with if, if-else, nested if, else-if ladder, and switch-case.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Recognising passive structures in academic texts plus Section 1 comprehension practice.',
   },
+
+  // SECTION D — Advanced Academic Reading (Section 2)
   {
-    id: 'b7-looping-statements',
-    sectionId: 'section-b',
-    orderInSection: 7,
+    id: 'eng-d1-main-ideas-ehft',
+    examId: 'communicative-english',
+    sectionId: 'section-d',
+    orderInSection: 1,
     globalOrder: 10,
-    title: 'Looping Statements (for, while, do-while)',
+    title: 'Skills & Strategies 4: Main Ideas (EHFT Strategy)',
     shortDescription:
-      'Entry-controlled and exit-controlled iteration, loop control components, and nested loops.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Early Hypothesis Formation & Testing, pivot words (however/although), and rejecting distractors.',
   },
   {
-    id: 'b8-jump-statements',
-    sectionId: 'section-b',
-    orderInSection: 8,
+    id: 'eng-d2-inferences-tone-purpose',
+    examId: 'communicative-english',
+    sectionId: 'section-d',
+    orderInSection: 2,
     globalOrder: 11,
-    title: 'Jump Statements (break, continue, goto)',
+    title: 'Inferences, Implied Meaning & Paragraph Prediction',
     shortDescription:
-      'Unconditional transfer of control inside loops and switch blocks, and cautions around goto.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Drawing logical inferences, reading author’s tone/purpose, and predicting preceding paragraphs.',
   },
   {
-    id: 'b9-arrays',
-    sectionId: 'section-b',
-    orderInSection: 9,
+    id: 'eng-d3-complex-passage-practice',
+    examId: 'communicative-english',
+    sectionId: 'section-d',
+    orderInSection: 3,
     globalOrder: 12,
-    title: 'Arrays (1D and 2D)',
+    title: 'Section 2 Advanced Reading Comprehension Practice',
     shortDescription:
-      'Contiguous fixed-size collections, zero-based indexing, bounds safety, and matrix operations.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-
-  // SECTION C — Functions and Pointers
-  {
-    id: 'c1-pointers-arithmetic',
-    sectionId: 'section-c',
-    orderInSection: 1,
-    globalOrder: 13,
-    title: 'Pointers and Pointer Arithmetic',
-    shortDescription:
-      'Memory addresses, dereferencing, null pointers, pointer arithmetic, and array-pointer equivalence.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'c2-library-user-functions',
-    sectionId: 'section-c',
-    orderInSection: 2,
-    globalOrder: 14,
-    title: 'Library and User-Defined Functions',
-    shortDescription:
-      'Modular decomposition using prototypes, definitions, calls, parameters, and return values.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'c3-call-by-value-reference',
-    sectionId: 'section-c',
-    orderInSection: 3,
-    globalOrder: 15,
-    title: 'Call by Value and Call by Reference',
-    shortDescription:
-      'Value-passing semantics in C and simulating call-by-reference using pointer parameters.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'c4-recursion',
-    sectionId: 'section-c',
-    orderInSection: 4,
-    globalOrder: 16,
-    title: 'Recursion',
-    shortDescription:
-      'Self-referential functions, base and recursive cases, call stack execution, and classic problems.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'c5-storage-classes',
-    sectionId: 'section-c',
-    orderInSection: 5,
-    globalOrder: 17,
-    title: 'Storage Classes (auto, static, extern, register)',
-    shortDescription:
-      'Scope, lifetime, default initial values, storage location, and linkage of C variables.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'c6-dynamic-memory-allocation',
-    sectionId: 'section-c',
-    orderInSection: 6,
-    globalOrder: 18,
-    title: 'Dynamic Memory Allocation (malloc, calloc, realloc, free)',
-    shortDescription:
-      'Runtime heap allocation, NULL checks, resizing blocks, preventing memory leaks and dangling pointers.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-
-  // SECTION D — Advanced C Concepts
-  {
-    id: 'd1-strings',
-    sectionId: 'section-d',
-    orderInSection: 1,
-    globalOrder: 19,
-    title: 'Strings and String Handling Functions',
-    shortDescription:
-      'Null-terminated character arrays, safe string I/O, and standard string.h library functions.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'd2-structures-unions',
-    sectionId: 'section-d',
-    orderInSection: 2,
-    globalOrder: 20,
-    title: 'Structures and Unions',
-    shortDescription:
-      'User-defined heterogeneous types, member access, arrays/pointers to structs, and shared union memory.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'd3-reference-variables',
-    sectionId: 'section-d',
-    orderInSection: 3,
-    globalOrder: 21,
-    title: 'Reference Variables',
-    shortDescription:
-      'Clarifying reference variables in C vs C++, why standard C lacks C++ references, and pointer alternatives.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'd4-searching',
-    sectionId: 'section-d',
-    orderInSection: 4,
-    globalOrder: 22,
-    title: 'Searching (Linear and Binary Search)',
-    shortDescription:
-      'Sequential scanning vs divide-and-conquer search on sorted arrays, dry runs, and complexity.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'd5-sorting',
-    sectionId: 'section-d',
-    orderInSection: 5,
-    globalOrder: 23,
-    title: 'Sorting (Bubble, Selection and Insertion Sort)',
-    shortDescription:
-      'Comparison-based sorting algorithms, pass-by-pass dry runs, implementations, and complexity comparison.',
-    isProgrammingTopic: true,
-    isContentReady: false,
-  },
-  {
-    id: 'd6-file-handling',
-    sectionId: 'section-d',
-    orderInSection: 6,
-    globalOrder: 24,
-    title: 'File Handling in C',
-    shortDescription:
-      'Persistent file I/O using FILE pointers, fopen/fclose, file modes, and text read/write functions.',
-    isProgrammingTopic: true,
-    isContentReady: false,
+      'Multi-paragraph practice passage with main-idea matching, context vocabulary, and inferences.',
   },
 ];
 
-export const TOPICS: TopicRecord[] = RAW_TOPICS.map((topic) => {
+export const ENGLISH_TOPICS: TopicRecord[] = RAW_ENGLISH_TOPICS.map((topic) => {
   const lessonContent = LESSONS[topic.id];
   return {
     ...topic,
@@ -320,29 +198,29 @@ export const TOPICS: TopicRecord[] = RAW_TOPICS.map((topic) => {
 });
 
 export function getSectionById(sectionId: string): SectionMeta | undefined {
-  return SECTIONS.find((section) => section.id === sectionId);
+  return ENGLISH_SECTIONS.find((section) => section.id === sectionId);
 }
 
 export function getTopicsBySection(sectionId: SectionId): TopicRecord[] {
-  return TOPICS.filter((topic) => topic.sectionId === sectionId).sort(
+  return ENGLISH_TOPICS.filter((topic) => topic.sectionId === sectionId).sort(
     (a, b) => a.orderInSection - b.orderInSection
   );
 }
 
 export function getTopicById(topicId: string): TopicRecord | undefined {
-  return TOPICS.find((topic) => topic.id === topicId);
+  return ENGLISH_TOPICS.find((topic) => topic.id === topicId);
 }
 
 export function getAdjacentTopics(topicId: string): {
   previous: TopicRecord | null;
   next: TopicRecord | null;
 } {
-  const index = TOPICS.findIndex((topic) => topic.id === topicId);
+  const index = ENGLISH_TOPICS.findIndex((topic) => topic.id === topicId);
   if (index === -1) {
     return { previous: null, next: null };
   }
   return {
-    previous: index > 0 ? TOPICS[index - 1] : null,
-    next: index < TOPICS.length - 1 ? TOPICS[index + 1] : null,
+    previous: index > 0 ? ENGLISH_TOPICS[index - 1] : null,
+    next: index < ENGLISH_TOPICS.length - 1 ? ENGLISH_TOPICS[index + 1] : null,
   };
 }

@@ -1,11 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Circle,
-  Clock,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Circle } from 'lucide-react';
 import { getSectionById, getTopicsBySection } from '../data/syllabus';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar } from '../components/ProgressBar';
@@ -21,15 +15,12 @@ export function SectionPage() {
         <h1 className="text-lg font-semibold text-[#F5F6F7]">
           Section not found
         </h1>
-        <p className="mt-2 text-sm text-[#9BA3AB]">
-          The requested syllabus section does not exist.
-        </p>
         <Link
-          to="/"
+          to="/english"
           className="mt-4 inline-flex items-center gap-2 rounded-md bg-[#1B2025] px-4 py-2 text-sm font-medium text-[#F5F6F7] hover:bg-white/10"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Home
+          Back to Communicative English-I
         </Link>
       </div>
     );
@@ -40,12 +31,17 @@ export function SectionPage() {
 
   return (
     <div className="space-y-6">
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-xs text-[#9BA3AB]">
-        <ol className="flex items-center gap-2">
+        <ol className="flex flex-wrap items-center gap-2">
           <li>
             <Link to="/" className="hover:text-[#F5F6F7]">
               Home
+            </Link>
+          </li>
+          <li>/</li>
+          <li>
+            <Link to="/english" className="hover:text-[#F5F6F7]">
+              Communicative English-I
             </Link>
           </li>
           <li>/</li>
@@ -53,10 +49,9 @@ export function SectionPage() {
         </ol>
       </nav>
 
-      {/* Section Header */}
       <header className="rounded-lg border border-white/10 bg-[#14181C] p-6">
         <div className="font-mono text-xs font-medium text-[#B5F36A]">
-          SECTION {section.code}
+          SECTION {section.code} · {section.referenceText}
         </div>
         <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#F5F6F7]">
           {section.title}
@@ -74,10 +69,9 @@ export function SectionPage() {
         </div>
       </header>
 
-      {/* Topic List */}
-      <section className="space-y-3" aria-label="Section topics">
+      <section className="space-y-3" aria-label="Section lessons">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-[#9BA3AB]">
-          Topics ({topics.length})
+          Lessons ({topics.length})
         </h2>
 
         <div className="divide-y divide-white/10 overflow-hidden rounded-lg border border-white/10 bg-[#14181C]">
@@ -87,7 +81,7 @@ export function SectionPage() {
             return (
               <Link
                 key={topic.id}
-                to={`/topic/${topic.id}`}
+                to={`/english/topic/${topic.id}`}
                 className="group flex items-start justify-between gap-4 p-4 transition-colors hover:bg-[#1B2025]"
               >
                 <div className="flex items-start gap-3.5">
@@ -113,10 +107,9 @@ export function SectionPage() {
                       <h3 className="text-sm font-semibold text-[#F5F6F7] group-hover:text-[#B5F36A] sm:text-base">
                         {topic.title}
                       </h3>
-                      {!topic.isContentReady && (
-                        <span className="inline-flex items-center gap-1 rounded border border-white/10 bg-[#1B2025] px-2 py-0.5 text-[11px] text-[#9BA3AB]">
-                          <Clock className="h-3 w-3" />
-                          Phase 2 Pending
+                      {topic.isSupplementary && (
+                        <span className="rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
+                          Supplementary (PYQ)
                         </span>
                       )}
                     </div>

@@ -2,46 +2,80 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
+  Cpu,
   FileText,
   HelpCircle,
 } from 'lucide-react';
-import { SECTIONS, getTopicById } from '../data/syllabus';
+import {
+  ELECTRONICS_EXAM_META,
+  ENGLISH_EXAM_META,
+  ENGLISH_SECTIONS,
+  ENGLISH_TOPICS,
+  getTopicById,
+} from '../data/syllabus';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar } from '../components/ProgressBar';
 
 export function HomePage() {
-  const { overallProgress, getSectionProgress, nextIncompleteTopicId } =
-    useProgress();
+  const { overallProgress, nextIncompleteTopicId } = useProgress();
   const nextTopic = getTopicById(nextIncompleteTopicId);
 
   return (
     <div className="space-y-8">
-      {/* Hero / Header */}
-      <section className="rounded-lg border border-white/10 bg-[#14181C] p-6">
+      <header className="space-y-2">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#B5F36A]/25 bg-[#B5F36A]/10 px-3 py-1 text-xs font-medium text-[#B5F36A]">
-          MCA FYIP Semester-I · CSL1010
+          MCA FYIP · Semester-I
         </div>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#F5F6F7] sm:text-3xl">
-          C QUEST
+        <h1 className="text-2xl font-bold tracking-tight text-[#F5F6F7] sm:text-3xl">
+          Semester-I Exam Preparation
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9BA3AB] sm:text-base">
-          A structured, exam-oriented digital textbook covering all 4 sections
-          and 24 topics of the C Programming syllabus in sequential order.
+        <p className="text-sm text-[#9BA3AB]">
+          Concise, syllabus-aligned study companion for your upcoming
+          Semester-I examinations.
         </p>
+      </header>
 
-        <div className="mt-6 space-y-4">
-          <ProgressBar
-            completed={overallProgress.completed}
-            total={overallProgress.total}
-            label="Syllabus Completion"
-          />
+      {/* Two Clearly Separated Examination Cards */}
+      <section
+        className="grid gap-5 md:grid-cols-2"
+        aria-label="Semester-I Examinations"
+      >
+        {/* 1. COMMUNICATIVE ENGLISH-I */}
+        <div className="flex flex-col justify-between rounded-lg border border-white/10 bg-[#14181C] p-6">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#B5F36A]">
+                <BookOpen className="h-3.5 w-3.5" />
+                {ENGLISH_EXAM_META.courseCode}
+              </span>
+              <span className="rounded-full border border-[#B5F36A]/30 bg-[#B5F36A]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#B5F36A]">
+                Ready
+              </span>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div>
+              <h2 className="text-xl font-bold text-[#F5F6F7]">
+                {ENGLISH_EXAM_META.title}
+              </h2>
+              <p className="mt-1 text-xs text-[#9BA3AB]">
+                {ENGLISH_SECTIONS.length} Sections · {ENGLISH_TOPICS.length}{' '}
+                Lessons · {ENGLISH_EXAM_META.totalMarks} Marks (
+                {ENGLISH_EXAM_META.duration})
+              </p>
+            </div>
+
+            <ProgressBar
+              completed={overallProgress.completed}
+              total={overallProgress.total}
+              label="Study Progress"
+            />
+          </div>
+
+          <div className="mt-6 space-y-2.5">
             {nextTopic && (
               <Link
-                to={`/topic/${nextTopic.id}`}
-                className="inline-flex items-center gap-2 rounded-md bg-[#B5F36A] px-4 py-2.5 text-sm font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
+                to={`/english/topic/${nextTopic.id}`}
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-[#B5F36A] px-4 py-2.5 text-sm font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
               >
                 <span>
                   {overallProgress.completed === 0
@@ -54,93 +88,63 @@ export function HomePage() {
               </Link>
             )}
 
-            <Link
-              to="/questions"
-              className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#1B2025] px-4 py-2.5 text-sm font-medium text-[#F5F6F7] transition-colors hover:bg-white/10"
-            >
-              <HelpCircle className="h-4 w-4 text-[#9BA3AB]" />
-              <span>Question Bank</span>
-            </Link>
+            <div className="grid grid-cols-3 gap-2">
+              <Link
+                to="/english"
+                className="flex items-center justify-center rounded-md border border-white/10 bg-[#1B2025] px-2.5 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-white/10"
+              >
+                Overview
+              </Link>
+              <Link
+                to="/english/questions"
+                className="flex items-center justify-center gap-1 rounded-md border border-white/10 bg-[#1B2025] px-2.5 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-white/10"
+              >
+                <HelpCircle className="h-3.5 w-3.5 text-[#9BA3AB]" />
+                <span>Q&amp;A</span>
+              </Link>
+              <Link
+                to="/english/revision"
+                className="flex items-center justify-center gap-1 rounded-md border border-white/10 bg-[#1B2025] px-2.5 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-white/10"
+              >
+                <FileText className="h-3.5 w-3.5 text-[#9BA3AB]" />
+                <span>Revision</span>
+              </Link>
+            </div>
+          </div>
+        </div>
 
-            <Link
-              to="/revision"
-              className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#1B2025] px-4 py-2.5 text-sm font-medium text-[#F5F6F7] transition-colors hover:bg-white/10"
-            >
-              <FileText className="h-4 w-4 text-[#9BA3AB]" />
-              <span>Quick Revision</span>
-            </Link>
+        {/* 2. FUNDAMENTALS OF ELECTRONICS (Empty Section) */}
+        <div className="flex flex-col justify-between rounded-lg border border-dashed border-white/15 bg-[#14181C]/60 p-6">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#9BA3AB]">
+                <Cpu className="h-3.5 w-3.5" />
+                EXAM 2
+              </span>
+              <span className="rounded-full border border-white/10 bg-[#1B2025] px-2.5 py-0.5 text-[11px] font-medium text-[#9BA3AB]">
+                Empty
+              </span>
+            </div>
+
+            <div>
+              <h2 className="text-xl font-bold text-[#F5F6F7]">
+                {ELECTRONICS_EXAM_META.title}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#9BA3AB]">
+                Syllabus and study material coming soon.
+              </p>
+            </div>
           </div>
 
-          {nextTopic && (
-            <p className="text-xs text-[#9BA3AB]">
-              Next up:{' '}
-              <span className="font-medium text-[#F5F6F7]">
-                {nextTopic.title}
-              </span>
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* Syllabus Sections */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#F5F6F7]">
-            Syllabus Sections
-          </h2>
-          <span className="font-mono text-xs text-[#9BA3AB]">
-            4 Sections · 24 Topics
-          </span>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {SECTIONS.map((section) => {
-            const stats = getSectionProgress(section.id);
-            const isSectionDone =
-              stats.total > 0 && stats.completed === stats.total;
-
-            return (
-              <Link
-                key={section.id}
-                to={`/section/${section.id}`}
-                className="group flex flex-col justify-between rounded-lg border border-white/10 bg-[#14181C] p-5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#1B2025]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#B5F36A]">
-                      <BookOpen className="h-3.5 w-3.5" />
-                      SECTION {section.code}
-                    </span>
-                    {isSectionDone ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#B5F36A]">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Done
-                      </span>
-                    ) : (
-                      <span className="font-mono text-xs text-[#9BA3AB]">
-                        {stats.completed}/{stats.total} topics
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="mt-2 text-base font-semibold text-[#F5F6F7] group-hover:text-[#B5F36A]">
-                    {section.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#9BA3AB]">
-                    {section.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-2">
-                  <ProgressBar
-                    completed={stats.completed}
-                    total={stats.total}
-                    showCount={false}
-                  />
-                </div>
-              </Link>
-            );
-          })}
+          <div className="mt-6">
+            <Link
+              to="/electronics"
+              className="flex w-full items-center justify-center gap-2 rounded-md border border-white/10 bg-[#1B2025] px-4 py-2.5 text-sm font-medium text-[#F5F6F7] transition-colors hover:bg-white/10"
+            >
+              <span>Open Section</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

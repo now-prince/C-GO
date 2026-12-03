@@ -1,40 +1,56 @@
+export type ExamId = 'communicative-english' | 'fundamentals-of-electronics';
+
 export type SectionId = 'section-a' | 'section-b' | 'section-c' | 'section-d';
 
 export interface SectionMeta {
   id: SectionId;
   code: 'A' | 'B' | 'C' | 'D';
   title: string;
+  referenceText: string;
   description: string;
   order: number;
 }
 
-export interface SubtopicConcept {
-  title: string;
-  explanation: string;
-  points?: string[];
+export interface VocabularyEntry {
+  word: string;
+  partOfSpeech: string;
+  meaning: string;
+  usage: string;
+  example: string;
+  commonMistake?: string;
 }
 
-export interface SyntaxItem {
-  label: string;
-  syntax: string;
-  notes?: string;
+export interface UsagePair {
+  useThis: string;
+  avoidThis: string;
+  note?: string;
 }
 
-export interface CodeExample {
+export interface LessonExample {
   title: string;
-  problemStatement: string;
-  code: string;
-  expectedOutput: string;
-  approach: string;
-  lineExplanations: string[];
-  edgeCases?: string[];
-}
-
-export interface DiagramBlock {
-  title: string;
-  caption?: string;
-  /** Structured text/ASCII or SVG/HTML representation rendered safely */
+  prompt?: string;
   content: string;
+  note?: string;
+}
+
+export interface PassageMCQ {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface PassageShortQA {
+  question: string;
+  answer: string;
+}
+
+export interface ReadingPassage {
+  title: string;
+  label: string;
+  passage: string[];
+  mcqs?: PassageMCQ[];
+  shortQuestions?: PassageShortQA[];
 }
 
 export interface QuestionAnswer {
@@ -42,45 +58,49 @@ export interface QuestionAnswer {
   question: string;
   category:
     | 'Definition'
-    | 'Conceptual'
-    | 'Difference'
-    | 'Syntax'
-    | 'Output'
-    | 'Programming';
+    | 'Short Answer'
+    | 'Descriptive'
+    | 'Vocabulary'
+    | 'Usage'
+    | 'Reading MCQ'
+    | 'Letter Writing'
+    | 'Report Writing';
+  /** Concise, exam-ready answer; ends with "Remember with an analogy: ..." */
   answer: string;
-  codeSnippet?: string;
-  expectedOutput?: string;
 }
 
 export interface RevisionNotes {
   summaryPoints: string[];
-  keySyntax?: string[];
-  importantDistinctions?: string[];
+  keyFormats?: string[];
   examTips?: string[];
 }
 
 export interface TopicLessonContent {
-  introduction: string;
-  simpleExplanation: string;
-  examDefinition: string;
-  detailedExplanation: string[];
-  subtopics: SubtopicConcept[];
-  syntax?: SyntaxItem[];
-  diagrams?: DiagramBlock[];
-  examples?: CodeExample[];
+  whatItMeans: string;
+  importantPoints: string[];
+  examReadyAnswer?: string;
+  vocabularyItems?: VocabularyEntry[];
+  usagePairs?: UsagePair[];
+  formatTemplate?: {
+    title: string;
+    template: string;
+    parts?: string[];
+  };
+  examples?: LessonExample[];
+  readingPassages?: ReadingPassage[];
   questions: QuestionAnswer[];
   revision: RevisionNotes;
 }
 
 export interface TopicRecord {
   id: string;
+  examId: ExamId;
   sectionId: SectionId;
   orderInSection: number;
   globalOrder: number;
   title: string;
   shortDescription: string;
-  isProgrammingTopic: boolean;
-  /** True once Phase 2 educational content has been authored for this topic */
+  isSupplementary?: boolean;
   isContentReady: boolean;
   content?: TopicLessonContent;
 }
