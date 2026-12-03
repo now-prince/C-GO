@@ -1,106 +1,47 @@
-export type ExamId = 'communicative-english' | 'fundamentals-of-electronics';
+export type ReadingUnitId = 'unit-1' | 'unit-2';
 
-export type SectionId = 'section-a' | 'section-b' | 'section-c' | 'section-d';
+export interface ReadingQuestion {
+  question: string;
+  options?: string[];
+  answer: string;
+}
 
-export interface SectionMeta {
-  id: SectionId;
-  code: 'A' | 'B' | 'C' | 'D';
+export interface AcademicReading {
+  id: string;
+  unitId: ReadingUnitId;
+  orderInUnit: number;
+  globalOrder: number;
+  label: string;
   title: string;
-  referenceText: string;
-  description: string;
-  order: number;
+  /** Part A: Complete reading or study excerpt + copyright note where applicable */
+  isFullOriginalText: boolean;
+  sourceNote?: string;
+  paragraphs: string[];
+  /** Part B: Questions given in the textbook (Main Idea Check & A Closer Look) */
+  textbookQuestions: ReadingQuestion[];
+  /** Part C: Additional exam-relevant questions (PYQ patterns) */
+  additionalQuestions: ReadingQuestion[];
+  /** Part D: Concise reading summary */
+  summary: string;
 }
 
-export interface VocabularyEntry {
+export interface VocabularyWord {
+  id: string;
   word: string;
-  partOfSpeech: string;
   meaning: string;
-  usage: string;
-  example: string;
-  commonMistake?: string;
+  analogy: string;
+  source: 'The Written Word' | 'Making Connections (Unit 1)' | 'Making Connections (Unit 2)';
+  isHighFrequency?: boolean;
 }
 
-export interface UsagePair {
-  useThis: string;
-  avoidThis: string;
-  note?: string;
-}
-
-export interface LessonExample {
+export interface ModelDocument {
   title: string;
   prompt?: string;
   content: string;
-  note?: string;
 }
 
-export interface PassageMCQ {
-  question: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
-
-export interface PassageShortQA {
+export interface SolvedPYQ {
+  year: string;
   question: string;
   answer: string;
-}
-
-export interface ReadingPassage {
-  title: string;
-  label: string;
-  passage: string[];
-  mcqs?: PassageMCQ[];
-  shortQuestions?: PassageShortQA[];
-}
-
-export interface QuestionAnswer {
-  id: string;
-  question: string;
-  category:
-    | 'Definition'
-    | 'Short Answer'
-    | 'Descriptive'
-    | 'Vocabulary'
-    | 'Usage'
-    | 'Reading MCQ'
-    | 'Letter Writing'
-    | 'Report Writing';
-  /** Concise, exam-ready answer; ends with "Remember with an analogy: ..." */
-  answer: string;
-}
-
-export interface RevisionNotes {
-  summaryPoints: string[];
-  keyFormats?: string[];
-  examTips?: string[];
-}
-
-export interface TopicLessonContent {
-  whatItMeans: string;
-  importantPoints: string[];
-  examReadyAnswer?: string;
-  vocabularyItems?: VocabularyEntry[];
-  usagePairs?: UsagePair[];
-  formatTemplate?: {
-    title: string;
-    template: string;
-    parts?: string[];
-  };
-  examples?: LessonExample[];
-  readingPassages?: ReadingPassage[];
-  questions: QuestionAnswer[];
-  revision: RevisionNotes;
-}
-
-export interface TopicRecord {
-  id: string;
-  examId: ExamId;
-  sectionId: SectionId;
-  orderInSection: number;
-  globalOrder: number;
-  title: string;
-  shortDescription: string;
-  isSupplementary?: boolean;
-  isContentReady: boolean;
-  content?: TopicLessonContent;
 }

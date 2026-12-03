@@ -1,19 +1,19 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import {
   BookOpen,
   Cpu,
   Download,
-  FileText,
+  FileSpreadsheet,
   GraduationCap,
-  HelpCircle,
   Home,
+  Layers,
   LayoutGrid,
+  Mail,
   Menu,
   RotateCcw,
   X,
 } from 'lucide-react';
-import { ENGLISH_SECTIONS } from '../data/syllabus';
 import { useProgress } from '../context/ProgressContext';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
 import { ProgressBar } from './ProgressBar';
@@ -22,8 +22,7 @@ import { ResetProgressDialog } from './ResetProgressDialog';
 export function Layout({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
-  const location = useLocation();
-  const { overallProgress, getSectionProgress, resetProgress } = useProgress();
+  const { overallProgress, resetProgress } = useProgress();
   const { canInstall, promptInstall, dismissInstall } = useInstallPrompt();
 
   const closeDrawer = () => setDrawerOpen(false);
@@ -81,29 +80,13 @@ export function Layout({ children }: { children: ReactNode }) {
             onClick={closeDrawer}
           >
             <LayoutGrid className="h-4 w-4" />
-            <span>English-I Overview</span>
-          </NavLink>
-          <NavLink
-            to="/english/questions"
-            className={navLinkClass}
-            onClick={closeDrawer}
-          >
-            <HelpCircle className="h-4 w-4" />
-            <span>Question Bank</span>
-          </NavLink>
-          <NavLink
-            to="/english/revision"
-            className={navLinkClass}
-            onClick={closeDrawer}
-          >
-            <FileText className="h-4 w-4" />
-            <span>Quick Revision</span>
+            <span>English Overview</span>
           </NavLink>
         </nav>
 
         <div>
           <div className="mb-2 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            <span>English-I Sections</span>
+            <span>Communicative English</span>
             <span className="font-mono">
               {overallProgress.completed}/{overallProgress.total}
             </span>
@@ -115,34 +98,39 @@ export function Layout({ children }: { children: ReactNode }) {
               showCount={false}
             />
           </div>
-          <nav className="space-y-1" aria-label="English sections">
-            {ENGLISH_SECTIONS.map((section) => {
-              const stats = getSectionProgress(section.id);
-              const isSectionActive =
-                location.pathname === `/english/section/${section.id}`;
-              return (
-                <Link
-                  key={section.id}
-                  to={`/english/section/${section.id}`}
-                  onClick={closeDrawer}
-                  className={`flex items-center justify-between rounded-md px-3 py-2 text-sm transition-colors ${
-                    isSectionActive
-                      ? 'bg-[#B5F36A]/10 text-[#B5F6F7] text-[#B5F36A]'
-                      : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2 truncate">
-                    <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">
-                      {section.code}. {section.title}
-                    </span>
-                  </span>
-                  <span className="ml-2 shrink-0 font-mono text-xs text-[#9BA3AB]">
-                    {stats.completed}/{stats.total}
-                  </span>
-                </Link>
-              );
-            })}
+          <nav className="space-y-1" aria-label="Communicative English sections">
+            <NavLink
+              to="/english/readings"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <BookOpen className="h-4 w-4 shrink-0" />
+              <span>1. Academic Readings</span>
+            </NavLink>
+            <NavLink
+              to="/english/vocabulary"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <Layers className="h-4 w-4 shrink-0" />
+              <span>2. Vocabulary</span>
+            </NavLink>
+            <NavLink
+              to="/english/report-writing"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <FileSpreadsheet className="h-4 w-4 shrink-0" />
+              <span>3. Report Writing</span>
+            </NavLink>
+            <NavLink
+              to="/english/letter-writing"
+              className={navLinkClass}
+              onClick={closeDrawer}
+            >
+              <Mail className="h-4 w-4 shrink-0" />
+              <span>4. Letter Writing</span>
+            </NavLink>
           </nav>
         </div>
 

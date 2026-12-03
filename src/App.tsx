@@ -10,11 +10,12 @@ import { ProgressProvider } from './context/ProgressContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { EnglishOverviewPage } from './pages/EnglishOverviewPage';
+import { ReadingsListPage } from './pages/ReadingsListPage';
+import { ReadingDetailPage } from './pages/ReadingDetailPage';
+import { VocabularyPage } from './pages/VocabularyPage';
+import { ReportWritingPage } from './pages/ReportWritingPage';
+import { LetterWritingPage } from './pages/LetterWritingPage';
 import { ElectronicsPage } from './pages/ElectronicsPage';
-import { SectionPage } from './pages/SectionPage';
-import { TopicPage } from './pages/TopicPage';
-import { QuestionBankPage } from './pages/QuestionBankPage';
-import { RevisionPage } from './pages/RevisionPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,13 +34,20 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/english" element={<EnglishOverviewPage />} />
+            <Route path="/english/readings" element={<ReadingsListPage />} />
             <Route
-              path="/english/section/:sectionId"
-              element={<SectionPage />}
+              path="/english/readings/:readingId"
+              element={<ReadingDetailPage />}
             />
-            <Route path="/english/topic/:topicId" element={<TopicPage />} />
-            <Route path="/english/questions" element={<QuestionBankPage />} />
-            <Route path="/english/revision" element={<RevisionPage />} />
+            <Route path="/english/vocabulary" element={<VocabularyPage />} />
+            <Route
+              path="/english/report-writing"
+              element={<ReportWritingPage />}
+            />
+            <Route
+              path="/english/letter-writing"
+              element={<LetterWritingPage />}
+            />
             <Route path="/electronics" element={<ElectronicsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

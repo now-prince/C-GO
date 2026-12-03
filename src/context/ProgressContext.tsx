@@ -7,10 +7,10 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { ENGLISH_TOPICS, getTopicsBySection } from '../data/syllabus';
-import type { SectionId } from '../types/syllabus';
+import { ACADEMIC_READINGS, getReadingsByUnit } from '../data/readings';
+import type { ReadingUnitId } from '../types/syllabus';
 
-const STORAGE_KEY = 'sem1_exam_prep_progress_v1';
+const STORAGE_KEY = 'sem1_english_readings_progress_v2';
 
 interface ProgressStats {
   completed: number;
@@ -19,14 +19,13 @@ interface ProgressStats {
 }
 
 interface ProgressContextValue {
-  completedTopicIds: string[];
-  isTopicCompleted: (topicId: string) => boolean;
-  toggleTopicCompletion: (topicId: string) => void;
-  setTopicCompletion: (topicId: string, completed: boolean) => void;
+  completedReadingIds: string[];
+  isReadingCompleted: (readingId: string) => boolean;
+  toggleReadingCompletion: (readingId: string) => void;
   resetProgress: () => void;
   overallProgress: ProgressStats;
-  getSectionProgress: (sectionId: SectionId) => ProgressStats;
-  nextIncompleteTopicId: string;
+  getUnitProgress: (unitId: ReadingUnitId) => ProgressStats;
+  nextIncompleteReadingId: string;
 }
 
 const ProgressContext = createContext<ProgressContextValue | undefined>(undefined);
@@ -37,9 +36,9 @@ function loadStoredProgress(): string[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    const validTopicIds = new Set(ENGLISH_TOPICS.map((t) => t.id));
+    const validIds = new Set(ACADEMIC_READINGS.map((r) => r.id));
     return parsed.filter(
-      (id): id is string => typeof id === 'string' && validTopicIds.has(id)
+      (id): id is string => typeof id === 'string' && validIds.has(id)
     );
   } catch {
     return [];
@@ -47,7 +46,7 @@ function loadStoredProgress(): string[] {
 }
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [completedTopicIds, setCompletedTopicIds] = useState<string[]>(() =>
+  const [completedReadingIds, setCompletedReadingIds] = useState<string[]>(() =>
     loadStoredProgress()
   );
 
@@ -55,45 +54,33 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify(completedTopicIds)
+        JSON.stringify(completedReadingIds)
       );
     } catch {
       // Ignore storage errors gracefully
     }
-  }, [completedTopicIds]);
+  }, [completedReadingIds]);
 
   const completedSet = useMemo(
-    () => new Set(completedTopicIds),
-    [completedTopicIds]
+    () => new Set(completedReadingIds),
+    [completedReadingIds]
   );
 
-  const isTopicCompleted = useCallback(
-    (topicId: string) => completedSet.has(topicId),
+  const isReadingCompleted = useCallback(
+    (readingId: string) => completedSet.has(readingId),
     [completedSet]
   );
 
-  const setTopicCompletion = useCallback(
-    (topicId: string, completed: boolean) => {
-      setCompletedTopicIds((prev) => {
-        const exists = prev.includes(topicId);
-        if (completed && !exists) return [...prev, topicId];
-        if (!completed && exists) return prev.filter((id) => id !== topicId);
-        return prev;
-      });
-    },
-    []
-  );
-
-  const toggleTopicCompletion = useCallback((topicId: string) => {
-    setCompletedTopicIds((prev) =>
-      prev.includes(topicId)
-        ? prev.filter((id) => id !== topicId)
-        : [...prev, topicId]
+  const toggleReadingCompletion = useCallback((readingId: string) => {
+    setCompletedReadingIds((prev) =>
+      prev.includes(readingId)
+        ? prev.filter((id) => id !== readingId)
+        : [...prev, readingId]
     );
   }, []);
 
   const resetProgress = useCallback(() => {
-    setCompletedTopicIds([]);
+    setCompletedReadingIds([]);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -102,18 +89,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const overallProgress = useMemo<ProgressStats>(() => {
-    const total = ENGLISH_TOPICS.length;
-    const completed = completedTopicIds.length;
+    const total = ACADEMIC_READINGS.length;
+    const completed = completedReadingIds.length;
     const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed, total, percentage };
-  }, [completedTopicIds]);
+  }, [completedReadingIds]);
 
-  const getSectionProgress = useCallback(
-    (sectionId: SectionId): ProgressStats => {
-      const sectionTopics = getTopicsBySection(sectionId);
-      const total = sectionTopics.length;
-      const completed = sectionTopics.filter((t) =>
-        completedSet.has(t.id)
+  const getUnitProgress = useCallback(
+    (unitId: ReadingUnitId): ProgressStats => {
+      const unitReadings = getReadingsByUnit(unitId);
+      const total = unitReadings.length;
+      const completed = unitReadings.filter((r) =>
+        completedSet.has(r.id)
       ).length;
       const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
       return { completed, total, percentage };
@@ -121,31 +108,31 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [completedSet]
   );
 
-  const nextIncompleteTopicId = useMemo(() => {
-    const firstIncomplete = ENGLISH_TOPICS.find((t) => !completedSet.has(t.id));
-    return firstIncomplete ? firstIncomplete.id : ENGLISH_TOPICS[0].id;
+  const nextIncompleteReadingId = useMemo(() => {
+    const firstIncomplete = ACADEMIC_READINGS.find(
+      (r) => !completedSet.has(r.id)
+    );
+    return firstIncomplete ? firstIncomplete.id : ACADEMIC_READINGS[0].id;
   }, [completedSet]);
 
   const value = useMemo<ProgressContextValue>(
     () => ({
-      completedTopicIds,
-      isTopicCompleted,
-      toggleTopicCompletion,
-      setTopicCompletion,
+      completedReadingIds,
+      isReadingCompleted,
+      toggleReadingCompletion,
       resetProgress,
       overallProgress,
-      getSectionProgress,
-      nextIncompleteTopicId,
+      getUnitProgress,
+      nextIncompleteReadingId,
     }),
     [
-      completedTopicIds,
-      isTopicCompleted,
-      toggleTopicCompletion,
-      setTopicCompletion,
+      completedReadingIds,
+      isReadingCompleted,
+      toggleReadingCompletion,
       resetProgress,
       overallProgress,
-      getSectionProgress,
-      nextIncompleteTopicId,
+      getUnitProgress,
+      nextIncompleteReadingId,
     ]
   );
 
