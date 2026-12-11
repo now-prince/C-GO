@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,6 +25,10 @@ export function ITTopicPage() {
 
   const { isITTopicCompleted, markITTopicCompleted, toggleITTopicCompletion } =
     useProgress();
+
+  useEffect(() => {
+    setOpenQuestionIdx({});
+  }, [topicId]);
 
   if (!topic) {
     return <Navigate to="/it" replace />;
@@ -51,7 +56,13 @@ export function ITTopicPage() {
   };
 
   return (
-    <article className="space-y-6">
+    <motion.article
+      key={topic.id}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: 'easeOut' }}
+      className="space-y-6"
+    >
       <nav aria-label="Breadcrumb" className="text-xs text-[#9BA3AB]">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -389,11 +400,19 @@ export function ITTopicPage() {
                       <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-[#9BA3AB]" />
                     )}
                   </button>
-                  {isOpen && (
-                    <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-[#9BA3AB]">
-                      {q.answer}
-                    </p>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.p
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.18 }}
+                        className="mt-3 overflow-hidden border-t border-white/10 pt-3 text-xs leading-relaxed text-[#9BA3AB]"
+                      >
+                        {q.answer}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -430,6 +449,6 @@ export function ITTopicPage() {
           </button>
         )}
       </footer>
-    </article>
+    </motion.article>
   );
 }

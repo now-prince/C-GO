@@ -6,6 +6,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import { ProgressProvider } from './context/ProgressContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
@@ -24,21 +25,23 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <ProgressProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/it" element={<ITOverviewPage />} />
-            <Route path="/it/section/:sectionId" element={<ITSectionPage />} />
-            <Route path="/it/topic/:topicId" element={<ITTopicPage />} />
-            <Route path="/it/pyqs" element={<ITPYQPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Layout>
-      </BrowserRouter>
-    </ProgressProvider>
+    <MotionConfig reducedMotion="user">
+      <ProgressProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Layout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/it" element={<ITOverviewPage />} />
+              <Route path="/it/section/:sectionId" element={<ITSectionPage />} />
+              <Route path="/it/topic/:topicId" element={<ITTopicPage />} />
+              <Route path="/it/pyqs" element={<ITPYQPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Layout>
+        </BrowserRouter>
+      </ProgressProvider>
+    </MotionConfig>
   );
 }
 

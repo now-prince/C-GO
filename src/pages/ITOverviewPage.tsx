@@ -1,16 +1,52 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FileText, Monitor } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Circle,
+  FileText,
+  Monitor,
+  Search,
+  X,
+} from 'lucide-react';
 import { IT_EXAM_META, IT_SECTIONS } from '../data/syllabus';
 import { IT_TOPICS, getITTopicsBySection } from '../data/it';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar } from '../components/ProgressBar';
 
 export function ITOverviewPage() {
-  const { itProgress, getITSectionProgress, nextIncompleteITTopicId } =
-    useProgress();
+  const [query, setQuery] = useState('');
+  const {
+    itProgress,
+    getITSectionProgress,
+    isITTopicCompleted,
+    nextIncompleteITTopicId,
+  } = useProgress();
+
+  const trimmedQuery = query.trim().toLowerCase();
+  const matchingTopics = useMemo(() => {
+    if (!trimmedQuery) return [];
+    return IT_TOPICS.filter((t) => {
+      if (t.title.toLowerCase().includes(trimmedQuery)) return true;
+      if (
+        t.internalSubtopics?.some((s) =>
+          s.title.toLowerCase().includes(trimmedQuery)
+        )
+      ) {
+        return true;
+      }
+      return false;
+    });
+  }, [trimmedQuery]);
 
   return (
-    <div className="space-y-8">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.24, ease: 'easeOut' }}
+      className="space-y-8"
+    >
       <nav aria-label="Breadcrumb" className="text-xs text-[#9BA3AB]">
         <ol className="flex items-center gap-2">
           <li>
@@ -23,7 +59,7 @@ export function ITOverviewPage() {
         </ol>
       </nav>
 
-      <header className="space-y-4 rounded-lg border border-white/10 bg-[#14181C] p-6">
+      <header className="space-y-4 rounded-xl border border-white/10 bg-[#14181C] p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#B5F36A]">
             <Monitor className="h-3.5 w-3.5" />
@@ -65,6 +101,70 @@ export function ITOverviewPage() {
           </Link>
         </div>
       </header>
+
+      {/* Instant Topic Search */}
+      <section aria-label="Search syllabus topics" className="space-y-3">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9BA3AB]" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search all 30 topics (e.g. Booting, CPU, TCP, Blockchain, Cloud)..."
+            aria-label="Search Fundamentals of IT topics"
+            className="w-full rounded-lg border border-white/10 bg-[#14181C] py-2.5 pl-10 pr-10 text-sm text-[#F5F6F7] placeholder:text-[#9BA3AB]/70 focus:border-[#B5F36A]/50 focus:outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[#9BA3AB] hover:bg-white/10 hover:text-[#F5F6F7]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        {trimmedQuery && (
+          <div className="space-y-2 rounded-lg border border-white/10 bg-[#14181C] p-4">
+            <div className="text-xs font-medium text-[#9BA3AB]">
+              {matchingTopics.length} matching topic
+              {matchingTopics.length === 1 ? '' : 's'}
+            </div>
+            {matchingTopics.length === 0 ? (
+              <p className="text-xs text-[#9BA3AB]">
+                No topics matched &ldquo;{query.trim()}&rdquo;.
+              </p>
+            ) : (
+              <div className="space-y-1.5">
+                {matchingTopics.map((topic) => {
+                  const completed = isITTopicCompleted(topic.id);
+                  return (
+                    <Link
+                      key={topic.id}
+                      to={`/it/topic/${topic.id}`}
+                      className="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-[#1B2025]/60 px-3 py-2.5 text-xs transition-colors hover:border-[#B5F36A]/40"
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        {completed ? (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B5F36A]" />
+                        ) : (
+                          <Circle className="h-4 w-4 shrink-0 text-[#9BA3AB]" />
+                        )}
+                        <span className="truncate font-medium text-[#F5F6F7]">
+                          {topic.order}. {topic.title}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#9BA3AB]" />
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
 
       <section className="space-y-3" aria-label="Syllabus Sections">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-[#9BA3AB]">
@@ -136,6 +236,6 @@ export function ITOverviewPage() {
           <ArrowRight className="h-4 w-4 shrink-0 text-[#9BA3AB] group-hover:text-[#B5F36A]" />
         </Link>
       </section>
-    </div>
+    </motion.div>
   );
 }
