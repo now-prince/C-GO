@@ -1,31 +1,26 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  Calculator,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Circle,
-  Cpu,
   Download,
   FileText,
-  GitCompare,
   GraduationCap,
   Home,
   Menu,
+  Monitor,
   RotateCcw,
   X,
 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
-import { ELECTRONICS_SECTIONS } from '../data/syllabus';
-import {
-  getElectronicsTopicById,
-  getElectronicsTopicsBySection,
-} from '../data/electronics';
+import { IT_SECTIONS } from '../data/syllabus';
+import { getITTopicById, getITTopicsBySection } from '../data/it';
 import { ProgressBar } from './ProgressBar';
 import { ResetProgressDialog } from './ResetProgressDialog';
-import type { ElectronicsSectionId } from '../types/syllabus';
+import type { ITSectionId } from '../types/syllabus';
 
 export function Layout({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -35,25 +30,21 @@ export function Layout({ children }: { children: ReactNode }) {
   >({});
 
   const { pathname } = useLocation();
-  const {
-    electronicsProgress,
-    isElectronicsTopicCompleted,
-    resetProgress,
-  } = useProgress();
+  const { itProgress, isITTopicCompleted, resetProgress } = useProgress();
   const { canInstall, promptInstall, dismissInstall } = useInstallPrompt();
 
   const closeDrawer = () => setDrawerOpen(false);
 
   // Automatically expand the section of the currently viewed topic or section page
   useEffect(() => {
-    const sectionMatch = pathname.match(/^\/electronics\/section\/([^/]+)/);
+    const sectionMatch = pathname.match(/^\/it\/section\/([^/]+)/);
     if (sectionMatch) {
       setExpandedSections((prev) => ({ ...prev, [sectionMatch[1]]: true }));
       return;
     }
-    const topicMatch = pathname.match(/^\/electronics\/topic\/([^/]+)/);
+    const topicMatch = pathname.match(/^\/it\/topic\/([^/]+)/);
     if (topicMatch) {
-      const topic = getElectronicsTopicById(topicMatch[1]);
+      const topic = getITTopicById(topicMatch[1]);
       if (topic) {
         setExpandedSections((prev) => ({ ...prev, [topic.sectionId]: true }));
       }
@@ -71,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [drawerOpen]);
 
-  const toggleSectionExpand = (sectionId: ElectronicsSectionId) => {
+  const toggleSectionExpand = (sectionId: ITSectionId) => {
     setExpandedSections((prev) => ({
       ...prev,
       [sectionId]: !prev[sectionId],
@@ -117,43 +108,43 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <div>
           <div className="mb-2 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            <span>Electronics (ELE1091)</span>
+            <span>Fundamentals of IT</span>
             <span className="font-mono">
-              {electronicsProgress.completed}/{electronicsProgress.total}
+              {itProgress.completed}/{itProgress.total}
             </span>
           </div>
           <div className="mb-3 px-3">
             <ProgressBar
-              completed={electronicsProgress.completed}
-              total={electronicsProgress.total}
+              completed={itProgress.completed}
+              total={itProgress.total}
               showCount={false}
             />
           </div>
           <nav
             className="space-y-1"
-            aria-label="Fundamentals of Electronics sections"
+            aria-label="Fundamentals of IT sections"
           >
             <NavLink
-              to="/electronics"
+              to="/it"
               end
               className={navLinkClass}
               onClick={closeDrawer}
             >
-              <Cpu className="h-4 w-4 shrink-0" />
+              <Monitor className="h-4 w-4 shrink-0" />
               <span>Overview</span>
             </NavLink>
 
-            {ELECTRONICS_SECTIONS.map((sec) => {
+            {IT_SECTIONS.map((sec) => {
               const isExpanded = !!expandedSections[sec.id];
-              const sectionTopics = getElectronicsTopicsBySection(sec.id);
+              const sectionTopics = getITTopicsBySection(sec.id);
 
               return (
                 <div key={sec.id} className="space-y-0.5">
                   <div className="flex items-center gap-1">
                     <NavLink
-                      to={`/electronics/section/${sec.id}`}
+                      to={`/it/section/${sec.id}`}
                       className={({ isActive }) =>
-                        `flex flex-1 min-w-0 items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                        `flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                           isActive
                             ? 'bg-[#B5F36A]/10 text-[#B5F36A]'
                             : 'text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]'
@@ -184,11 +175,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   {isExpanded && (
                     <div className="ml-4 space-y-0.5 border-l border-white/10 pl-2">
                       {sectionTopics.map((topic) => {
-                        const completed = isElectronicsTopicCompleted(topic.id);
+                        const completed = isITTopicCompleted(topic.id);
                         return (
                           <NavLink
                             key={topic.id}
-                            to={`/electronics/topic/${topic.id}`}
+                            to={`/it/topic/${topic.id}`}
                             onClick={closeDrawer}
                             className={({ isActive }) =>
                               `flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
@@ -212,15 +203,6 @@ export function Layout({ children }: { children: ReactNode }) {
                             <span className="truncate">
                               {topic.order}. {topic.title}
                             </span>
-                            {topic.isImportant && (
-                              <span
-                                className="ml-auto shrink-0 text-[11px] leading-none text-red-500"
-                                aria-label="Important topic"
-                                title="Teacher-recommended topic"
-                              >
-                                ★
-                              </span>
-                            )}
                           </NavLink>
                         );
                       })}
@@ -231,23 +213,7 @@ export function Layout({ children }: { children: ReactNode }) {
             })}
 
             <NavLink
-              to="/electronics/numerical-practice"
-              className={navLinkClass}
-              onClick={closeDrawer}
-            >
-              <Calculator className="h-4 w-4 shrink-0" />
-              <span>Numerical Practice</span>
-            </NavLink>
-            <NavLink
-              to="/electronics/differences"
-              className={navLinkClass}
-              onClick={closeDrawer}
-            >
-              <GitCompare className="h-4 w-4 shrink-0" />
-              <span>Differences</span>
-            </NavLink>
-            <NavLink
-              to="/electronics/pyqs"
+              to="/it/pyqs"
               className={navLinkClass}
               onClick={closeDrawer}
             >
@@ -283,7 +249,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={() => setResetDialogOpen(true)}
-          disabled={electronicsProgress.completed === 0}
+          disabled={itProgress.completed === 0}
           className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-[#9BA3AB] transition-colors hover:bg-[#1B2025] hover:text-[#F5F6F7] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -309,7 +275,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs text-[#9BA3AB]">
-            {electronicsProgress.completed}/{electronicsProgress.total}
+            {itProgress.completed}/{itProgress.total}
           </span>
           <button
             type="button"
@@ -362,7 +328,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <ResetProgressDialog
         isOpen={resetDialogOpen}
-        completedCount={electronicsProgress.completed}
+        completedCount={itProgress.completed}
         onCancel={() => setResetDialogOpen(false)}
         onConfirm={() => {
           resetProgress();

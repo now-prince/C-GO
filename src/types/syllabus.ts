@@ -1,104 +1,70 @@
-export type ElectronicsSectionId =
+export type ITSectionId =
   | 'section-a'
   | 'section-b'
   | 'section-c'
   | 'section-d';
 
-export type ElectronicsDiagramId =
-  | 'pn-diode-vi'
-  | 'zener-diode'
-  | 'led-circuit'
-  | 'bjt-types'
-  | 'fet-mosfet'
-  | 'analog-digital'
-  | 'sampling-theorem'
-  | 'logic-gates-basic'
-  | 'logic-gates-universal-xor'
-  | 'universal-nand-nor'
-  | 'kmap-2-3-4'
-  | 'flip-flop-sr'
-  | 'flip-flop-jk-d-t'
-  | 'shift-registers'
-  | 'counters-ripple-sync'
-  | 'half-full-adder'
-  | 'half-full-subtractor'
-  | 'mux-demux'
-  | 'encoder-decoder'
-  | 'dac-weighted-r2r'
-  | 'adc-flash-sar'
-  | 'memory-hierarchy'
-  | '7-segment-mux'
-  | 'crt-display'
-  | 'parallel-serial';
-
-export interface ElectronicsNumericalExample {
-  question: string;
-  formula?: string;
-  steps: string[];
-  answer: string;
-}
-
-export interface ElectronicsTopicQuestion {
-  question: string;
-  answer: string;
-}
-
-export interface ElectronicsTopic {
-  id: string;
-  sectionId: ElectronicsSectionId;
-  order: number;
+export interface ITSubtopic {
   title: string;
-  isImportant?: boolean;
   explanation: string;
-  keyPoints?: string[];
-  analogy: string;
-  diagramIds?: ElectronicsDiagramId[];
-  numericalExamples?: ElectronicsNumericalExample[];
-  extraQuestions?: ElectronicsTopicQuestion[];
+  points?: string[];
 }
 
-export interface NumericalPracticeQuestion {
-  id: string;
+export interface ITClassification {
+  name: string;
+  description: string;
+}
+
+export interface ITFormula {
+  label: string;
+  expression: string;
+  note?: string;
+}
+
+export interface ITTableSpec {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ITExamQuestion {
   question: string;
-  formula?: string;
-  steps: string[];
   answer: string;
 }
 
-export interface NumericalPracticeCategory {
+export interface ITResourceMapping {
+  primarySources: (
+    | 'Fundamentals of Computers (Balagurusamy)'
+    | 'Introduction to Computers (Peter Norton, 6th Ed.)'
+    | 'External Educational Reference (Gap Fill)'
+  )[];
+  relevantChaptersAndPages: string[];
+  internalSubtopics: string[];
+  diagramsOrTablesAvailable: boolean;
+  diagramTableNotes?: string;
+  needsExternalResearch: boolean;
+  externalResearchScope?: string;
+}
+
+export interface ITTopic {
   id: string;
-  sectionLabel: string;
+  sectionId: ITSectionId;
+  order: number;
+  orderInSection: number;
   title: string;
-  topicId: string;
-  questions: NumericalPracticeQuestion[];
-}
-
-export interface ElectronicsPYQItem {
-  number: string;
-  question: string;
-  marks?: number;
-  solution: string[];
-  diagramId?: ElectronicsDiagramId;
-}
-
-export interface ElectronicsPYQSection {
-  title: string;
-  note?: string;
-  items: ElectronicsPYQItem[];
-}
-
-export interface ElectronicsPYQPaper {
-  id: string;
-  title: string;
-  subtitle: string;
-  instructions: string;
-  sections: ElectronicsPYQSection[];
-}
-
-export interface ElectronicsDifference {
-  id: string;
-  title: string;
-  columns: string[];
-  rows: string[][];
-  diagramId?: ElectronicsDiagramId;
+  contentStatus: 'scaffolded' | 'populated';
+  definition?: string;
+  explanation?: string;
+  internalSubtopics?: ITSubtopic[];
+  workingPrinciple?: string;
+  classificationsOrTypes?: ITClassification[];
+  characteristicsOrFunctions?: string[];
+  applications?: string[];
+  formulas?: ITFormula[];
+  tables?: ITTableSpec[];
+  diagramIds?: string[];
+  analogy?: string;
+  examples?: string[];
+  examQuestions?: ITExamQuestion[];
+  resourceMapping: ITResourceMapping;
 }

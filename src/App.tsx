@@ -9,12 +9,10 @@ import {
 import { ProgressProvider } from './context/ProgressContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
-import { ElectronicsPage } from './pages/ElectronicsPage';
-import { ElectronicsSectionPage } from './pages/ElectronicsSectionPage';
-import { ElectronicsTopicPage } from './pages/ElectronicsTopicPage';
-import { ElectronicsNumericalPage } from './pages/ElectronicsNumericalPage';
-import { ElectronicsPYQPage } from './pages/ElectronicsPYQPage';
-import { ElectronicsDifferencesPage } from './pages/ElectronicsDifferencesPage';
+import { ITOverviewPage } from './pages/ITOverviewPage';
+import { ITSectionPage } from './pages/ITSectionPage';
+import { ITTopicPage } from './pages/ITTopicPage';
+import { ITPYQPage } from './pages/ITPYQPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -32,24 +30,10 @@ export function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/electronics" element={<ElectronicsPage />} />
-            <Route
-              path="/electronics/section/:sectionId"
-              element={<ElectronicsSectionPage />}
-            />
-            <Route
-              path="/electronics/topic/:topicId"
-              element={<ElectronicsTopicPage />}
-            />
-            <Route
-              path="/electronics/numerical-practice"
-              element={<ElectronicsNumericalPage />}
-            />
-            <Route path="/electronics/pyqs" element={<ElectronicsPYQPage />} />
-            <Route
-              path="/electronics/differences"
-              element={<ElectronicsDifferencesPage />}
-            />
+            <Route path="/it" element={<ITOverviewPage />} />
+            <Route path="/it/section/:sectionId" element={<ITSectionPage />} />
+            <Route path="/it/topic/:topicId" element={<ITTopicPage />} />
+            <Route path="/it/pyqs" element={<ITPYQPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>

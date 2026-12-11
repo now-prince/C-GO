@@ -1,28 +1,23 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Circle } from 'lucide-react';
-import { ELECTRONICS_SECTIONS } from '../data/syllabus';
-import { getElectronicsTopicsBySection } from '../data/electronics';
+import { IT_SECTIONS } from '../data/syllabus';
+import { getITTopicsBySection } from '../data/it';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar } from '../components/ProgressBar';
-import type { ElectronicsSectionId } from '../types/syllabus';
+import type { ITSectionId } from '../types/syllabus';
 
-export function ElectronicsSectionPage() {
+export function ITSectionPage() {
   const { sectionId } = useParams<{ sectionId: string }>();
-  const section = ELECTRONICS_SECTIONS.find((s) => s.id === sectionId);
+  const section = IT_SECTIONS.find((s) => s.id === sectionId);
 
-  const { isElectronicsTopicCompleted, getElectronicsSectionProgress } =
-    useProgress();
+  const { isITTopicCompleted, getITSectionProgress } = useProgress();
 
   if (!section) {
-    return <Navigate to="/electronics" replace />;
+    return <Navigate to="/it" replace />;
   }
 
-  const topics = getElectronicsTopicsBySection(
-    section.id as ElectronicsSectionId
-  );
-  const stats = getElectronicsSectionProgress(
-    section.id as ElectronicsSectionId
-  );
+  const topics = getITTopicsBySection(section.id as ITSectionId);
+  const stats = getITSectionProgress(section.id as ITSectionId);
 
   return (
     <div className="space-y-6">
@@ -35,8 +30,8 @@ export function ElectronicsSectionPage() {
           </li>
           <li>/</li>
           <li>
-            <Link to="/electronics" className="hover:text-[#F5F6F7]">
-              Fundamentals of Electronics
+            <Link to="/it" className="hover:text-[#F5F6F7]">
+              Fundamentals of IT
             </Link>
           </li>
           <li>/</li>
@@ -61,14 +56,14 @@ export function ElectronicsSectionPage() {
 
       <div className="space-y-2.5">
         {topics.map((topic) => {
-          const completed = isElectronicsTopicCompleted(topic.id);
+          const completed = isITTopicCompleted(topic.id);
           return (
             <Link
               key={topic.id}
-              to={`/electronics/topic/${topic.id}`}
+              to={`/it/topic/${topic.id}`}
               className="group flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#14181C] px-4 py-3.5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#1B2025]/70"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex min-w-0 items-center gap-3">
                 {completed ? (
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B5F36A]" />
                 ) : (
@@ -82,15 +77,6 @@ export function ElectronicsSectionPage() {
                     <h2 className="truncate text-sm font-semibold text-[#F5F6F7] group-hover:text-[#B5F36A]">
                       {topic.title}
                     </h2>
-                    {topic.isImportant && (
-                      <span
-                        className="shrink-0 text-xs leading-none text-red-500"
-                        aria-label="Important topic"
-                        title="Teacher-recommended topic"
-                      >
-                        ★
-                      </span>
-                    )}
                   </div>
                 </div>
               </div>

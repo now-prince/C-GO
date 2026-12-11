@@ -1,39 +1,39 @@
-export const ELECTRONICS_EXAM_META = {
-  id: 'fundamentals-of-electronics' as const,
-  title: 'Fundamentals of Electronics',
-  courseCode: 'ELE1091',
+export const IT_EXAM_META = {
+  id: 'fundamentals-of-it' as const,
+  title: 'Fundamentals of IT',
+  courseCode: 'CSL1014',
   programme: 'MCA (Five Year Integrated Programme) · Semester-I',
-  totalTopics: 31,
+  totalTopics: 30,
   totalSections: 4,
 };
 
-export const ELECTRONICS_SECTIONS = [
+export const IT_SECTIONS = [
   {
     id: 'section-a' as const,
     label: 'Section A',
-    title: 'Electronics Basics',
+    title: 'Computer Basics & Operating Systems',
     description:
-      'Semiconductor devices (PN diode, Zener, LED, BJT, FET, MOSFET), analog/digital signals, sampling theorem, number systems, arithmetic, and character codes.',
+      'Introduction, evolution and generations of computers, classification and applications, OS functions and types, booting process, and Windows & non-Windows OS fundamentals.',
   },
   {
     id: 'section-b' as const,
     label: 'Section B',
-    title: 'Logic Gates & Boolean Algebra',
+    title: 'Computer Organization & IT Basics',
     description:
-      'Logic gates, universal gates, Boolean algebra laws, De Morgan’s theorems, and Karnaugh Map (K-Map) minimization.',
+      'Basic computer organization and architecture, I/O devices, CPU, memory organization and storage units, information processing, and role of IT & the Internet.',
   },
   {
     id: 'section-c' as const,
     label: 'Section C',
-    title: 'Digital Circuits',
+    title: 'Internet & Emerging IT',
     description:
-      'Flip-flops (SR, JK, D, T), edge triggering, shift registers, counters, adders, subtractors, multiplexers, demultiplexers, encoders, and decoders.',
+      'Internet evolution and terminology, data transmission modes and networks, protocols, applications and computer ethics, E-Commerce & EDI, smart cards, mobile communication, and IPTV.',
   },
   {
     id: 'section-d' as const,
     label: 'Section D',
-    title: 'Advanced Digital Electronics',
+    title: 'Technology & Software Trends',
     description:
-      'ADC & DAC circuits, logic families and IC parameters, memory types, input/output devices, 7-segment displays, CRT, printers, and parallel/serial interfaces.',
+      'Blockchain, IoT, AI & ML, conversational interfaces, AR & VR, cloud computing, Linux & open-source software, enterprise software, Java, Web Services & SOA, and software outsourcing.',
   },
 ];

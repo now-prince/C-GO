@@ -7,14 +7,12 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import {
-  ELECTRONICS_TOPICS,
-  getElectronicsTopicsBySection,
-} from '../data/electronics';
-import type { ElectronicsSectionId } from '../types/syllabus';
+import { IT_TOPICS, getITTopicsBySection } from '../data/it';
+import type { ITSectionId } from '../types/syllabus';
 
-const ELECTRONICS_STORAGE_KEY = 'sem1_electronics_progress_v1';
-const VALID_TOPIC_IDS = new Set(ELECTRONICS_TOPICS.map((t) => t.id));
+const IT_STORAGE_KEY = 'sem1_it_progress_v1';
+const LEGACY_ELECTRONICS_KEY = 'sem1_electronics_progress_v1';
+const VALID_TOPIC_IDS = new Set(IT_TOPICS.map((t) => t.id));
 
 interface ProgressStats {
   completed: number;
@@ -23,21 +21,23 @@ interface ProgressStats {
 }
 
 interface ProgressContextValue {
-  completedElectronicsIds: string[];
-  isElectronicsTopicCompleted: (topicId: string) => boolean;
-  markElectronicsTopicCompleted: (topicId: string) => void;
-  toggleElectronicsTopicCompletion: (topicId: string) => void;
+  completedITIds: string[];
+  isITTopicCompleted: (topicId: string) => boolean;
+  markITTopicCompleted: (topicId: string) => void;
+  toggleITTopicCompletion: (topicId: string) => void;
   resetProgress: () => void;
-  electronicsProgress: ProgressStats;
-  getElectronicsSectionProgress: (sectionId: ElectronicsSectionId) => ProgressStats;
-  nextIncompleteElectronicsTopicId: string;
+  itProgress: ProgressStats;
+  getITSectionProgress: (sectionId: ITSectionId) => ProgressStats;
+  nextIncompleteITTopicId: string;
 }
 
 const ProgressContext = createContext<ProgressContextValue | undefined>(undefined);
 
 function loadStoredProgress(): string[] {
   try {
-    const raw = window.localStorage.getItem(ELECTRONICS_STORAGE_KEY);
+    // Safely clear retired Electronics progress without touching unrelated storage
+    window.localStorage.removeItem(LEGACY_ELECTRONICS_KEY);
+    const raw = window.localStorage.getItem(IT_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -54,41 +54,41 @@ function loadStoredProgress(): string[] {
 }
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [completedElectronicsIds, setCompletedElectronicsIds] = useState<
-    string[]
-  >(() => loadStoredProgress());
+  const [completedITIds, setCompletedITIds] = useState<string[]>(() =>
+    loadStoredProgress()
+  );
 
   useEffect(() => {
     try {
       window.localStorage.setItem(
-        ELECTRONICS_STORAGE_KEY,
-        JSON.stringify(completedElectronicsIds)
+        IT_STORAGE_KEY,
+        JSON.stringify(completedITIds)
       );
     } catch {
       // Ignore storage errors gracefully
     }
-  }, [completedElectronicsIds]);
+  }, [completedITIds]);
 
-  const completedElectronicsSet = useMemo(
-    () => new Set(completedElectronicsIds),
-    [completedElectronicsIds]
+  const completedITSet = useMemo(
+    () => new Set(completedITIds),
+    [completedITIds]
   );
 
-  const isElectronicsTopicCompleted = useCallback(
-    (topicId: string) => completedElectronicsSet.has(topicId),
-    [completedElectronicsSet]
+  const isITTopicCompleted = useCallback(
+    (topicId: string) => completedITSet.has(topicId),
+    [completedITSet]
   );
 
-  const markElectronicsTopicCompleted = useCallback((topicId: string) => {
+  const markITTopicCompleted = useCallback((topicId: string) => {
     if (!VALID_TOPIC_IDS.has(topicId)) return;
-    setCompletedElectronicsIds((prev) =>
+    setCompletedITIds((prev) =>
       prev.includes(topicId) ? prev : [...prev, topicId]
     );
   }, []);
 
-  const toggleElectronicsTopicCompletion = useCallback((topicId: string) => {
+  const toggleITTopicCompletion = useCallback((topicId: string) => {
     if (!VALID_TOPIC_IDS.has(topicId)) return;
-    setCompletedElectronicsIds((prev) =>
+    setCompletedITIds((prev) =>
       prev.includes(topicId)
         ? prev.filter((id) => id !== topicId)
         : [...prev, topicId]
@@ -96,61 +96,59 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetProgress = useCallback(() => {
-    setCompletedElectronicsIds([]);
+    setCompletedITIds([]);
     try {
-      window.localStorage.removeItem(ELECTRONICS_STORAGE_KEY);
+      window.localStorage.removeItem(IT_STORAGE_KEY);
     } catch {
       // Ignore storage errors
     }
   }, []);
 
-  const electronicsProgress = useMemo<ProgressStats>(() => {
-    const total = ELECTRONICS_TOPICS.length;
-    const completed = completedElectronicsIds.length;
+  const itProgress = useMemo<ProgressStats>(() => {
+    const total = IT_TOPICS.length;
+    const completed = completedITIds.length;
     const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed, total, percentage };
-  }, [completedElectronicsIds]);
+  }, [completedITIds]);
 
-  const getElectronicsSectionProgress = useCallback(
-    (sectionId: ElectronicsSectionId): ProgressStats => {
-      const sectionTopics = getElectronicsTopicsBySection(sectionId);
+  const getITSectionProgress = useCallback(
+    (sectionId: ITSectionId): ProgressStats => {
+      const sectionTopics = getITTopicsBySection(sectionId);
       const total = sectionTopics.length;
       const completed = sectionTopics.filter((t) =>
-        completedElectronicsSet.has(t.id)
+        completedITSet.has(t.id)
       ).length;
       const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
       return { completed, total, percentage };
     },
-    [completedElectronicsSet]
+    [completedITSet]
   );
 
-  const nextIncompleteElectronicsTopicId = useMemo(() => {
-    const firstIncomplete = ELECTRONICS_TOPICS.find(
-      (t) => !completedElectronicsSet.has(t.id)
-    );
-    return firstIncomplete ? firstIncomplete.id : ELECTRONICS_TOPICS[0].id;
-  }, [completedElectronicsSet]);
+  const nextIncompleteITTopicId = useMemo(() => {
+    const firstIncomplete = IT_TOPICS.find((t) => !completedITSet.has(t.id));
+    return firstIncomplete ? firstIncomplete.id : IT_TOPICS[0].id;
+  }, [completedITSet]);
 
   const value = useMemo<ProgressContextValue>(
     () => ({
-      completedElectronicsIds,
-      isElectronicsTopicCompleted,
-      markElectronicsTopicCompleted,
-      toggleElectronicsTopicCompletion,
+      completedITIds,
+      isITTopicCompleted,
+      markITTopicCompleted,
+      toggleITTopicCompletion,
       resetProgress,
-      electronicsProgress,
-      getElectronicsSectionProgress,
-      nextIncompleteElectronicsTopicId,
+      itProgress,
+      getITSectionProgress,
+      nextIncompleteITTopicId,
     }),
     [
-      completedElectronicsIds,
-      isElectronicsTopicCompleted,
-      markElectronicsTopicCompleted,
-      toggleElectronicsTopicCompletion,
+      completedITIds,
+      isITTopicCompleted,
+      markITTopicCompleted,
+      toggleITTopicCompletion,
       resetProgress,
-      electronicsProgress,
-      getElectronicsSectionProgress,
-      nextIncompleteElectronicsTopicId,
+      itProgress,
+      getITSectionProgress,
+      nextIncompleteITTopicId,
     ]
   );
 
