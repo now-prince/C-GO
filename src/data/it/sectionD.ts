@@ -38,7 +38,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['blockchain-structure'],
     analogy:
-      'A blockchain is like a shared glass notebook where every page is sealed with a unique fingerprint of the previous page—if anyone tries to erase a line, every page after it stops matching.',
+      'Blockchain is like a group WhatsApp receipt that everyone saves—if one sneaky friend tries to edit yesterday’s bill, everybody else’s phone catches the lie instantly.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [
@@ -89,7 +89,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['iot-architecture'],
     analogy:
-      'IoT is like giving everyday objects eyes, ears, and a phone so your air conditioner or watch can report readings and act automatically without you pressing buttons.',
+      'IoT is when your fridge texts your phone to buy milk and your AC turns on before you reach home—basically giving household chores a brain.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [
@@ -137,7 +137,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Traditional programming is following a fixed recipe book, whereas Machine Learning is tasting hundreds of dishes and figuring out the recipe patterns yourself.',
+      'Normal coding is following mom’s exact step-by-step recipe, while Machine Learning is tasting 100 biryanis until you figure out the spices by yourself.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -189,7 +189,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'A conversational interface is like talking to a helpful store clerk instead of searching through dozens of aisles and signs yourself.',
+      'A conversational interface is like texting a patient friend for help instead of hunting through 47 confusing settings menus.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [
@@ -245,7 +245,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'VR is like stepping inside a movie theater where every wall is the screen, while AR is like wearing clear glasses that draw helpful labels right on top of the real street.',
+      'VR puts a helmet on you and teleports you to Mars, while AR just draws a funny mustache on your friend’s real face on your phone camera.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -302,7 +302,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['cloud-models'],
     analogy:
-      'Cloud computing is like using city electricity instead of buying your own power generator—you plug in whenever needed and pay only for what you use.',
+      'Cloud computing is like booking a cab instead of buying a car—you ride whenever you need, scale up for a family trip, and never worry about changing the oil.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [
@@ -352,7 +352,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['linux-architecture'],
     analogy:
-      'Proprietary software is like buying a sealed cake where the recipe is secret, while open-source software like Linux is sharing the recipe openly so anyone can bake and improve it.',
+      'Proprietary software is a secret family recipe locked in a vault, while Linux and open-source is a community potluck where anyone can taste, tweak, and share the dish.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -401,7 +401,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'If personal software is a single-person diary, enterprise software is the central control room of an airport coordinating check-in, baggage, security, and flights together.',
+      'Personal software is a single student’s notebook, while enterprise software is the giant college office connecting admissions, fees, library, and exam results together.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -451,7 +451,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Java’s JVM is like a universal power adapter—you write your program once, and the JVM adapts it to run smoothly on any computer’s operating system.',
+      'Java’s JVM is like a polite universal translator—write your speech once, and it instantly speaks Windows, Linux, or Mac without you re-writing a word.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -511,7 +511,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['soa-triangle'],
     analogy:
-      'Web services and SOA are like a universal electrical wall outlet—any appliance (mobile app, website, billing system) can plug in and work without caring how the power plant is wired inside.',
+      'Web services and SOA are like a standard restaurant waiter—your phone app (customer) orders from the kitchen (server) using a clean menu without ever walking into the kitchen.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [
@@ -559,7 +559,7 @@ export const IT_SECTION_D_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Software outsourcing is like a restaurant hiring a specialized bakery to supply fresh cakes every morning instead of building its own bakery kitchen.',
+      'Software outsourcing is like ordering samosas from the best sweet shop in town instead of trying to fry 500 samosas in your own small kitchen.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [

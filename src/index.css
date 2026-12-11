@@ -14,8 +14,8 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #0B0D0F;
-    color: #F5F6F7;
+    background-color: #0B1020;
+    color: #F3F6FF;
     overflow-x: hidden;
   }
 
@@ -25,7 +25,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #B5F36A;
+    outline: 2px solid #8B9CFF;
     outline-offset: 2px;
   }
   * {

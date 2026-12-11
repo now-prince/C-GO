@@ -14,12 +14,12 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       'Understanding how computers evolved from mechanical calculators into modern microprocessor machines explains why hardware grew faster, smaller, cooler, and far more affordable across five generations.',
     internalSubtopics: [
       {
-        title: '1. Characteristics of a Computer',
+        title: '1.1 Characteristics of a Computer',
         explanation:
           'Computers outperform manual calculation due to five core capabilities: Speed (executing billions of instructions per second in nanoseconds/picoseconds), Accuracy (consistent error-free results when input and programs are valid—following GIGO, Garbage In Garbage Out), Diligence (working continuously without fatigue or boredom), Versatility (performing accounting, graphics, science, and communication), and Storage (retaining vast volumes of data in primary and secondary memory).',
       },
       {
-        title: '2. Evolution of Computing Devices',
+        title: '1.2 Evolution of Computing Devices',
         explanation:
           'Before electronic chips, inventors built mechanical and electromechanical machines that introduced key computing ideas:',
         points: [
@@ -32,27 +32,27 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         ],
       },
       {
-        title: '3. First Generation Computers (1940–1956)',
+        title: '1.3 First Generation Computers (1940–1956)',
         explanation:
           'First-generation computers used thousands of fragile glass vacuum tubes as switching elements and magnetic drums for memory. They were programmed directly in binary machine language (0s and 1s) using punched cards and paper tape. Because vacuum tubes consumed massive electricity and generated intense heat, these machines filled entire rooms and required heavy air-conditioning. Examples: ENIAC, EDVAC, UNIVAC I.',
       },
       {
-        title: '4. Second Generation Computers (1956–1963)',
+        title: '1.4 Second Generation Computers (1956–1963)',
         explanation:
           'Second-generation machines replaced vacuum tubes with solid-state transistors, which were smaller, faster, cheaper, and far more reliable. Magnetic core memory replaced drums, and magnetic tapes/disks enabled secondary storage. Programmers moved from raw binary to Assembly language and early high-level languages like FORTRAN and COBOL. Examples: IBM 1401, CDC 1604.',
       },
       {
-        title: '5. Third Generation Computers (1964–1971)',
+        title: '1.5 Third Generation Computers (1964–1971)',
         explanation:
           'Third-generation computers introduced Integrated Circuits (ICs), packing hundreds of transistors onto a single tiny silicon chip. Keyboards and monitors replaced punched cards for user interaction, and early Operating Systems allowed multiprogramming (running multiple jobs in memory). Examples: IBM System/360, PDP-8.',
       },
       {
-        title: '6. Fourth Generation Computers (1971–Present)',
+        title: '1.6 Fourth Generation Computers (1971–Present)',
         explanation:
           'Fourth-generation systems use Microprocessors built with VLSI (Very Large Scale Integration), placing millions to billions of transistors—an entire CPU—on one silicon chip. This breakthrough created Personal Computers (PCs), laptops, Graphical User Interfaces (GUIs), mice, high-speed semiconductor RAM, LAN/Internet networking, and modern languages (C, C++, Java, Python). Examples: Intel 4004, IBM PC, Apple Mac.',
       },
       {
-        title: '7. Fifth Generation Computers (Present & Beyond)',
+        title: '1.7 Fifth Generation Computers (Present & Beyond)',
         explanation:
           'Fifth-generation computing focuses on ULSI (Ultra Large Scale Integration), massive parallel processing, Artificial Intelligence (AI), Machine Learning, natural language interfaces, voice/image recognition, and emerging quantum computing research so systems can reason and learn from experience.',
       },
@@ -71,7 +71,7 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Computer generations are like home lighting—evolving from smoky oil lamps to bulbs, tube lights, and tiny bright LEDs that use far less space and electricity.',
+      'Computer generations are like phones—starting as giant bricks you needed two hands to hold, and shrinking into sleek pocket gadgets that do a thousand times more.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -103,32 +103,32 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       'Computers are classified by their operating principle (how they represent data), their purpose (general vs special), and their physical size and processing power—spanning pocket smartphones to room-sized supercomputers.',
     internalSubtopics: [
       {
-        title: '1. Classification by Operating Principle (Signal Type)',
+        title: '2.1 Classification by Operating Principle (Signal Type)',
         explanation:
           'Analog Computers measure continuous physical quantities such as voltage, pressure, or temperature (e.g., analog speedometer, ECG). Digital Computers process discrete binary digits (0 and 1) with high precision and programmability (e.g., PCs, servers). Hybrid Computers combine analog measurement speed with digital accuracy (e.g., ICU patient monitors, aircraft flight simulators).',
       },
       {
-        title: '2. Microcomputers & Individual Devices',
+        title: '2.2 Microcomputers & Individual Devices',
         explanation:
           'Built around a single microprocessor chip for one user at a time. Common forms include Desktop PCs (stationary office/home units), Workstations (high-CPU/GPU systems for CAD and 3D rendering), Laptops/Notebooks (portable clamshell computers), Tablets, and Smartphones.',
       },
       {
-        title: '3. Minicomputers (Midrange Servers)',
+        title: '2.3 Minicomputers (Midrange Servers)',
         explanation:
           'Mid-sized multi-user computers sitting between microcomputers and mainframes. They support dozens of simultaneous users for departmental databases, university labs, and small-business accounting.',
       },
       {
-        title: '4. Mainframe Computers',
+        title: '2.4 Mainframe Computers',
         explanation:
           'Large, fault-tolerant enterprise systems engineered for massive input/output throughput. Mainframes process millions of financial or reservation transactions per second for thousands of concurrent users in banks, airlines, and insurance companies.',
       },
       {
-        title: '5. Supercomputers',
+        title: '2.5 Supercomputers',
         explanation:
           'The fastest, most powerful computers on Earth (performance measured in FLOPS — Floating-Point Operations Per Second). Supercomputers link thousands of parallel processors to solve massive scientific models such as weather forecasting, climate simulation, genomics, and nuclear research (e.g., India’s PARAM series, Frontier).',
       },
       {
-        title: '6. Applications of Computers in Society',
+        title: '2.6 Applications of Computers in Society',
         explanation: 'Computers have become essential infrastructure across every modern domain:',
         points: [
           'Education: Smart classrooms, LMS portals, virtual laboratories, and online examinations.',
@@ -140,7 +140,7 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Classifying computers is like classifying vehicles—from bicycles and cars for one person (microcomputers) to buses (mainframes) and rocket boosters (supercomputers).',
+      'Classifying computers is like picking rides: a bicycle for one person (PC), a city bus for a crowd (Mainframe), and a supersonic jet when you need insane speed (Supercomputer).',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -172,32 +172,32 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       'An Operating System (OS) is the master system software that acts as an intermediary between computer hardware and users, managing hardware resources fairly and providing a stable platform to run application software.',
     internalSubtopics: [
       {
-        title: '1. Process Management',
+        title: '3.1 Process Management',
         explanation:
           'A program in execution is called a process. The OS creates and terminates processes, assigns CPU time using scheduling algorithms (such as FCFS, Shortest Job First, Priority, and Round Robin), handles multitasking context switches, and prevents deadlocks between competing programs.',
       },
       {
-        title: '2. Memory Management',
+        title: '3.2 Memory Management',
         explanation:
           'The OS tracks which bytes of primary memory (RAM) are free or occupied, allocates memory when programs launch, isolates each program’s memory space for safety, deallocates memory when closed, and implements Virtual Memory (using disk swap space when RAM fills up).',
       },
       {
-        title: '3. File Management',
+        title: '3.3 File Management',
         explanation:
           'The OS organizes secondary storage into named files and hierarchical folders (directories). It maintains file metadata (size, type, creation date), manages free disk blocks, and enforces read/write/execute permissions.',
       },
       {
-        title: '4. Device (I/O) Management',
+        title: '3.4 Device (I/O) Management',
         explanation:
           'The OS communicates with keyboards, printers, disks, and USB devices through specialized Device Drivers. It handles buffering, caching, and spooling (queuing print jobs so the CPU stays free).',
       },
       {
-        title: '5. Security & User Interface',
+        title: '3.5 Security & User Interface',
         explanation:
           'The OS protects system integrity through user authentication (passwords, PINs, biometrics) and file access control, while providing either a Graphical User Interface (GUI) or Command-Line Interface (CLI) for human interaction.',
       },
       {
-        title: '6. Types of Operating Systems',
+        title: '3.6 Types of Operating Systems',
         explanation: 'Different OS architectures are designed for different computing environments:',
         points: [
           'Batch OS: Groups similar non-interactive jobs together and runs them sequentially.',
@@ -209,14 +209,14 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         ],
       },
       {
-        title: '7. Popular Operating System Examples',
+        title: '3.7 Popular Operating System Examples',
         explanation:
           'Desktop/Server OSes include Microsoft Windows, Linux (Ubuntu, Fedora, Red Hat), macOS, and UNIX. Mobile OSes include Google Android and Apple iOS.',
       },
     ],
     diagramIds: ['os-architecture'],
     analogy:
-      'An Operating System is like a restaurant manager who assigns tables (memory), schedules chefs (CPU), tracks orders (files), and greets customers (user interface).',
+      'An Operating System is like a strict school principal who assigns classrooms (RAM), rings bells for periods (CPU), locks files, and keeps unruly apps from fighting.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -247,12 +247,12 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       'Booting (from "bootstrapping") is the automated startup sequence that tests essential hardware and loads the Operating System kernel from secondary storage (SSD/HDD) into primary memory (RAM) so the computer becomes ready for use.',
     internalSubtopics: [
       {
-        title: '1. Role of BIOS / UEFI & Bootstrap Loader',
+        title: '4.1 Role of BIOS / UEFI & Bootstrap Loader',
         explanation:
           'Because RAM is volatile and empty when power turns on, the CPU starts executing permanent startup firmware stored in ROM/flash—historically BIOS (Basic Input/Output System) and on modern PCs UEFI (Unified Extensible Firmware Interface). This firmware locates the bootloader program on disk.',
       },
       {
-        title: '2. Step-by-Step Booting Sequence',
+        title: '4.2 Step-by-Step Booting Sequence',
         explanation: 'Every computer startup follows five orderly stages:',
         points: [
           'Step 1 — Power On: Pressing the power button supplies regulated DC power to the motherboard and resets CPU registers.',
@@ -263,12 +263,12 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         ],
       },
       {
-        title: '3. Cold Booting (Hard Boot)',
+        title: '4.3 Cold Booting (Hard Boot)',
         explanation:
           'Cold booting means starting a computer from a completely powered-off state by pressing the physical power button. It resets all hardware components, clears RAM completely, and executes the full POST diagnostic sequence.',
       },
       {
-        title: '4. Warm Booting (Soft Boot)',
+        title: '4.4 Warm Booting (Soft Boot)',
         explanation:
           'Warm booting means restarting an already powered-on computer using the OS Restart button or Ctrl+Alt+Del without cutting electrical power. It reloads the OS kernel cleanly to clear stuck software or apply updates while skipping full power-on hardware initialization.',
       },
@@ -287,7 +287,7 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['booting-sequence'],
     analogy:
-      'Booting is like waking up in the morning—first you open your eyes and check everything works (POST), then you get dressed and start your daily routine (loading the OS).',
+      'Cold booting is waking up groggy after a deep sleep and checking if your legs work (POST), while warm booting is just splashing cold water on your face to reset.',
     resourceMapping: {
       primarySources: [
         'Introduction to Computers (Peter Norton, 6th Ed.)',
@@ -319,17 +319,17 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       'Operating systems are broadly grouped into Microsoft Windows (the dominant desktop GUI OS) and Non-Windows OSes (such as MS-DOS, Linux, UNIX, macOS, Android, and iOS), offering either Graphical (GUI) or Command-Line (CLI) control.',
     internalSubtopics: [
       {
-        title: '1. GUI vs CLI User Interfaces',
+        title: '5.1 GUI vs CLI User Interfaces',
         explanation:
           'A Graphical User Interface (GUI) uses windows, icons, menus, and a mouse pointer (WIMP), making it intuitive for beginners while using more RAM. A Command-Line Interface (CLI) requires typing text commands; it uses minimal memory and excels at scripting, automation, and remote server administration.',
       },
       {
-        title: '2. Windows OS Fundamentals',
+        title: '5.2 Windows OS Fundamentals',
         explanation:
           'Microsoft Windows is a multitasking, plug-and-play desktop OS organized around the Desktop, Start Menu, Taskbar, File Explorer (hierarchical directories under drive letters like C:\\ and D:\\), Settings/Control Panel, and Task Manager for monitoring running processes and CPU/RAM usage.',
       },
       {
-        title: '3. Non-Windows Operating Systems',
+        title: '5.3 Non-Windows Operating Systems',
         explanation: 'Major non-Windows platforms serve specialized desktop, server, and mobile needs:',
         points: [
           'MS-DOS: Legacy single-user, single-tasking CLI operating system.',
@@ -339,7 +339,7 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         ],
       },
       {
-        title: '4. Essential Windows CMD & Linux Shell Commands',
+        title: '5.4 Essential Windows CMD & Linux Shell Commands',
         explanation:
           'Exam questions frequently ask for basic file and directory commands across Windows/DOS Command Prompt (CMD) and Linux Bash:',
       },
@@ -362,7 +362,7 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Using a GUI OS like Windows is like ordering food from picture menus on a screen, while using a CLI like DOS or Linux terminal is like typing your exact order directly to the chef.',
+      'A GUI is like pointing at food pictures on a restaurant menu, while a CLI is like shouting exact kitchen codes straight to the chef.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',

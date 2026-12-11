@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+
 interface ProgressBarProps {
   completed: number;
   total: number;
@@ -16,25 +18,27 @@ export function ProgressBar({
   return (
     <div className="w-full">
       {(label || showCount) && (
-        <div className="mb-1.5 flex items-center justify-between text-xs text-[#9BA3AB]">
+        <div className="mb-1.5 flex items-center justify-between text-xs text-[#A7B3CC]">
           <span>{label ?? 'Progress'}</span>
           {showCount && (
-            <span className="font-mono">
+            <span className="font-mono text-[#F3F6FF]">
               {completed}/{total} ({percentage}%)
             </span>
           )}
         </div>
       )}
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-[#1B2025]"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-[#19243A]"
         role="progressbar"
         aria-valuenow={completed}
         aria-valuemin={0}
         aria-valuemax={total}
       >
-        <div
-          className="h-full rounded-full bg-[#B5F36A] transition-all duration-200"
-          style={{ width: `${percentage}%` }}
+        <motion.div
+          className="h-full rounded-full bg-gradient-to-r from-[#8B9CFF] to-[#55D6BE]"
+          initial={false}
+          animate={{ width: `${percentage}%` }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
         />
       </div>
     </div>

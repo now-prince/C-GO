@@ -22,15 +22,15 @@ export function ResetProgressDialog({
       aria-modal="true"
       aria-labelledby="reset-dialog-title"
     >
-      <div className="w-full max-w-md rounded-lg border border-white/10 bg-[#14181C] p-5 shadow-xl">
+      <div className="w-full max-w-md rounded-xl border border-[#8B9CFF]/20 bg-[#121A2B] p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-400">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400">
               <AlertTriangle className="h-5 w-5" />
             </div>
             <h2
               id="reset-dialog-title"
-              className="text-base font-semibold text-[#F5F6F7]"
+              className="text-base font-semibold text-[#F3F6FF]"
             >
               Reset learning progress?
             </h2>
@@ -38,16 +38,16 @@ export function ResetProgressDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md p-1 text-[#9BA3AB] hover:bg-[#1B2025] hover:text-[#F5F6F7]"
+            className="rounded-md p-1 text-[#A7B3CC] hover:bg-[#19243A] hover:text-[#F3F6FF]"
             aria-label="Close dialog"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#9BA3AB]">
+        <p className="mt-3 text-sm leading-relaxed text-[#A7B3CC]">
           This will clear your local completion status for{' '}
-          <span className="font-medium text-[#F5F6F7]">
+          <span className="font-medium text-[#F3F6FF]">
             {completedCount} {completedCount === 1 ? 'topic' : 'topics'}
           </span>
           . This action cannot be undone.
@@ -57,7 +57,7 @@ export function ResetProgressDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md border border-white/10 bg-[#1B2025] px-3.5 py-2 text-sm font-medium text-[#F5F6F7] hover:bg-white/10"
+            className="rounded-lg border border-white/10 bg-[#19243A] px-3.5 py-2 text-sm font-medium text-[#F3F6FF] hover:bg-white/10"
           >
             Cancel
           </button>

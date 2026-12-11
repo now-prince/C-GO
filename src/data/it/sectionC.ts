@@ -41,7 +41,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'The Internet is like the world’s road system, websites are like shops along the roads, a URL is a shop’s street address, and DNS is the phonebook that looks up that address.',
+      'The Internet is the global highway, websites are shops, a URL is the shop’s exact GPS pin, and DNS is the friend who actually knows where that pin is.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -108,7 +108,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['transmission-modes', 'network-topologies'],
     analogy:
-      'Transmission modes are like roads: Simplex is a one-way street, Half-Duplex is a narrow one-lane bridge where cars take turns, and Full-Duplex is a two-lane highway.',
+      'Simplex is a teacher lecturing while nobody can interrupt, Half-Duplex is two friends using one walkie-talkie, and Full-Duplex is everyone talking over each other on a phone call.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -194,7 +194,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Internet protocols are like postal rules: you write the recipient’s address in a fixed format (IP), use registered mail with a signature for important packages (TCP), and follow standard customs.',
+      'Internet protocols are like polite dinner manners—everyone agrees which fork to use (HTTP), how to pass the salt (TCP), and whose seat is whose (IP) so nobody throws food.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -247,7 +247,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Computer ethics is like traffic rules and manners on the highway—everyone shares the same digital road, so respecting privacy and copyright keeps everyone safe.',
+      'Computer ethics is basically "don’t be a digital thief or bully"—lock your own door, don’t peek through your neighbor’s window, and don’t click suspicious "You won a free iPhone" links.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -302,7 +302,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['ecommerce-edi'],
     analogy:
-      'E-Commerce is like an online shopping mall open 24 hours a day, while EDI is like two factories’ computers speaking a shared form language so orders enter the warehouse automatically without paper.',
+      'E-Commerce is shopping in pajamas at 2 AM, while EDI is two store computers quietly texting each other restock orders without humans typing a single word.',
     resourceMapping: {
       primarySources: [
         'Introduction to Computers (Peter Norton, 6th Ed.)',
@@ -362,7 +362,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'A Smart Card is like a tiny locked mini-computer in your wallet, while a cellular mobile network is like passing a baton smoothly from one radio tower to the next as you travel.',
+      'A Smart Card is a tiny bodyguard inside your wallet who checks your secret PIN before paying, while 1G–5G is like upgrading from shouting across a field to instant fiber-fast video calls.',
     resourceMapping: {
       primarySources: [
         'Introduction to Computers (Peter Norton, 6th Ed.)',
@@ -423,7 +423,7 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Traditional TV is like a radio station broadcasting every song to everyone at once, while IPTV is like ordering only the exact show you want delivered straight to your door.',
+      'Cable TV is like an all-you-can-eat buffet sending every dish past your table at once, while IPTV is ordering only the exact pizza slice you want.',
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [

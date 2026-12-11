@@ -44,7 +44,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['von-neumann-architecture'],
     analogy:
-      'Computer organization is like a kitchen: groceries enter (Input), sit on the counter (Memory), get cooked by the chef (ALU) under a recipe manager (Control Unit), and are served on plates (Output).',
+      'Computer organization is like a noisy restaurant kitchen: orders walk in (Input), sit on the counter (Memory), get cooked (ALU) by a shouting head chef (Control Unit), and go out on plates (Output).',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -102,7 +102,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Input devices are like your eyes and ears taking information into your brain, while output devices are like your voice and handwriting sharing answers back out.',
+      'Input devices are like your eyes and ears feeding gossip into your brain, while output devices are like your mouth and hands spilling the news back out.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -167,7 +167,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['cpu-machine-cycle'],
     analogy:
-      'The CPU is like a head chef reading a recipe step by step (Fetch), understanding what it means (Decode), chopping or cooking (Execute), and placing the dish on the counter (Store).',
+      'The CPU is like an over-caffeinated exam topper who grabs a question (Fetch), reads it fast (Decode), solves it (Execute), and scribbles the answer down (Store) billions of times a second.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -246,7 +246,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Memory hierarchy is like your study space: your hand holds the pen (Registers), your desk holds today’s open book (RAM), and your bookshelf holds all your other books (Secondary Storage).',
+      'RAM is like a student who remembers everything until the exam ends, then forgets it all the moment they walk out—while ROM is the permanent tattoo of their roll number.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -305,7 +305,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     ],
     diagramIds: ['info-processing-cycle'],
     analogy:
-      'Data is like raw vegetables and spices on a counter, processing is cooking, and information is the finished meal ready to serve.',
+      'Raw data is like a pile of messy exam papers on the floor, processing is grading them, and information is the final report card that makes parents smile or panic.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -353,7 +353,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'An IT system is like a modern hospital: buildings and machines are Hardware, medical protocols are Software, patient charts are Data, phone lines are Networks, and doctors and staff are People.',
+      'An IT system is like a cricket team: bats and balls are Hardware, game rules are Software, scorecards are Data, walkie-talkies are Networks, and players are People.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -405,7 +405,7 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
       },
     ],
     analogy:
-      'Standalone IT without the Internet is like a library locked in one room, whereas IT connected to the Internet is like linking every library in the world through one instant delivery network.',
+      'A standalone computer without the Internet is like having a smartphone with no Wi-Fi—you can still play offline calculator, but the real fun begins when you go online.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
