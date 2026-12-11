@@ -9,46 +9,42 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'Basic Computer Organization and Architecture',
     contentStatus: 'populated',
     definition:
-      'Computer Organization describes how hardware components (CPU, memory, I/O units, and buses) are physically connected and work together, while Computer Architecture defines the logical design and instruction set visible to a programmer.',
-    explanation:
-      'Almost all modern computers follow the Von Neumann Architecture, which organizes a computer into five functional units connected by system buses so both data and instructions reside in a shared memory.',
+      'Computer Organization describes how physical hardware units (CPU, memory, I/O interfaces, and buses) are interconnected and operate, whereas Computer Architecture defines the logical structure, instruction set, and data types visible to a programmer.',
     internalSubtopics: [
       {
-        title: 'Five Functional Units of a Computer',
-        explanation: 'Every computer performs input, storage, processing, control, and output through five units:',
-        points: [
-          'Input Unit: Converts human-readable data and commands into binary signals (keyboard, mouse, scanner).',
-          'Memory Unit: Stores active programs, input data, intermediate results, and final output.',
-          'Arithmetic Logic Unit (ALU): Performs arithmetic (+, -, ×, ÷) and logical (<, >, =, AND, OR) operations.',
-          'Control Unit (CU): Directs and coordinates all hardware units by sending timing and control signals.',
-          'Output Unit: Converts processed binary results back into human-readable form (monitor, printer).',
-        ],
+        title: '1. Von Neumann Stored-Program Architecture',
+        explanation:
+          'Proposed by John von Neumann in 1945, this architecture stores both program instructions and data in a single shared memory unit and processes them sequentially through five functional units.',
       },
       {
-        title: 'System Bus Architecture',
-        explanation: 'A bus is a set of parallel electrical wires that carry signals between the CPU, memory, and I/O devices:',
+        title: '2. Input Unit & Output Unit',
+        explanation:
+          'The Input Unit accepts raw data and instructions from the user and converts them into binary 0s and 1s (keyboard, mouse, scanner). The Output Unit converts processed binary results back into human-readable text, visuals, or sound (monitor, printer, speakers).',
+      },
+      {
+        title: '3. Memory Unit',
+        explanation:
+          'Holds incoming raw data, active program instructions, intermediate results during calculation, and final output before it is sent to output devices or secondary storage.',
+      },
+      {
+        title: '4. Arithmetic Logic Unit (ALU) & Control Unit (CU)',
+        explanation:
+          'The ALU performs all mathematical calculations (+, -, ×, ÷) and logical comparisons (<, >, =, AND, OR). The Control Unit acts as the coordinator—fetching instructions from memory, decoding them, and sending timing/control signals to every other unit. Together, ALU and CU form the CPU.',
+      },
+      {
+        title: '5. System Bus Architecture',
+        explanation:
+          'A bus is a shared parallel communication pathway connecting CPU, memory, and I/O devices:',
         points: [
-          'Data Bus (Bidirectional): Transfers actual data between CPU, RAM, and I/O.',
-          'Address Bus (Unidirectional): Carries memory/I/O addresses from the CPU to locate data.',
-          'Control Bus (Bidirectional): Carries control signals such as Read, Write, Clock, and Interrupts.',
+          'Data Bus (Bidirectional): Carries actual binary data between CPU, RAM, and peripherals (width e.g. 32-bit or 64-bit).',
+          'Address Bus (Unidirectional): Carries memory/I/O addresses from the CPU to select a specific storage location.',
+          'Control Bus (Bidirectional): Carries Read, Write, Clock, Reset, and Interrupt control signals.',
         ],
       },
     ],
     diagramIds: ['von-neumann-architecture'],
     analogy:
       'Computer organization is like a kitchen: groceries enter (Input), sit on the counter (Memory), get cooked by the chef (ALU) under a recipe manager (Control Unit), and are served on plates (Output).',
-    examQuestions: [
-      {
-        question: 'Draw and explain the five functional units of a basic computer.',
-        answer:
-          'The five units are Input Unit (reads data), Memory Unit (stores data and instructions), ALU (performs math/logic), Control Unit (coordinates all operations), and Output Unit (presents results). Together, ALU and CU form the CPU.',
-      },
-      {
-        question: 'What are the three types of system buses?',
-        answer:
-          'Data Bus (carries data both ways), Address Bus (carries memory addresses from CPU one way), and Control Bus (carries Read/Write/Clock signals).',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -59,12 +55,12 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 1 (Lesson 1B: Looking Inside the Computer System, book pp. 24–47)',
       ],
       internalSubtopics: [
-        'Von Neumann Block Diagram (Input Unit, Memory Unit, ALU, Control Unit, Output Unit)',
-        'System Bus Architecture (Data Bus, Address Bus, Control Bus)',
-        'Computer Organization vs Computer Architecture',
+        'Von Neumann Architecture',
+        'Five Functional Units',
+        'System Bus Architecture',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Von Neumann computer block diagram and System Bus diagram in Balagurusamy Ch. 2.',
+      diagramTableNotes: 'Von Neumann computer block diagram.',
       needsExternalResearch: false,
     },
   },
@@ -76,43 +72,37 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'Input and Output Devices',
     contentStatus: 'populated',
     definition:
-      'Input devices feed raw data and user commands into a computer in binary form, whereas output devices convert processed binary results into human-understandable soft-copy (screen/audio) or hard-copy (paper) formats.',
+      'Input devices translate human actions, text, images, and physical signals into binary data for the computer, while Output devices convert processed binary data into human-readable soft-copy or hard-copy results.',
     internalSubtopics: [
       {
-        title: 'Common Input Devices',
-        explanation: 'Input devices capture text, pointer movements, images, codes, and audio:',
+        title: '1. Keyboards & Pointing Devices',
+        explanation:
+          'The Keyboard is the primary text-entry device with alphanumeric, numeric keypad, function (F1–F12), navigation, and modifier keys. Pointing devices control the on-screen cursor and include Mouse (optical/laser), Trackpad (laptops), Trackball, Joystick (gaming/CAD), and Light Pen.',
+      },
+      {
+        title: '2. Scanners & Optical Recognition (OMR, OCR, MICR, Barcode)',
+        explanation: 'Automated data-capture devices eliminate manual typing errors:',
         points: [
-          'Keyboard: Standard text/command entry using alphanumeric, function (F1–F12), and control keys.',
-          'Pointing Devices: Mouse, Trackball, Touchpad, Light Pen, and Joystick.',
-          'Optical Recognition & Scanners: Flatbed Scanner, Barcode Reader, OMR (exam answer sheets), OCR (printed text), and MICR (bank cheque magnetic ink).',
-          'Audio/Video Input: Microphone (voice recognition) and Webcam / Digital Camera.',
+          'Flatbed Scanner: Digitizes paper photos and documents into image files.',
+          'Barcode Reader: Uses a laser/LED to read vertical black-and-white product bars at retail checkouts.',
+          'OMR (Optical Mark Recognition): Detects pencil/pen marks on multiple-choice exam sheets.',
+          'OCR (Optical Character Recognition): Converts scanned printed text into editable characters.',
+          'MICR (Magnetic Ink Character Recognition): Reads special magnetic-ink bank cheque numbers rapidly and securely.',
         ],
       },
       {
-        title: 'Common Output Devices',
-        explanation: 'Output devices present results visually, audibly, or on paper:',
-        points: [
-          'Monitors (Soft Copy): CRT (bulky glass tube), LCD (liquid crystal), LED/OLED (bright, thin, energy-efficient).',
-          'Impact Printers (Hard Copy): Dot-Matrix and Daisy-Wheel strike an inked ribbon; noisy, but print carbon copies.',
-          'Non-Impact Printers (Hard Copy): Inkjet (sprays ink droplets) and Laser (fuses toner with heat); fast, quiet, high DPI.',
-          'Plotters, Speakers & Projectors: Plotters draw large architectural blueprints; speakers output audio; projectors display on large screens.',
-        ],
+        title: '3. Display Monitors (Soft Copy)',
+        explanation:
+          'Monitors display temporary soft-copy visuals composed of pixels: CRT (older bulky vacuum tube), LCD (thin liquid-crystal flat panel), and LED/OLED (bright, thin, energy-efficient displays with sharp contrast).',
+      },
+      {
+        title: '4. Printers & Plotters (Hard Copy)',
+        explanation:
+          'Printers produce permanent hard copy on paper. Impact Printers (Dot-Matrix, Daisy-Wheel) strike an inked ribbon mechanically—noisy, but print multi-part carbon copies. Non-Impact Printers (Inkjet spraying liquid ink; Laser fusing dry toner with heat) are quiet, fast, and high-DPI. Plotters draw large architectural and engineering blueprints.',
       },
     ],
     analogy:
       'Input devices are like your eyes and ears taking information into your brain, while output devices are like your voice and handwriting sharing answers back out.',
-    examQuestions: [
-      {
-        question: 'Differentiate between OMR, OCR, and MICR.',
-        answer:
-          'OMR (Optical Mark Recognition) reads pencil/pen marks on exam bubbles; OCR (Optical Character Recognition) converts scanned printed text into editable text; MICR (Magnetic Ink Character Recognition) reads special magnetic-ink numbers on bank cheques.',
-      },
-      {
-        question: 'Distinguish between Soft Copy and Hard Copy output.',
-        answer:
-          'Soft copy is temporary electronic output displayed on a monitor or played on speakers, whereas hard copy is permanent physical output printed on paper by a printer or plotter.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -123,12 +113,12 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 2 (Lessons 2A–2B) & Ch. 3 (Lessons 3A–3B)',
       ],
       internalSubtopics: [
-        'Input Devices (Keyboard, Mouse, Trackball, Touchpad, Joystick, Scanner, OCR/OMR/MICR, Barcode Reader, Webcam, Mic)',
-        'Output Devices (Monitors: CRT/LCD/LED, Printers: Impact vs Non-Impact, Plotters, Speakers, Projectors)',
-        'Soft-Copy vs Hard-Copy Output',
+        'Keyboards & Pointing Devices',
+        'Scanners, OMR, OCR, MICR & Barcode',
+        'Monitors (Soft Copy) & Printers/Plotters (Hard Copy)',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'I/O device classification table and Impact vs Non-Impact comparison.',
+      diagramTableNotes: 'I/O device classification.',
       needsExternalResearch: false,
     },
   },
@@ -140,42 +130,44 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'CPU (Central Processing Unit)',
     contentStatus: 'populated',
     definition:
-      'The Central Processing Unit (CPU), often called the "brain of the computer," is the integrated processor chip that fetches program instructions from memory, decodes them, and executes calculations and control operations.',
+      'The Central Processing Unit (CPU), known as the "brain of the computer," is the primary processor chip that fetches instructions from memory, decodes them, and executes arithmetic, logical, and control operations.',
     internalSubtopics: [
       {
-        title: 'Internal Components of the CPU',
-        explanation: 'A CPU consists of three tightly integrated internal subsystems:',
+        title: '1. Arithmetic Logic Unit (ALU)',
+        explanation:
+          'The ALU is the computational engine of the CPU. It performs arithmetic operations (addition, subtraction, multiplication, division) and logical operations (AND, OR, NOT, comparisons such as <, >, =), setting status flags (Zero, Carry, Overflow) based on results.',
+      },
+      {
+        title: '2. Control Unit (CU)',
+        explanation:
+          'The Control Unit acts as the nervous system of the computer. It does not perform arithmetic itself; instead, it fetches instructions from RAM, decodes their opcodes, and generates synchronized electrical control signals that tell the ALU, memory, and I/O devices what to do.',
+      },
+      {
+        title: '3. CPU Registers',
+        explanation:
+          'Registers are tiny, ultra-fast memory cells built directly inside the CPU to hold data currently being processed:',
         points: [
-          'Arithmetic Logic Unit (ALU): Performs all arithmetic (+, -, ×, ÷) and logical comparisons (AND, OR, NOT, =, <, >).',
-          'Control Unit (CU): Fetches instructions, decodes opcodes, and sends timing/control signals to ALU, RAM, and I/O.',
-          'Registers: Ultra-fast temporary storage inside the CPU—Program Counter (PC: next instruction address), Instruction Register (IR: current instruction), MAR (Memory Address Register), MDR/MBR (Memory Data Register), and Accumulator (holds ALU results).',
+          'Program Counter (PC): Holds the memory address of the next instruction to fetch.',
+          'Instruction Register (IR): Holds the current instruction being decoded and executed.',
+          'Memory Address Register (MAR): Holds the RAM address to be read from or written to.',
+          'Memory Data / Buffer Register (MDR/MBR): Holds the data word transferred to or from RAM.',
+          'Accumulator (AC): Stores intermediate and final ALU calculation results.',
         ],
       },
       {
-        title: 'Machine (Instruction) Cycle',
-        explanation: 'Every single instruction runs through four repeating steps controlled by the system clock (measured in GHz):',
-        points: [
-          '1. Fetch: CU reads the next instruction from RAM using the address in the Program Counter.',
-          '2. Decode: CU translates the binary opcode into control signals for the ALU.',
-          '3. Execute: ALU performs the requested calculation or data movement.',
-          '4. Store (Write-back): The result is written back to a register or memory.',
-        ],
+        title: '4. Instruction (Machine) Cycle',
+        explanation:
+          'The CPU executes every instruction through a four-step cycle synchronized by the system clock (measured in GHz): (1) Fetch: CU reads the instruction at the PC address from RAM into IR and increments PC; (2) Decode: CU interprets the opcode; (3) Execute: ALU or data-transfer unit performs the action; (4) Store: Result is saved back to a register or memory.',
+      },
+      {
+        title: '5. Clock Speed, Cores & Instruction Sets (RISC vs CISC)',
+        explanation:
+          'Clock speed (GHz) sets how many cycles occur per second, while multi-core CPUs place multiple independent cores on one chip for parallel execution. CISC (Complex Instruction Set Computer, e.g., x86) uses many specialized multi-step instructions, whereas RISC (Reduced Instruction Set Computer, e.g., ARM) uses simple fixed-length instructions for high efficiency.',
       },
     ],
     diagramIds: ['cpu-machine-cycle'],
     analogy:
       'The CPU is like a head chef reading a recipe step by step (Fetch), understanding what it means (Decode), chopping or cooking (Execute), and placing the dish on the counter (Store).',
-    examQuestions: [
-      {
-        question: 'Explain the roles of Program Counter (PC), Instruction Register (IR), and Accumulator.',
-        answer:
-          'PC holds the memory address of the next instruction to fetch; IR holds the instruction currently being decoded/executed; Accumulator stores intermediate and final ALU results.',
-      },
-      {
-        question: 'What are the four steps of the CPU machine cycle?',
-        answer: 'Fetch, Decode, Execute, and Store.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -186,13 +178,13 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 4 (Lesson 4A: The CPU, ALU, Machine Cycles)',
       ],
       internalSubtopics: [
-        'Components of CPU (ALU, Control Unit, Registers)',
-        'Important CPU Registers (PC, IR, MAR, MBR/MDR, Accumulator)',
-        'Instruction / Machine Cycle (Fetch, Decode, Execute, Store)',
-        'Clock Speed, Cores & Instruction Set (RISC vs CISC)',
+        'ALU & Control Unit',
+        'CPU Registers',
+        'Instruction / Machine Cycle',
+        'Clock Speed, Cores & RISC vs CISC',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'CPU internal block diagram and Fetch–Decode–Execute cycle diagram in Balagurusamy Ch. 2.',
+      diagramTableNotes: 'CPU Machine Cycle diagram.',
       needsExternalResearch: false,
     },
   },
@@ -204,25 +196,37 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'Memory Organization and Storage Units',
     contentStatus: 'populated',
     definition:
-      'Memory organization arranges computer storage in a speed-versus-capacity hierarchy—from ultra-fast, tiny CPU registers and cache down to large, permanent secondary storage drives.',
+      'Memory organization arranges computer storage in a tiered hierarchy balancing access speed, cost per bit, and storage capacity—from ultra-fast CPU registers down to high-capacity non-volatile secondary drives.',
     internalSubtopics: [
       {
-        title: 'Primary Memory (RAM & ROM) & Cache',
-        explanation: 'Directly accessed by the CPU during program execution:',
-        points: [
-          'Cache Memory (L1/L2/L3): High-speed SRAM sitting between CPU and RAM to store frequently used instructions.',
-          'RAM (Random Access Memory): Volatile read/write workspace—SRAM (fast, flip-flops, cache) and DRAM (dense, capacitors, main memory needing refresh).',
-          'ROM (Read-Only Memory): Non-volatile memory storing permanent boot firmware (Masked ROM, PROM, EPROM, EEPROM/Flash).',
-        ],
+        title: '1. Memory Hierarchy',
+        explanation:
+          'Moving down the hierarchy from Registers → Cache → Primary Memory (RAM/ROM) → Secondary Storage (SSD/HDD/Optical), access speed decreases and cost per gigabyte drops while total storage capacity increases dramatically.',
       },
       {
-        title: 'Secondary Storage Devices',
-        explanation: 'Non-volatile, high-capacity storage for files and software:',
-        points: [
-          'Magnetic Storage: Hard Disk Drives (HDD) store bits on spinning magnetic platters divided into tracks and sectors.',
-          'Optical Storage: CD (700 MB), DVD (4.7 GB), Blu-ray (25+ GB) read pits and lands with a laser.',
-          'Solid-State Storage: SSDs, USB pen drives, and SD cards use Flash memory with no moving parts—much faster and shock-resistant.',
-        ],
+        title: '2. Primary Memory: RAM (SRAM vs DRAM)',
+        explanation:
+          'Random Access Memory (RAM) is volatile read/write workspace holding active OS and application data; its contents vanish when power turns off. SRAM (Static RAM) uses 6-transistor flip-flops—very fast and needs no refresh, used for CPU cache. DRAM (Dynamic RAM) stores bits on tiny capacitors—dense and affordable for main memory, but needs periodic electrical refreshing.',
+      },
+      {
+        title: '3. Primary Memory: ROM & Its Types',
+        explanation:
+          'Read-Only Memory (ROM) is non-volatile memory that retains startup firmware permanently: Masked ROM (factory programmed), PROM (one-time programmable via fuses), EPROM (erased using UV light through a quartz window), and EEPROM / Flash (erased and rewritten electrically in-circuit).',
+      },
+      {
+        title: '4. Cache Memory',
+        explanation:
+          'Cache is a small, ultra-fast SRAM buffer (L1, L2, L3) placed between the CPU and main DRAM. It stores frequently used instructions and data so the CPU avoids waiting on slower main memory ("cache hit" vs "cache miss").',
+      },
+      {
+        title: '5. Secondary Storage Devices',
+        explanation:
+          'Permanent non-volatile storage includes Magnetic Hard Disks (HDDs with spinning platters, tracks, and sectors), Optical Discs (CD 700 MB, DVD 4.7 GB, Blu-ray 25+ GB read by laser), and Solid-State Storage (SSDs, USB drives, SD cards using fast NAND Flash with no moving parts).',
+      },
+      {
+        title: '6. Storage Units & Conversions',
+        explanation:
+          'Digital storage is measured in powers of 2: 1 Bit (0 or 1), 4 Bits = 1 Nibble, 8 Bits = 1 Byte, 1,024 Bytes = 1 KB, 1,024 KB = 1 MB, 1,024 MB = 1 GB, 1,024 GB = 1 TB, 1,024 TB = 1 PB.',
       },
     ],
     diagramIds: ['memory-hierarchy'],
@@ -243,17 +247,6 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     ],
     analogy:
       'Memory hierarchy is like your study space: your hand holds the pen (Registers), your desk holds today’s open book (RAM), and your bookshelf holds all your other books (Secondary Storage).',
-    examQuestions: [
-      {
-        question: 'Why is Cache Memory used between the CPU and RAM?',
-        answer:
-          'Main RAM (DRAM) is much slower than the CPU. Cache memory (fast SRAM) stores frequently used data and instructions close to the CPU, reducing wait time and speeding up execution.',
-      },
-      {
-        question: 'How many bytes are in 1 Kilobyte and 1 Megabyte?',
-        answer: '1 KB = 1,024 bytes (2¹⁰); 1 MB = 1,024 KB = 1,048,576 bytes (2²⁰).',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -264,10 +257,10 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 4 (Memory) & Ch. 5 (Lesson 5A: Types of Storage Devices, book pp. 164–185)',
       ],
       internalSubtopics: [
-        'Memory Hierarchy (Registers, Cache, Primary RAM/ROM, Secondary HDD/SSD/Optical)',
-        'Primary Memory: RAM (SRAM, DRAM) & ROM (PROM, EPROM, EEPROM)',
-        'Secondary Storage: Magnetic (HDD), Optical (CD/DVD/Blu-ray), Solid-State (SSD, Flash)',
-        'Storage Units (Bit, Nibble, Byte, KB, MB, GB, TB, PB)',
+        'Memory Hierarchy',
+        'RAM (SRAM vs DRAM) & ROM Types',
+        'Cache Memory & Secondary Storage',
+        'Storage Units & Conversions',
       ],
       diagramsOrTablesAvailable: true,
       diagramTableNotes: 'Memory hierarchy pyramid and storage units conversion table.',
@@ -282,53 +275,37 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'Information Storage and Processing',
     contentStatus: 'populated',
     definition:
-      'Data consists of raw, unorganized facts and figures, whereas Information is processed, structured data that carries meaning for decision-making. Computers store and process all data internally as binary codes.',
+      'Data consists of raw, unorganized facts, numbers, or symbols, whereas Information is data that has been processed, organized, and given context so it becomes meaningful for decision-making.',
     internalSubtopics: [
       {
-        title: 'Data Processing Cycle',
-        explanation: 'Converting raw data into useful information follows four stages:',
+        title: '1. Data Processing Cycle',
+        explanation:
+          'Transforming raw data into usable information follows four continuous stages: (1) Input (collecting and entering raw data); (2) Processing (sorting, calculating, filtering, and summarizing inside the CPU); (3) Output (delivering reports, charts, or receipts); and (4) Storage (saving records in files or databases for future retrieval).',
+      },
+      {
+        title: '2. Number Systems in Data Representation',
+        explanation:
+          'Computers store every number, letter, and pixel in Binary (base 2: 0, 1). Programmers also use Octal (base 8: 0–7) and Hexadecimal (base 16: 0–9, A–F) as compact shorthand for long binary strings, while humans read Decimal (base 10: 0–9).',
+      },
+      {
+        title: '3. Character Encoding Standards (BCD, ASCII, EBCDIC, Unicode)',
+        explanation: 'Text characters are mapped to binary codes using standardized tables:',
         points: [
-          'Input: Collecting and entering raw data.',
-          'Processing: Sorting, calculating, filtering, and comparing data in the CPU.',
-          'Output: Presenting structured reports, charts, or results.',
-          'Storage: Saving processed records in databases or files for reuse.',
+          'BCD (Binary Coded Decimal): Represents each decimal digit (0–9) with 4 bits.',
+          'ASCII (7-bit): Encodes 128 English letters, digits, and control characters universally.',
+          'EBCDIC (8-bit): Encodes 256 characters, used primarily on IBM mainframe systems.',
+          'Unicode (UTF-8 / UTF-16): Modern global standard covering over a million characters across all world scripts, mathematical symbols, and emojis.',
         ],
       },
       {
-        title: 'Data Representation & Character Encoding',
-        explanation: 'Computers encode numbers and text into binary patterns:',
-        points: [
-          'Number Systems: Binary (base 2), Octal (base 8), Decimal (base 10), and Hexadecimal (base 16).',
-          'BCD (Binary Coded Decimal): Uses 4 bits per decimal digit (0–9).',
-          'ASCII (7-bit, 128 characters): Standard text code for English letters, digits, and punctuation.',
-          'EBCDIC (8-bit, 256 characters): IBM mainframe character code.',
-          'Unicode (UTF-8 / UTF-16): Universal standard encoding virtually all world languages and emojis.',
-        ],
-      },
-      {
-        title: 'File Organization Methods',
-        explanation: 'Stored records are organized on disk using three common methods:',
-        points: [
-          'Sequential Access: Records are stored and read one after another in order.',
-          'Direct / Random Access: Any record is jumped to directly using its key or address.',
-          'Indexed Sequential (ISAM): Uses an index table for fast lookup plus sequential scanning.',
-        ],
+        title: '4. File & Record Organization',
+        explanation:
+          'Stored records on disk are arranged using Sequential Access (read one after another in order, e.g., magnetic tape), Direct/Random Access (jump straight to a record via address/hash), or Indexed Sequential / ISAM (combines an index table with sequential storage).',
       },
     ],
+    diagramIds: ['info-processing-cycle'],
     analogy:
       'Data is like raw vegetables and spices on a counter, processing is cooking, and information is the finished meal ready to serve.',
-    examQuestions: [
-      {
-        question: 'Distinguish between Data and Information with an example.',
-        answer:
-          'Data is raw unorganized facts (e.g., individual exam marks 78, 84, 91), whereas Information is processed meaningful output (e.g., class average = 84.33, Pass).',
-      },
-      {
-        question: 'Why did Unicode replace ASCII for global applications?',
-        answer:
-          'ASCII only uses 7 bits (128 characters, mostly English), whereas Unicode supports over a million code points covering all world scripts, symbols, and emojis.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -339,13 +316,12 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 4 (Lesson 4A: Transforming Data into Information, Bits and Bytes, Text Codes)',
       ],
       internalSubtopics: [
-        'Data vs Information & Data Processing Cycle (Input → Process → Output → Storage)',
-        'Data Representation (Binary, Octal, Decimal, Hexadecimal)',
-        'Character Encoding Standards (BCD, ASCII, EBCDIC, Unicode)',
-        'File & Record Organization Concepts (Sequential, Direct/Random, Indexed)',
+        'Data vs Information & Processing Cycle',
+        'Number Systems & Character Codes',
+        'File & Record Organization',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Data processing cycle diagram and ASCII/Unicode/EBCDIC comparison table.',
+      diagramTableNotes: 'Information processing cycle diagram.',
       needsExternalResearch: false,
     },
   },
@@ -357,43 +333,27 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'Components and Role of Information Technology',
     contentStatus: 'populated',
     definition:
-      'Information Technology (IT) is the use of computers, storage, networking, software, and electronic systems to create, process, store, secure, and exchange all forms of digital data.',
+      'Information Technology (IT) is the integrated use of computer hardware, software, databases, telecommunications networks, and human expertise to capture, process, store, protect, and exchange digital information.',
     internalSubtopics: [
       {
-        title: 'Five Core Components of IT',
-        explanation: 'Every complete IT system relies on five interconnected pillars:',
+        title: '1. Five Core Components of IT',
+        explanation: 'Every organizational IT infrastructure relies on five pillars working together:',
         points: [
-          'Hardware: Physical computing equipment (servers, PCs, routers, sensors).',
-          'Software: System software (OS) and application software (ERP, browsers, databases).',
-          'Data & Databases: Organized information stored in structured tables and files.',
-          'Networks & Communication: Wired/wireless links (LAN, Internet) connecting systems.',
-          'People & Procedures: IT professionals, end users, and security/operational rules.',
+          'Hardware: Physical computing devices—servers, desktops, laptops, routers, scanners, and IoT sensors.',
+          'Software: System software (OS, utilities) and application software (ERP, DBMS, browsers) that instruct hardware.',
+          'Data & Databases: Structured facts and records organized in relational or NoSQL databases.',
+          'Networks & Communication: Wired/wireless infrastructure (LAN, WAN, Internet) linking systems and users.',
+          'People & Procedures: IT engineers, administrators, end users, and documented security/backup policies.',
         ],
       },
       {
-        title: 'Role of IT in Modern Society',
-        explanation: 'IT improves speed, accuracy, transparency, and reach across every sector:',
-        points: [
-          'Business & Commerce: Automates inventory, accounting, e-commerce, and global supply chains.',
-          'Education: Powers LMS portals, virtual labs, MOOCs, and digital research libraries.',
-          'Healthcare: Enables electronic medical records, diagnostic imaging, and remote consultations.',
-          'Governance (e-Governance): Delivers online citizen services, digital identity, and transparent tax portals.',
-        ],
+        title: '2. Role of IT in Modern Sectors',
+        explanation:
+          'IT boosts productivity, reduces human error, enables 24×7 access, and connects global teams across Business & Banking (ERP, UPI, e-commerce), Education (LMS, virtual labs, MOOCs), Healthcare (EHR, diagnostic imaging, telemedicine), and Governance (e-Governance citizen portals, digital ID, online tax systems).',
       },
     ],
     analogy:
       'An IT system is like a modern hospital: buildings and machines are Hardware, medical protocols are Software, patient charts are Data, phone lines are Networks, and doctors and staff are People.',
-    examQuestions: [
-      {
-        question: 'Name the five main components of an Information Technology system.',
-        answer: 'Hardware, Software, Data/Databases, Networks/Communication, and People/Procedures.',
-      },
-      {
-        question: 'How does IT improve governance (e-Governance)?',
-        answer:
-          'IT digitizes government records, enables 24/7 online citizen portals for certificates/taxes, reduces paperwork delays, and increases transparency.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -405,12 +365,11 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Balagurusamy Ch. 1 & Ch. 10 (Hardware, Software, Data, People, Networks)',
       ],
       internalSubtopics: [
-        'Definition of Information Technology (IT)',
-        'Five Core Components of IT (Hardware, Software, Data/Databases, Networks/Communication, People & Procedures)',
-        'Role of IT in Business, Education, Healthcare, Governance (e-Governance), Banking & Daily Life',
+        'Five Core Components of IT',
+        'Role of IT in Business, Education, Healthcare & Governance',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Five components of IT block diagram.',
+      diagramTableNotes: 'Five components of IT.',
       needsExternalResearch: true,
       externalResearchScope: 'Structured synthesis of IT components and modern societal roles.',
     },
@@ -423,37 +382,30 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
     title: 'Information Technology and the Internet',
     contentStatus: 'populated',
     definition:
-      'The Internet connects standalone IT systems into a global client–server network, enabling instant communication, remote computing, cloud storage, and worldwide information sharing.',
+      'Connecting IT systems to the Internet transforms isolated local computers into globally networked nodes capable of real-time communication, client–server computing, cloud storage, and worldwide information exchange.',
     internalSubtopics: [
       {
-        title: 'Client–Server Computing Over the Internet',
+        title: '1. Client–Server Computing Model',
         explanation:
-          'Your browser or mobile app acts as a Client sending requests over the Internet to remote Servers (web servers, database servers, mail servers) that process requests and return responses.',
+          'On the Internet, user devices (browsers, mobile apps) act as Clients that send service requests over the network to powerful remote Servers (web servers, database servers, mail servers), which authenticate, process, and return requested data.',
       },
       {
-        title: 'Internet Access Technologies',
-        explanation: 'Users and organizations connect to ISPs (Internet Service Providers) through wired or wireless links:',
+        title: '2. Internet Access Technologies',
+        explanation: 'Individuals and organizations connect via Internet Service Providers (ISPs) using:',
         points: [
-          'Dial-Up & DSL: Older telephone-line connections (DSL offers simultaneous voice and data).',
-          'Cable & Fiber Optic (FTTH): High-speed broadband; fiber uses light pulses for gigabit speeds.',
+          'Dial-Up & DSL: Telephone-line connections (DSL allows simultaneous voice and broadband data).',
+          'Cable & Fiber Optic (FTTH): High-speed broadband; optical fiber transmits light pulses for gigabit speeds and low latency.',
           'Wireless (Wi-Fi, 4G/5G Cellular, Satellite): Provides mobile and remote-area connectivity.',
         ],
       },
-    ],
-    characteristicsOrFunctions: [
-      'Breaks geographical barriers for remote work, e-learning, and global commerce.',
-      'Enables real-time collaboration via video conferencing, shared documents, and cloud apps.',
-      'Provides centralized software updates and on-demand access to global databases.',
+      {
+        title: '3. How the Internet Reshapes IT',
+        explanation:
+          'Internet connectivity enables remote work, cloud-hosted enterprise apps, instant global collaboration, centralized security patches, and real-time e-commerce.',
+      },
     ],
     analogy:
       'Standalone IT without the Internet is like a library locked in one room, whereas IT connected to the Internet is like linking every library in the world through one instant delivery network.',
-    examQuestions: [
-      {
-        question: 'Explain the Client–Server model on the Internet.',
-        answer:
-          'A Client (such as a web browser or app) sends a request over the Internet to a Server (a powerful remote computer hosting websites, files, or databases), which processes the request and sends back the requested data.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -464,12 +416,12 @@ export const IT_SECTION_B_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 8 (Presenting the Internet) & Ch. 9 (Working in the Online World)',
       ],
       internalSubtopics: [
-        'How the Internet Transforms IT Systems (Global Connectivity, Client–Server Computing)',
-        'Internet Access Technologies (Dial-up, DSL, Cable, Fiber, Wi-Fi, Cellular)',
-        'Impact on Communication, Collaboration, Cloud Services & Information Sharing',
+        'Client–Server Computing Model',
+        'Internet Access Technologies',
+        'Impact on Modern IT',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Client–Server Internet architecture diagram.',
+      diagramTableNotes: 'Client–Server Internet architecture.',
       needsExternalResearch: false,
     },
   },

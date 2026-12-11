@@ -397,6 +397,173 @@ export function ITDiagram({ id }: ITDiagramProps) {
         </DiagramCard>
       );
 
+    case 'os-architecture':
+      return (
+        <DiagramCard
+          title="Operating System Layered Structure"
+          caption="User & Applications → Shell / UI → OS Kernel → Computer Hardware"
+        >
+          <svg
+            viewBox="0 0 540 175"
+            className="mx-auto w-full max-w-[500px]"
+            role="img"
+            aria-label="Operating System layered architecture diagram"
+          >
+            {[
+              ['User & Application Programs (Browser, Word, IDE)', 15, '#60A5FA'],
+              ['Shell / System Utilities & User Interface (GUI / CLI)', 55, '#B5F36A'],
+              ['Operating System Kernel (Process, Memory, File, Device Mgr)', 95, '#FACC15'],
+              ['Physical Hardware (CPU, RAM, Disk, I/O Devices)', 135, '#9BA3AB'],
+            ].map(([label, y, color]) => (
+              <g key={String(label)}>
+                <rect x="45" y={Number(y)} width="450" height="32" rx="5" fill="#14181C" stroke={String(color)} strokeWidth="1.6" />
+                <text x="270" y={Number(y) + 20} fill="#F5F6F7" fontSize="11" fontWeight="bold" textAnchor="middle">
+                  {label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </DiagramCard>
+      );
+
+    case 'info-processing-cycle':
+      return (
+        <DiagramCard
+          title="Information Processing Cycle"
+          caption="Input → Processing → Output → Storage"
+        >
+          <svg
+            viewBox="0 0 600 120"
+            className="mx-auto w-full max-w-[560px]"
+            role="img"
+            aria-label="Information processing cycle diagram"
+          >
+            {[
+              ['1. Input (Raw Data)', 20, '#60A5FA'],
+              ['2. Processing (CPU)', 170, '#B5F36A'],
+              ['3. Output (Info)', 320, '#FACC15'],
+              ['4. Storage (Saved)', 470, '#B5F36A'],
+            ].map(([label, x, color], idx, arr) => (
+              <g key={String(label)}>
+                <rect x={Number(x)} y="30" width="115" height="44" rx="6" fill="#14181C" stroke={String(color)} strokeWidth="1.8" />
+                <text x={Number(x) + 57} y="56" fill="#F5F6F7" fontSize="10.5" fontWeight="bold" textAnchor="middle">
+                  {label}
+                </text>
+                {idx < arr.length - 1 && (
+                  <line x1={Number(x) + 115} y1="52" x2={Number(x) + 150} y2="52" stroke="#9BA3AB" strokeWidth="2" />
+                )}
+              </g>
+            ))}
+          </svg>
+        </DiagramCard>
+      );
+
+    case 'transmission-modes':
+      return (
+        <DiagramCard
+          title="Data Transmission Modes"
+          caption="Simplex (1-way) · Half-Duplex (alternate 2-way) · Full-Duplex (simultaneous 2-way)"
+        >
+          <svg
+            viewBox="0 0 600 155"
+            className="mx-auto w-full max-w-[560px]"
+            role="img"
+            aria-label="Simplex Half-Duplex Full-Duplex transmission modes"
+          >
+            {[
+              ['Simplex (One Direction Only)', 25, true, false],
+              ['Half-Duplex (Both Ways, One at a Time)', 72, true, true],
+              ['Full-Duplex (Both Ways Simultaneously)', 119, true, true],
+            ].map(([label, y, fwd, rev], idx) => (
+              <g key={String(label)}>
+                <text x="300" y={Number(y)} fill="#B5F36A" fontSize="10.5" fontWeight="bold" textAnchor="middle">
+                  {label}
+                </text>
+                <rect x="65" y={Number(y) + 8} width="85" height="22" rx="4" fill="#14181C" stroke="#60A5FA" strokeWidth="1.5" />
+                <text x="107" y={Number(y) + 23} fill="#F5F6F7" fontSize="10" textAnchor="middle">Sender</text>
+                <rect x="450" y={Number(y) + 8} width="85" height="22" rx="4" fill="#14181C" stroke="#60A5FA" strokeWidth="1.5" />
+                <text x="492" y={Number(y) + 23} fill="#F5F6F7" fontSize="10" textAnchor="middle">Receiver</text>
+                {fwd && (
+                  <line x1="150" y1={Number(y) + 16} x2="450" y2={Number(y) + 16} stroke="#B5F36A" strokeWidth="2" />
+                )}
+                {rev && (
+                  <line
+                    x1="150"
+                    y1={Number(y) + 23}
+                    x2="450"
+                    y2={Number(y) + 23}
+                    stroke="#FACC15"
+                    strokeWidth="2"
+                    strokeDasharray={idx === 1 ? '5 4' : undefined}
+                  />
+                )}
+              </g>
+            ))}
+          </svg>
+        </DiagramCard>
+      );
+
+    case 'ecommerce-edi':
+      return (
+        <DiagramCard
+          title="Electronic Data Interchange (EDI) Workflow"
+          caption="Automated computer-to-computer exchange of standard business documents"
+        >
+          <svg
+            viewBox="0 0 620 110"
+            className="mx-auto w-full max-w-[580px]"
+            role="img"
+            aria-label="EDI automated document workflow"
+          >
+            {[
+              ['Buyer ERP', 20, '#60A5FA'],
+              ['EDI Translator', 175, '#B5F36A'],
+              ['Secure Network', 330, '#FACC15'],
+              ['Supplier ERP', 485, '#B5F36A'],
+            ].map(([label, x, color], idx, arr) => (
+              <g key={String(label)}>
+                <rect x={Number(x)} y="32" width="115" height="42" rx="6" fill="#14181C" stroke={String(color)} strokeWidth="1.8" />
+                <text x={Number(x) + 57} y="57" fill="#F5F6F7" fontSize="11" fontWeight="bold" textAnchor="middle">
+                  {label}
+                </text>
+                {idx < arr.length - 1 && (
+                  <line x1={Number(x) + 115} y1="53" x2={Number(x) + 155} y2="53" stroke="#9BA3AB" strokeWidth="2" />
+                )}
+              </g>
+            ))}
+          </svg>
+        </DiagramCard>
+      );
+
+    case 'linux-architecture':
+      return (
+        <DiagramCard
+          title="Linux System Architecture"
+          caption="Hardware → Kernel → Shell → User Applications"
+        >
+          <svg
+            viewBox="0 0 540 175"
+            className="mx-auto w-full max-w-[500px]"
+            role="img"
+            aria-label="Linux architecture diagram"
+          >
+            {[
+              ['User Applications & Utilities (Compilers, Editors, Browsers)', 15, '#60A5FA'],
+              ['Shell (Bash / Zsh — Command Interpreter)', 55, '#B5F36A'],
+              ['Linux Kernel (Process, Memory, VFS, Network, Drivers)', 95, '#FACC15'],
+              ['Physical Hardware (CPU, RAM, Storage, Peripherals)', 135, '#9BA3AB'],
+            ].map(([label, y, color]) => (
+              <g key={String(label)}>
+                <rect x="45" y={Number(y)} width="450" height="32" rx="5" fill="#14181C" stroke={String(color)} strokeWidth="1.6" />
+                <text x="270" y={Number(y) + 20} fill="#F5F6F7" fontSize="11" fontWeight="bold" textAnchor="middle">
+                  {label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </DiagramCard>
+      );
+
     default:
       return null;
   }

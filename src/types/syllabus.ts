@@ -27,9 +27,19 @@ export interface ITTableSpec {
   rows: string[][];
 }
 
-export interface ITExamQuestion {
+export interface ITQuestionAnswerItem {
+  id: string;
   question: string;
-  answer: string;
+  marks?: string;
+  answer: string[];
+}
+
+export interface ITTopicQuestions {
+  topicId: string;
+  topicOrder: number;
+  topicTitle: string;
+  sectionId: ITSectionId;
+  questions: ITQuestionAnswerItem[];
 }
 
 export interface ITResourceMapping {
@@ -65,6 +75,5 @@ export interface ITTopic {
   diagramIds?: string[];
   analogy?: string;
   examples?: string[];
-  examQuestions?: ITExamQuestion[];
   resourceMapping: ITResourceMapping;
 }

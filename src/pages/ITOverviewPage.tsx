@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
+  BookOpenCheck,
   CheckCircle2,
   Circle,
   FileText,
@@ -14,6 +15,8 @@ import { IT_EXAM_META, IT_SECTIONS } from '../data/syllabus';
 import { IT_TOPICS, getITTopicsBySection } from '../data/it';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar } from '../components/ProgressBar';
+import SpotlightCard from '../components/SpotlightCard';
+import CountUp from '../components/CountUp';
 
 export function ITOverviewPage() {
   const [query, setQuery] = useState('');
@@ -59,14 +62,15 @@ export function ITOverviewPage() {
         </ol>
       </nav>
 
-      <header className="space-y-4 rounded-xl border border-white/10 bg-[#14181C] p-6">
+      <header className="space-y-4 rounded-2xl border border-white/10 bg-[#12161A] p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#B5F36A]">
             <Monitor className="h-3.5 w-3.5" />
             {IT_EXAM_META.courseCode}
           </span>
-          <span className="text-xs text-[#9BA3AB]">
-            {IT_SECTIONS.length} Sections · {IT_TOPICS.length} Topics
+          <span className="font-mono text-xs text-[#9BA3AB]">
+            <CountUp to={itProgress.completed} duration={0.6} trigger="load" />
+            /{IT_TOPICS.length} Completed
           </span>
         </div>
 
@@ -85,10 +89,10 @@ export function ITOverviewPage() {
           label="Syllabus Progress"
         />
 
-        <div className="pt-1">
+        <div className="flex flex-wrap gap-2.5 pt-1">
           <Link
             to={`/it/topic/${nextIncompleteITTopicId}`}
-            className="inline-flex items-center gap-2 rounded-md bg-[#B5F36A] px-4 py-2 text-sm font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#B5F36A] px-4 py-2 text-sm font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
           >
             <span>
               {itProgress.completed === 0
@@ -98,6 +102,13 @@ export function ITOverviewPage() {
                   : 'Continue Studying'}
             </span>
             <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            to="/it/questions"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#1B2025] px-4 py-2 text-sm font-medium text-[#F5F6F7] transition-colors hover:bg-white/10"
+          >
+            <BookOpenCheck className="h-4 w-4 text-[#B5F36A]" />
+            <span>Question Answers</span>
           </Link>
         </div>
       </header>
@@ -110,9 +121,9 @@ export function ITOverviewPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search all 30 topics (e.g. Booting, CPU, TCP, Blockchain, Cloud)..."
+            placeholder="Search all 30 topics & subtopics (e.g. Booting, CPU, TCP, Blockchain, Cloud)..."
             aria-label="Search Fundamentals of IT topics"
-            className="w-full rounded-lg border border-white/10 bg-[#14181C] py-2.5 pl-10 pr-10 text-sm text-[#F5F6F7] placeholder:text-[#9BA3AB]/70 focus:border-[#B5F36A]/50 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-[#12161A] py-2.5 pl-10 pr-10 text-sm text-[#F5F6F7] placeholder:text-[#9BA3AB]/70 focus:border-[#B5F36A]/50 focus:outline-none"
           />
           {query && (
             <button
@@ -127,7 +138,7 @@ export function ITOverviewPage() {
         </div>
 
         {trimmedQuery && (
-          <div className="space-y-2 rounded-lg border border-white/10 bg-[#14181C] p-4">
+          <div className="space-y-2 rounded-xl border border-white/10 bg-[#12161A] p-4">
             <div className="text-xs font-medium text-[#9BA3AB]">
               {matchingTopics.length} matching topic
               {matchingTopics.length === 1 ? '' : 's'}
@@ -144,7 +155,7 @@ export function ITOverviewPage() {
                     <Link
                       key={topic.id}
                       to={`/it/topic/${topic.id}`}
-                      className="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-[#1B2025]/60 px-3 py-2.5 text-xs transition-colors hover:border-[#B5F36A]/40"
+                      className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#1B2025]/60 px-3 py-2.5 text-xs transition-colors hover:border-[#B5F36A]/40"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         {completed ? (
@@ -167,7 +178,7 @@ export function ITOverviewPage() {
       </section>
 
       <section className="space-y-3" aria-label="Syllabus Sections">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-[#9BA3AB]">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
           Syllabus Sections (A – D)
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -178,62 +189,85 @@ export function ITOverviewPage() {
               <Link
                 key={section.id}
                 to={`/it/section/${section.id}`}
-                className="group flex flex-col justify-between rounded-lg border border-white/10 bg-[#14181C] p-5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#1B2025]/70"
+                className="block group"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#B5F36A]">
-                      {section.label}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-[#9BA3AB]">
-                      {stats.completed === stats.total && stats.total > 0 && (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#B5F36A]" />
-                      )}
-                      {topics.length} Topics
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#F5F6F7] group-hover:text-[#B5F36A]">
-                      {section.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#9BA3AB]">
-                      {section.description}
-                    </p>
-                  </div>
-                </div>
+                <SpotlightCard
+                  spotlightColor="rgba(181, 243, 106, 0.14)"
+                  intensity={0.7}
+                  borderGlow={0.45}
+                  theme="dark"
+                  className="h-full rounded-xl border border-white/10 bg-[#12161A] p-5 transition-transform duration-200 group-hover:-translate-y-0.5"
+                >
+                  <div className="flex h-full flex-col justify-between space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-[#B5F36A]">
+                          {section.label}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-[#9BA3AB]">
+                          {stats.completed === stats.total &&
+                            stats.total > 0 && (
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#B5F36A]" />
+                            )}
+                          {topics.length} Topics
+                        </span>
+                      </div>
+                      <h3 className="text-base font-bold text-[#F5F6F7] group-hover:text-[#B5F36A]">
+                        {section.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-[#9BA3AB]">
+                        {section.description}
+                      </p>
+                    </div>
 
-                <div className="mt-4">
-                  <ProgressBar
-                    completed={stats.completed}
-                    total={stats.total}
-                    showCount={false}
-                  />
-                </div>
+                    <ProgressBar
+                      completed={stats.completed}
+                      total={stats.total}
+                      showCount={false}
+                    />
+                  </div>
+                </SpotlightCard>
               </Link>
             );
           })}
         </div>
       </section>
 
-      <section className="space-y-3" aria-label="Previous-Year Questions">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-[#9BA3AB]">
-          Previous-Year Papers
-        </h2>
+      <section className="grid gap-4 sm:grid-cols-2" aria-label="Exam Practice">
+        <Link
+          to="/it/questions"
+          className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#12161A] p-5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#171C22]"
+        >
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#B5F36A]">
+              <BookOpenCheck className="h-4 w-4" />
+              QUESTION ANSWERS
+            </div>
+            <h3 className="text-base font-bold text-[#F5F6F7] group-hover:text-[#B5F36A]">
+              Central Question Bank
+            </h3>
+            <p className="text-xs text-[#9BA3AB]">
+              Direct exam questions &amp; answers grouped by section &amp; topic.
+            </p>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#9BA3AB] group-hover:text-[#B5F36A]" />
+        </Link>
+
         <Link
           to="/it/pyqs"
-          className="group flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#14181C] p-5 transition-colors hover:border-[#B5F36A]/40 hover:bg-[#1B2025]/70"
+          className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#12161A] p-5 transition-colors hover:border-white/25 hover:bg-[#171C22]"
         >
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#FACC15]">
               <FileText className="h-4 w-4" />
               PREVIOUS-YEAR QUESTIONS
             </div>
-            <h3 className="text-base font-bold text-[#F5F6F7] group-hover:text-[#B5F36A]">
+            <h3 className="text-base font-bold text-[#F5F6F7]">
               University Exam Papers
             </h3>
             <p className="text-xs text-[#9BA3AB]">Coming Soon</p>
           </div>
-          <ArrowRight className="h-4 w-4 shrink-0 text-[#9BA3AB] group-hover:text-[#B5F36A]" />
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#9BA3AB]" />
         </Link>
       </section>
     </motion.div>

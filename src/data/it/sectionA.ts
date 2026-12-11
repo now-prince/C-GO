@@ -9,70 +9,69 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
     title: 'Introduction, Evolution and Generations of Computers',
     contentStatus: 'populated',
     definition:
-      'A computer is an electronic data-processing machine that accepts raw data and instructions as input, processes them according to stored programs, produces meaningful information as output, and stores results for future use.',
+      'A computer is an electronic data-processing system that accepts raw data and instructions as input, stores them in memory, processes them under program control, and produces meaningful information as output.',
     explanation:
-      'Modern computers evolved over centuries from simple mechanical counting aids into high-speed programmable electronic systems. As electronic switching hardware improved—from bulky vacuum tubes to transistors, integrated circuits (ICs), and microprocessors—computers became dramatically smaller, faster, cheaper, and more reliable across five distinct generations.',
+      'Understanding how computers evolved from mechanical calculators into modern microprocessor machines explains why hardware grew faster, smaller, cooler, and far more affordable across five generations.',
     internalSubtopics: [
       {
-        title: 'Evolution of Computing Devices',
+        title: '1. Characteristics of a Computer',
         explanation:
-          'Early manual and mechanical calculators laid the foundation for automated computation and the stored-program concept.',
+          'Computers outperform manual calculation due to five core capabilities: Speed (executing billions of instructions per second in nanoseconds/picoseconds), Accuracy (consistent error-free results when input and programs are valid—following GIGO, Garbage In Garbage Out), Diligence (working continuously without fatigue or boredom), Versatility (performing accounting, graphics, science, and communication), and Storage (retaining vast volumes of data in primary and secondary memory).',
+      },
+      {
+        title: '2. Evolution of Computing Devices',
+        explanation:
+          'Before electronic chips, inventors built mechanical and electromechanical machines that introduced key computing ideas:',
         points: [
-          'Abacus (~3000 BC): Earliest manual bead-based counting frame.',
-          'Pascaline (1642): Blaise Pascal’s mechanical gear-driven adding machine.',
-          'Analytical Engine (1837): Designed by Charles Babbage ("Father of Computers") with input, mill (ALU), store (memory), and output.',
+          'Abacus (~3000 BC): Earliest manual bead frame for addition and subtraction.',
+          'Pascaline (1642): Blaise Pascal’s gear-driven mechanical adding machine.',
+          'Analytical Engine (1837): Designed by Charles Babbage ("Father of Computers") with Mill (ALU), Store (Memory), Input, and Output.',
           'ENIAC (1946): First general-purpose electronic digital computer using ~18,000 vacuum tubes.',
-          'EDVAC & Stored-Program Concept (John von Neumann): Stored both data and program instructions in the same memory.',
-          'UNIVAC I (1951): First commercially produced electronic computer.',
+          'EDVAC & Stored-Program Concept (John von Neumann): Stored both program instructions and data in the same memory.',
+          'UNIVAC I (1951): First commercially delivered electronic computer for business and census data.',
         ],
       },
       {
-        title: 'Five Generations of Computers',
+        title: '3. First Generation Computers (1940–1956)',
         explanation:
-          'Each computer generation is defined by a major breakthrough in core hardware technology.',
-        points: [
-          '1st Generation (1940–1956): Vacuum tubes; magnetic drums; machine language; huge size and heat (ENIAC, UNIVAC).',
-          '2nd Generation (1956–1963): Transistors; magnetic core memory; assembly & early high-level languages like FORTRAN/COBOL (IBM 1401).',
-          '3rd Generation (1964–1971): Integrated Circuits (ICs) on silicon chips; keyboards & monitors; operating systems (IBM 360).',
-          '4th Generation (1971–Present): Microprocessors using VLSI (Very Large Scale Integration); personal computers, GUI, networking (Intel 4004, PCs).',
-          '5th Generation (Present & Beyond): ULSI, parallel processing, Artificial Intelligence (AI), natural language processing, and quantum research.',
-        ],
+          'First-generation computers used thousands of fragile glass vacuum tubes as switching elements and magnetic drums for memory. They were programmed directly in binary machine language (0s and 1s) using punched cards and paper tape. Because vacuum tubes consumed massive electricity and generated intense heat, these machines filled entire rooms and required heavy air-conditioning. Examples: ENIAC, EDVAC, UNIVAC I.',
       },
-    ],
-    characteristicsOrFunctions: [
-      'Speed: Executes millions to billions of instructions per second.',
-      'Accuracy: Produces error-free results when given correct input and instructions (GIGO — Garbage In, Garbage Out).',
-      'Diligence: Works continuously without fatigue or loss of concentration.',
-      'Versatility: Performs diverse tasks from accounting to scientific simulation.',
-      'Storage: Retains vast amounts of data and programs permanently.',
+      {
+        title: '4. Second Generation Computers (1956–1963)',
+        explanation:
+          'Second-generation machines replaced vacuum tubes with solid-state transistors, which were smaller, faster, cheaper, and far more reliable. Magnetic core memory replaced drums, and magnetic tapes/disks enabled secondary storage. Programmers moved from raw binary to Assembly language and early high-level languages like FORTRAN and COBOL. Examples: IBM 1401, CDC 1604.',
+      },
+      {
+        title: '5. Third Generation Computers (1964–1971)',
+        explanation:
+          'Third-generation computers introduced Integrated Circuits (ICs), packing hundreds of transistors onto a single tiny silicon chip. Keyboards and monitors replaced punched cards for user interaction, and early Operating Systems allowed multiprogramming (running multiple jobs in memory). Examples: IBM System/360, PDP-8.',
+      },
+      {
+        title: '6. Fourth Generation Computers (1971–Present)',
+        explanation:
+          'Fourth-generation systems use Microprocessors built with VLSI (Very Large Scale Integration), placing millions to billions of transistors—an entire CPU—on one silicon chip. This breakthrough created Personal Computers (PCs), laptops, Graphical User Interfaces (GUIs), mice, high-speed semiconductor RAM, LAN/Internet networking, and modern languages (C, C++, Java, Python). Examples: Intel 4004, IBM PC, Apple Mac.',
+      },
+      {
+        title: '7. Fifth Generation Computers (Present & Beyond)',
+        explanation:
+          'Fifth-generation computing focuses on ULSI (Ultra Large Scale Integration), massive parallel processing, Artificial Intelligence (AI), Machine Learning, natural language interfaces, voice/image recognition, and emerging quantum computing research so systems can reason and learn from experience.',
+      },
     ],
     tables: [
       {
-        caption: 'Comparison of Five Computer Generations',
-        headers: ['Generation', 'Core Technology', 'Language', 'Key Examples'],
+        caption: 'Comparison of the Five Generations of Computers',
+        headers: ['Generation', 'Core Technology', 'Memory & I/O', 'Language', 'Examples'],
         rows: [
-          ['First (1940–56)', 'Vacuum Tubes', 'Machine Language', 'ENIAC, EDVAC, UNIVAC'],
-          ['Second (1956–63)', 'Transistors', 'Assembly, FORTRAN, COBOL', 'IBM 1401, CDC 1604'],
-          ['Third (1964–71)', 'Integrated Circuits (IC)', 'High-Level (BASIC, C)', 'IBM System/360, PDP-8'],
-          ['Fourth (1971–Present)', 'Microprocessor (VLSI)', 'C++, Java, Python, SQL', 'IBM PC, Apple Mac'],
-          ['Fifth (Present+)', 'ULSI & AI', 'Natural Language, AI Tools', 'AI Servers, Quantum Systems'],
+          ['First (1940–56)', 'Vacuum Tubes', 'Magnetic drum, punched cards', 'Machine Language (0/1)', 'ENIAC, EDVAC, UNIVAC'],
+          ['Second (1956–63)', 'Transistors', 'Magnetic core, mag. tape', 'Assembly, FORTRAN, COBOL', 'IBM 1401, CDC 1604'],
+          ['Third (1964–71)', 'Integrated Circuits (IC)', 'Magnetic disk, keyboard/monitor', 'High-Level (BASIC, C)', 'IBM System/360, PDP-8'],
+          ['Fourth (1971–Present)', 'Microprocessor (VLSI)', 'Semiconductor RAM, SSD/HDD, GUI', 'C++, Java, Python, SQL', 'Intel 4004, IBM PC, Mac'],
+          ['Fifth (Present+)', 'ULSI, Parallel & AI', 'High-speed NVMe, Cloud, Voice/Touch', 'Natural Language, AI/ML', 'AI Clusters, Quantum'],
         ],
       },
     ],
     analogy:
-      'Computer generations are like lighting at home—evolving from smoky oil lamps to bulbs, tube lights, and tiny bright LEDs that use far less space and power.',
-    examQuestions: [
-      {
-        question: 'Explain the five generations of computers with their core technologies and examples.',
-        answer:
-          'First generation (1940–56) used vacuum tubes and machine language (ENIAC); Second (1956–63) used transistors and assembly/FORTRAN (IBM 1401); Third (1964–71) introduced ICs and operating systems (IBM 360); Fourth (1971–present) introduced VLSI microprocessors and PCs; Fifth (present+) focuses on ULSI, parallel processing, and AI.',
-      },
-      {
-        question: 'What is the Stored-Program Concept?',
-        answer:
-          'Proposed by John von Neumann, it stores both program instructions and data in the same primary memory so the CPU can fetch and execute instructions automatically without rewiring.',
-      },
-    ],
+      'Computer generations are like home lighting—evolving from smoky oil lamps to bulbs, tube lights, and tiny bright LEDs that use far less space and electricity.',
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -83,13 +82,13 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 1 (Lesson 1A: Exploring Computers and Their Uses, book pp. 2–23)',
       ],
       internalSubtopics: [
-        'Definition & Characteristics of a Computer (Speed, Accuracy, Diligence, Versatility, Storage)',
-        'Evolution of Computing Devices (Abacus, Pascaline, Analytical Engine, ENIAC, EDVAC, UNIVAC)',
-        'Five Generations of Computers (1st Vacuum Tubes to 5th ULSI & AI)',
-        'Comparison of Generations (Technology, Memory, Speed, Language, Examples)',
+        'Characteristics of a Computer',
+        'Evolution of Computing Devices',
+        'First to Fifth Generation Computers',
+        'Comparison of Generations',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Generation comparison table and evolution timeline in Balagurusamy Ch. 1.',
+      diagramTableNotes: 'Generation comparison table.',
       needsExternalResearch: false,
     },
   },
@@ -101,52 +100,47 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
     title: 'Classification and Applications of Computers',
     contentStatus: 'populated',
     definition:
-      'Computers are classified based on their operating principle (signal type), purpose, and physical size/processing power—ranging from pocket-sized smartphones to room-sized supercomputers.',
-    explanation:
-      'Choosing the right computer depends on the workload: personal productivity uses microcomputers, enterprise banking relies on mainframes, and weather forecasting requires supercomputers.',
+      'Computers are classified by their operating principle (how they represent data), their purpose (general vs special), and their physical size and processing power—spanning pocket smartphones to room-sized supercomputers.',
     internalSubtopics: [
       {
-        title: 'Classification by Operating Principle (Data Handling)',
-        explanation: 'Based on whether the machine processes continuous physical signals or discrete binary digits:',
-        points: [
-          'Analog Computers: Process continuous physical quantities such as voltage, temperature, or speed (e.g., speedometer, analog ECG).',
-          'Digital Computers: Process discrete binary digits (0 and 1) with high accuracy and programmability (e.g., PCs, servers).',
-          'Hybrid Computers: Combine analog speed with digital accuracy (e.g., ICU patient-monitoring systems, flight simulators).',
-        ],
+        title: '1. Classification by Operating Principle (Signal Type)',
+        explanation:
+          'Analog Computers measure continuous physical quantities such as voltage, pressure, or temperature (e.g., analog speedometer, ECG). Digital Computers process discrete binary digits (0 and 1) with high precision and programmability (e.g., PCs, servers). Hybrid Computers combine analog measurement speed with digital accuracy (e.g., ICU patient monitors, aircraft flight simulators).',
       },
       {
-        title: 'Classification by Size & Processing Power',
-        explanation: 'Computers scale from single-user devices to multi-thousand-user organizational systems:',
+        title: '2. Microcomputers & Individual Devices',
+        explanation:
+          'Built around a single microprocessor chip for one user at a time. Common forms include Desktop PCs (stationary office/home units), Workstations (high-CPU/GPU systems for CAD and 3D rendering), Laptops/Notebooks (portable clamshell computers), Tablets, and Smartphones.',
+      },
+      {
+        title: '3. Minicomputers (Midrange Servers)',
+        explanation:
+          'Mid-sized multi-user computers sitting between microcomputers and mainframes. They support dozens of simultaneous users for departmental databases, university labs, and small-business accounting.',
+      },
+      {
+        title: '4. Mainframe Computers',
+        explanation:
+          'Large, fault-tolerant enterprise systems engineered for massive input/output throughput. Mainframes process millions of financial or reservation transactions per second for thousands of concurrent users in banks, airlines, and insurance companies.',
+      },
+      {
+        title: '5. Supercomputers',
+        explanation:
+          'The fastest, most powerful computers on Earth (performance measured in FLOPS — Floating-Point Operations Per Second). Supercomputers link thousands of parallel processors to solve massive scientific models such as weather forecasting, climate simulation, genomics, and nuclear research (e.g., India’s PARAM series, Frontier).',
+      },
+      {
+        title: '6. Applications of Computers in Society',
+        explanation: 'Computers have become essential infrastructure across every modern domain:',
         points: [
-          'Microcomputers (Personal Computers): Built around a single microprocessor for individual users—Desktops, Laptops, Tablets, and Smartphones.',
-          'Workstations: High-performance single-user PCs for CAD, 3D rendering, and engineering.',
-          'Minicomputers (Midrange Servers): Multi-user systems serving dozens of users in small organizations.',
-          'Mainframe Computers: Powerful multi-user machines handling millions of transactions daily in banks, airlines, and insurance.',
-          'Supercomputers: Fastest computers on Earth (measured in FLOPS) using thousands of parallel processors for weather forecasting, nuclear simulation, and AI research (e.g., PARAM, Frontier).',
+          'Education: Smart classrooms, LMS portals, virtual laboratories, and online examinations.',
+          'Business & Banking: Payroll, inventory, ATM networks, UPI/online banking, and e-commerce.',
+          'Healthcare: Electronic Health Records (EHR), MRI/CT scan imaging, robotic surgery, and telemedicine.',
+          'Government (e-Governance): Digital identity, online tax filing, passport/citizen portals, and traffic control.',
+          'Science & Industry: CAD/CAM manufacturing, robotics, space telemetry, and weather modeling.',
         ],
       },
-    ],
-    applications: [
-      'Education: E-learning platforms, smart classrooms, online exams, and digital libraries.',
-      'Business & Banking: Payroll, ERP, ATM networks, UPI/online payments, and e-commerce.',
-      'Healthcare: Patient records (EHR), MRI/CT imaging, robotic surgery, and telemedicine.',
-      'Science & Engineering: CAD/CAM design, space research, genomics, and climate modeling.',
-      'Government: e-Governance portals, Aadhaar/taxation systems, traffic control, and defense.',
     ],
     analogy:
       'Classifying computers is like classifying vehicles—from bicycles and cars for one person (microcomputers) to buses (mainframes) and rocket boosters (supercomputers).',
-    examQuestions: [
-      {
-        question: 'Differentiate between Mainframe Computers and Supercomputers.',
-        answer:
-          'Mainframes are designed for high-volume transaction processing supporting thousands of simultaneous users (banks, airlines), whereas Supercomputers are optimized for maximum raw mathematical speed (FLOPS) on complex scientific simulations like weather forecasting.',
-      },
-      {
-        question: 'What is a Hybrid Computer? Give one real-world example.',
-        answer:
-          'A Hybrid Computer combines analog measurement with digital processing and display, such as a hospital ICU monitor that reads continuous heart signals and displays digital values.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -157,13 +151,13 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 1 (Lesson 1A: Computers for Individual Users, Computers for Organizations, Computers in Society)',
       ],
       internalSubtopics: [
-        'Classification by Purpose & Signal Type (Analog, Digital, Hybrid)',
-        'Classification by Size & Processing Power (Microcomputers, Minicomputers, Mainframes, Supercomputers)',
-        'Individual Computing Devices (Desktop, Workstation, Notebook, Tablet, Handheld, Smartphone)',
-        'Applications in Education, Business, Healthcare, Science, Government & Entertainment',
+        'Analog, Digital & Hybrid Computers',
+        'Microcomputers & Workstations',
+        'Minicomputers, Mainframes & Supercomputers',
+        'Applications in Society',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Classification hierarchy diagram and comparison table.',
+      diagramTableNotes: 'Classification hierarchy and comparison.',
       needsExternalResearch: false,
     },
   },
@@ -175,63 +169,54 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
     title: 'Operating System: Functions and Types',
     contentStatus: 'populated',
     definition:
-      'An Operating System (OS) is system software that acts as an intermediary between computer hardware and the user, managing all hardware resources and providing a platform for application programs.',
-    explanation:
-      'Without an OS, users would have to write low-level hardware code to read a keyboard or save a file. The OS hides hardware complexity, allocates CPU time and RAM fairly among programs, protects system files, and presents a usable interface (GUI or CLI).',
-    characteristicsOrFunctions: [
-      'Process Management: Creates, schedules (FCFS, Round Robin), and terminates processes while allocating CPU time.',
-      'Memory Management: Tracks free/used RAM, allocates memory to running programs, and handles virtual memory.',
-      'File Management: Organizes data into files and folders (directories), controlling permissions and disk space.',
-      'Device Management: Communicates with printers, disks, and USB devices via device drivers and spooling.',
-      'Security & Protection: Enforces user authentication (passwords/biometrics) and prevents unauthorized access.',
-      'User Interface: Provides Graphical User Interface (GUI) or Command-Line Interface (CLI).',
+      'An Operating System (OS) is the master system software that acts as an intermediary between computer hardware and users, managing hardware resources fairly and providing a stable platform to run application software.',
+    internalSubtopics: [
+      {
+        title: '1. Process Management',
+        explanation:
+          'A program in execution is called a process. The OS creates and terminates processes, assigns CPU time using scheduling algorithms (such as FCFS, Shortest Job First, Priority, and Round Robin), handles multitasking context switches, and prevents deadlocks between competing programs.',
+      },
+      {
+        title: '2. Memory Management',
+        explanation:
+          'The OS tracks which bytes of primary memory (RAM) are free or occupied, allocates memory when programs launch, isolates each program’s memory space for safety, deallocates memory when closed, and implements Virtual Memory (using disk swap space when RAM fills up).',
+      },
+      {
+        title: '3. File Management',
+        explanation:
+          'The OS organizes secondary storage into named files and hierarchical folders (directories). It maintains file metadata (size, type, creation date), manages free disk blocks, and enforces read/write/execute permissions.',
+      },
+      {
+        title: '4. Device (I/O) Management',
+        explanation:
+          'The OS communicates with keyboards, printers, disks, and USB devices through specialized Device Drivers. It handles buffering, caching, and spooling (queuing print jobs so the CPU stays free).',
+      },
+      {
+        title: '5. Security & User Interface',
+        explanation:
+          'The OS protects system integrity through user authentication (passwords, PINs, biometrics) and file access control, while providing either a Graphical User Interface (GUI) or Command-Line Interface (CLI) for human interaction.',
+      },
+      {
+        title: '6. Types of Operating Systems',
+        explanation: 'Different OS architectures are designed for different computing environments:',
+        points: [
+          'Batch OS: Groups similar non-interactive jobs together and runs them sequentially.',
+          'Multiprogramming OS: Keeps multiple programs in RAM simultaneously so the CPU never sits idle during I/O waits.',
+          'Time-Sharing / Multitasking OS: Rapidly switches small CPU time slices among active users/apps for interactive responsiveness.',
+          'Multiprocessing OS: Uses two or more CPUs/cores in parallel to run multiple instructions simultaneously.',
+          'Real-Time OS (RTOS): Guarantees strict deadline-bound responses for embedded control (airbags, medical monitors, robotics).',
+          'Distributed & Network OS: Connects multiple networked computers to share files, printers, or act as a single cluster.',
+        ],
+      },
+      {
+        title: '7. Popular Operating System Examples',
+        explanation:
+          'Desktop/Server OSes include Microsoft Windows, Linux (Ubuntu, Fedora, Red Hat), macOS, and UNIX. Mobile OSes include Google Android and Apple iOS.',
+      },
     ],
-    classificationsOrTypes: [
-      {
-        name: 'Batch Operating System',
-        description:
-          'Groups similar jobs into batches and executes them sequentially without user interaction (e.g., payroll processing).',
-      },
-      {
-        name: 'Multiprogramming OS',
-        description:
-          'Keeps multiple programs in RAM at once; when one waits for I/O, the CPU switches to another to maximize CPU utilization.',
-      },
-      {
-        name: 'Time-Sharing / Multitasking OS',
-        description:
-          'Gives each active user or task a tiny time slice (quantum) rapidly so multiple programs appear to run simultaneously (Windows, Linux, macOS).',
-      },
-      {
-        name: 'Multiprocessing OS',
-        description:
-          'Uses two or more CPUs/cores working in parallel to execute multiple instructions simultaneously.',
-      },
-      {
-        name: 'Real-Time OS (RTOS)',
-        description:
-          'Processes inputs within strict guaranteed deadlines; used in airbags, medical devices, and flight control.',
-      },
-      {
-        name: 'Distributed & Network OS',
-        description:
-          'Manages resources across multiple interconnected computers so they share files, printers, or appear as a single system.',
-      },
-    ],
+    diagramIds: ['os-architecture'],
     analogy:
       'An Operating System is like a restaurant manager who assigns tables (memory), schedules chefs (CPU), tracks orders (files), and greets customers (user interface).',
-    examQuestions: [
-      {
-        question: 'List and briefly explain any five core functions of an Operating System.',
-        answer:
-          '1. Process Management (CPU scheduling), 2. Memory Management (RAM allocation), 3. File Management (organizing directories and permissions), 4. Device Management (controlling I/O via drivers), and 5. Security Management (authentication and access control).',
-      },
-      {
-        question: 'How does a Real-Time OS (RTOS) differ from a Time-Sharing OS?',
-        answer:
-          'A Time-Sharing OS focuses on fair, responsive sharing among users/apps, whereas an RTOS guarantees strict deadline-bound execution where late results can cause system failure.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -242,12 +227,12 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 6 (Lesson 6A: Operating System Basics)',
       ],
       internalSubtopics: [
-        'Definition & Role of an Operating System',
-        'Core Functions (Process, Memory, File, Device, Security Management & User Interface)',
-        'Types of OS (Batch, Multiprogramming, Time-Sharing / Multitasking, Multiprocessing, Real-Time, Distributed, Network)',
+        'Process, Memory, File, Device & Security Management',
+        'Types of Operating Systems',
+        'Popular OS Examples',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'OS layered architecture diagram and OS types comparison table in Balagurusamy Ch. 11.',
+      diagramTableNotes: 'OS layered structure diagram.',
       needsExternalResearch: false,
     },
   },
@@ -259,48 +244,50 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
     title: 'Booting Process and Types of Booting',
     contentStatus: 'populated',
     definition:
-      'Booting (short for bootstrapping) is the startup process that initializes computer hardware and loads the Operating System kernel from secondary storage (SSD/HDD) into primary memory (RAM) when a computer is powered on or restarted.',
-    workingPrinciple:
-      '1. Power On: Pressing the power button sends power to the motherboard and CPU.\n2. BIOS / UEFI Activation: The CPU executes startup firmware stored in ROM/flash (BIOS or UEFI).\n3. POST (Power-On Self-Test): Firmware tests RAM, keyboard, CPU, and storage drives for hardware errors.\n4. Bootloader Search: Firmware locates the bootable drive and reads the MBR (Master Boot Record) or EFI partition.\n5. OS Kernel Loading: The bootloader (e.g., Windows Boot Manager, GRUB) loads the OS kernel into RAM and hands over control, followed by login screen.',
-    classificationsOrTypes: [
+      'Booting (from "bootstrapping") is the automated startup sequence that tests essential hardware and loads the Operating System kernel from secondary storage (SSD/HDD) into primary memory (RAM) so the computer becomes ready for use.',
+    internalSubtopics: [
       {
-        name: 'Cold Booting (Hard Boot)',
-        description:
-          'Starting the computer from a completely powered-off state by pressing the physical power button. It performs a full hardware reset and complete POST check.',
+        title: '1. Role of BIOS / UEFI & Bootstrap Loader',
+        explanation:
+          'Because RAM is volatile and empty when power turns on, the CPU starts executing permanent startup firmware stored in ROM/flash—historically BIOS (Basic Input/Output System) and on modern PCs UEFI (Unified Extensible Firmware Interface). This firmware locates the bootloader program on disk.',
       },
       {
-        name: 'Warm Booting (Soft Boot)',
-        description:
-          'Restarting an already running computer via OS Restart or Ctrl+Alt+Del without cutting electrical power. It reloads the OS cleanly and skips full power-on hardware initialization.',
+        title: '2. Step-by-Step Booting Sequence',
+        explanation: 'Every computer startup follows five orderly stages:',
+        points: [
+          'Step 1 — Power On: Pressing the power button supplies regulated DC power to the motherboard and resets CPU registers.',
+          'Step 2 — BIOS/UEFI Execution: The CPU reads the firmware start address and runs initialization code.',
+          'Step 3 — POST (Power-On Self-Test): Firmware checks RAM, CPU, graphics adapter, keyboard, and storage drives; beeps or shows errors if hardware fails.',
+          'Step 4 — Boot Device & MBR/GPT Lookup: Firmware checks the configured boot order (SSD, USB, DVD) and loads the Master Boot Record (MBR) or EFI boot partition.',
+          'Step 5 — OS Kernel Loading: The bootloader (Windows Boot Manager or Linux GRUB) loads the OS kernel into RAM, starts system services/drivers, and displays the login screen.',
+        ],
+      },
+      {
+        title: '3. Cold Booting (Hard Boot)',
+        explanation:
+          'Cold booting means starting a computer from a completely powered-off state by pressing the physical power button. It resets all hardware components, clears RAM completely, and executes the full POST diagnostic sequence.',
+      },
+      {
+        title: '4. Warm Booting (Soft Boot)',
+        explanation:
+          'Warm booting means restarting an already powered-on computer using the OS Restart button or Ctrl+Alt+Del without cutting electrical power. It reloads the OS kernel cleanly to clear stuck software or apply updates while skipping full power-on hardware initialization.',
       },
     ],
     tables: [
       {
         caption: 'Cold Booting vs Warm Booting',
-        headers: ['Basis', 'Cold Booting', 'Warm Booting'],
+        headers: ['Basis', 'Cold Booting (Hard Boot)', 'Warm Booting (Soft Boot)'],
         rows: [
-          ['Initial state', 'Computer is completely powered OFF', 'Computer is already powered ON'],
-          ['How triggered', 'Pressing physical power button', 'Selecting Restart in OS or Ctrl+Alt+Del'],
-          ['POST check', 'Full hardware Power-On Self-Test runs', 'Full power-on check is skipped or minimal'],
-          ['Time taken', 'Slightly slower', 'Faster restart'],
+          ['Initial State', 'Computer is completely powered OFF', 'Computer is already powered ON'],
+          ['Trigger', 'Pressing physical power button', 'Selecting Restart in OS or Ctrl+Alt+Del'],
+          ['POST Check', 'Full hardware Power-On Self-Test executes', 'Full power-on hardware check is skipped'],
+          ['Speed & Purpose', 'Slightly slower; used when starting fresh', 'Faster; used after software/driver updates'],
         ],
       },
     ],
     diagramIds: ['booting-sequence'],
     analogy:
       'Booting is like waking up in the morning—first you open your eyes and check everything works (POST), then you get dressed and start your daily routine (loading the OS).',
-    examQuestions: [
-      {
-        question: 'What is POST in the booting process?',
-        answer:
-          'POST (Power-On Self-Test) is a diagnostic test run by BIOS/UEFI right after power-on to verify that essential hardware like RAM, CPU, keyboard, and storage are working properly before loading the OS.',
-      },
-      {
-        question: 'Differentiate between Cold Booting and Warm Booting.',
-        answer:
-          'Cold booting starts a completely powered-off computer using the power button and runs a full POST check, whereas warm booting restarts an already powered-on computer via the OS Restart option without turning off power.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Introduction to Computers (Peter Norton, 6th Ed.)',
@@ -311,12 +298,12 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
         'Balagurusamy Ch. 11–12 (brief boot context; detailed step-by-step booting missing)',
       ],
       internalSubtopics: [
-        'Meaning of Booting & Bootstrap Loader',
-        'Step-by-Step Booting Sequence (Power On → BIOS/UEFI → POST → MBR/GPT → Bootloader → OS Kernel)',
-        'Cold Booting (Hard Boot) vs Warm Booting (Soft Boot)',
+        'BIOS / UEFI & Bootstrap Loader',
+        'Step-by-Step Booting Sequence',
+        'Cold Booting vs Warm Booting',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Boot sequence flowchart and Cold vs Warm boot comparison table.',
+      diagramTableNotes: 'Boot sequence flowchart and Cold vs Warm comparison table.',
       needsExternalResearch: true,
       externalResearchScope: 'Detailed BIOS/UEFI, POST, MBR/Bootloader sequence and Cold vs Warm booting definitions.',
     },
@@ -329,55 +316,53 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
     title: 'Windows and Non-Windows OS: Fundamentals and Basic Commands',
     contentStatus: 'populated',
     definition:
-      'Operating systems are broadly grouped into Microsoft Windows (the dominant desktop GUI family) and Non-Windows systems (such as MS-DOS, Linux, UNIX, macOS, Android, and iOS), supporting either a Graphical User Interface (GUI) or Command-Line Interface (CLI).',
+      'Operating systems are broadly grouped into Microsoft Windows (the dominant desktop GUI OS) and Non-Windows OSes (such as MS-DOS, Linux, UNIX, macOS, Android, and iOS), offering either Graphical (GUI) or Command-Line (CLI) control.',
     internalSubtopics: [
       {
-        title: 'Windows OS Fundamentals',
+        title: '1. GUI vs CLI User Interfaces',
         explanation:
-          'Developed by Microsoft, Windows provides a multitasking, plug-and-play GUI environment built around Desktop icons, Taskbar, Start Menu, File Explorer (hierarchical folders and drive letters C:, D:), Settings/Control Panel, and Task Manager.',
+          'A Graphical User Interface (GUI) uses windows, icons, menus, and a mouse pointer (WIMP), making it intuitive for beginners while using more RAM. A Command-Line Interface (CLI) requires typing text commands; it uses minimal memory and excels at scripting, automation, and remote server administration.',
       },
       {
-        title: 'Non-Windows Operating Systems',
+        title: '2. Windows OS Fundamentals',
         explanation:
-          'Popular non-Windows operating systems serve desktops, servers, and mobile devices:',
+          'Microsoft Windows is a multitasking, plug-and-play desktop OS organized around the Desktop, Start Menu, Taskbar, File Explorer (hierarchical directories under drive letters like C:\\ and D:\\), Settings/Control Panel, and Task Manager for monitoring running processes and CPU/RAM usage.',
+      },
+      {
+        title: '3. Non-Windows Operating Systems',
+        explanation: 'Major non-Windows platforms serve specialized desktop, server, and mobile needs:',
         points: [
-          'MS-DOS: Single-user, single-tasking CLI operating system using typed text commands.',
-          'UNIX & Linux: Multi-user, multitasking, open-source/POSIX systems prized for server stability, security, and terminal power.',
-          'macOS: Apple’s UNIX-based GUI operating system known for multimedia and hardware integration.',
-          'Android & iOS: Mobile operating systems optimized for touchscreens, battery efficiency, and app stores.',
+          'MS-DOS: Legacy single-user, single-tasking CLI operating system.',
+          'UNIX & Linux: Multi-user, multitasking, POSIX-compliant systems dominant on web servers, cloud VMs, and supercomputers.',
+          'macOS: Apple’s UNIX-based GUI operating system tailored for Apple hardware.',
+          'Android & iOS: Touch-optimized mobile OSes (Android is Linux-kernel based).',
         ],
+      },
+      {
+        title: '4. Essential Windows CMD & Linux Shell Commands',
+        explanation:
+          'Exam questions frequently ask for basic file and directory commands across Windows/DOS Command Prompt (CMD) and Linux Bash:',
       },
     ],
     tables: [
       {
-        caption: 'Basic Windows/DOS (CMD) vs Linux Shell Commands',
-        headers: ['Task', 'Windows / DOS (CMD)', 'Linux Shell (Bash)'],
+        caption: 'Basic Windows / DOS (CMD) vs Linux Shell Commands',
+        headers: ['Operation', 'Windows / DOS (CMD)', 'Linux Shell (Bash)'],
         rows: [
-          ['List files in folder', 'dir', 'ls'],
-          ['Change directory', 'cd foldername', 'cd foldername'],
-          ['Create new directory', 'md foldername (or mkdir)', 'mkdir foldername'],
-          ['Remove empty directory', 'rd foldername (or rmdir)', 'rmdir foldername'],
+          ['List files and folders', 'dir', 'ls'],
+          ['Change current folder', 'cd foldername', 'cd foldername'],
+          ['Print current folder path', 'cd', 'pwd'],
+          ['Create a new folder', 'md foldername (or mkdir)', 'mkdir foldername'],
+          ['Delete an empty folder', 'rd foldername (or rmdir)', 'rmdir foldername'],
           ['Copy a file', 'copy source dest', 'cp source dest'],
+          ['Move or rename a file', 'move / ren', 'mv source dest'],
           ['Delete a file', 'del filename', 'rm filename'],
           ['Clear terminal screen', 'cls', 'clear'],
-          ['Show current directory', 'cd', 'pwd'],
         ],
       },
     ],
     analogy:
       'Using a GUI OS like Windows is like ordering food from picture menus on a screen, while using a CLI like DOS or Linux terminal is like typing your exact order directly to the chef.',
-    examQuestions: [
-      {
-        question: 'Write the Windows CMD and Linux equivalents for listing files, creating a folder, and deleting a file.',
-        answer:
-          'List files: dir (CMD) / ls (Linux); Create folder: md or mkdir (CMD) / mkdir (Linux); Delete file: del (CMD) / rm (Linux).',
-      },
-      {
-        question: 'Compare GUI and CLI user interfaces.',
-        answer:
-          'GUI uses windows, icons, menus, and a mouse pointer (easy for beginners, uses more RAM), whereas CLI accepts typed text commands (faster for automation/admin tasks, uses minimal system resources).',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -390,9 +375,9 @@ export const IT_SECTION_A_TOPICS: ITTopic[] = [
       ],
       internalSubtopics: [
         'GUI vs CLI User Interfaces',
-        'Windows OS Fundamentals (Desktop, File Explorer, Control Panel, Task Manager)',
-        'Non-Windows OS Overview (DOS, UNIX, Linux, macOS)',
-        'Basic DOS/Windows Commands (dir, cd, md, rd, copy, del, cls) & Linux Commands (ls, cd, mkdir, rm, cp, pwd)',
+        'Windows OS Fundamentals',
+        'Non-Windows OS Overview',
+        'Basic DOS/Windows & Linux Commands',
       ],
       diagramsOrTablesAvailable: true,
       diagramTableNotes: 'Windows vs Linux/DOS command reference table.',

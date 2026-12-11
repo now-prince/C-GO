@@ -9,54 +9,39 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'Internet Evolution and Basic Internet Terminology',
     contentStatus: 'populated',
     definition:
-      'The Internet is a worldwide network of interconnected computer networks that communicate using standardized TCP/IP protocols to share information and services.',
+      'The Internet is a global "network of networks" linking millions of private, public, academic, business, and government networks using the standardized TCP/IP protocol suite to exchange data and services worldwide.',
     internalSubtopics: [
       {
-        title: 'Evolution of the Internet',
-        explanation: 'The Internet grew from a defense research network into a public global infrastructure:',
+        title: '1. Evolution & History of the Internet',
+        explanation:
+          'The Internet grew out of Cold War research into fault-tolerant packet-switched networking and evolved through five milestones:',
         points: [
-          '1969 (ARPANET): U.S. Department of Defense launched ARPANET using packet switching to link four university computers.',
-          '1983 (TCP/IP): ARPANET adopted TCP/IP as its standard communication protocol, forming the foundation of the modern Internet.',
-          '1986 (NSFNET): National Science Foundation connected major university supercomputing centers.',
-          '1989–1991 (World Wide Web): Tim Berners-Lee at CERN invented HTTP, HTML, and the first web browser.',
-          '1993+ (Mosaic & Commercialization): Graphical browsers and ISPs opened the Web to the public worldwide.',
+          '1969 (ARPANET): U.S. Department of Defense launched ARPANET connecting four university computers using packet switching.',
+          '1983 (TCP/IP Adoption): ARPANET standardized on TCP/IP, allowing diverse networks to interconnect.',
+          '1986 (NSFNET): National Science Foundation created a high-speed backbone linking university supercomputers.',
+          '1989–1991 (World Wide Web): Tim Berners-Lee at CERN invented HTTP, HTML, URLs, and the first web server/browser.',
+          '1993+ (Commercial Web): Graphical browsers (Mosaic, Netscape) and ISPs opened the Internet to global commerce and daily life.',
         ],
       },
       {
-        title: 'Internet vs Intranet vs Extranet',
-        explanation: 'Networks differ by who can access them:',
-        points: [
-          'Internet: Public global network accessible to anyone.',
-          'Intranet: Private internal network accessible only to an organization’s employees.',
-          'Extranet: Controlled extension of an intranet shared with authorized external partners or suppliers.',
-        ],
+        title: '2. Internet vs Intranet vs Extranet',
+        explanation:
+          'The Internet is a public global network open to everyone. An Intranet is a private internal network accessible only to an organization’s employees behind a firewall. An Extranet extends an intranet securely to authorized external partners, vendors, or customers.',
       },
       {
-        title: 'Essential Internet Terminology',
-        explanation: 'Key terms frequently asked in short-answer questions:',
+        title: '3. Essential Internet Terminology',
+        explanation: 'Core terms frequently tested in examinations:',
         points: [
-          'WWW (World Wide Web): Collection of interlinked hypertext web pages accessed via the Internet.',
-          'URL (Uniform Resource Locator): Complete web address of a resource (e.g., https://example.com/page).',
-          'IP Address & DNS: Numerical device identifier (e.g., 192.168.1.1); DNS (Domain Name System) translates readable domain names into IP addresses.',
-          'Web Browser & ISP: Software to view web pages (Chrome, Firefox); ISP (Internet Service Provider) supplies Internet access.',
-          'Cookie & Hyperlink: Small data file stored by a website in your browser; clickable link connecting web pages.',
+          'WWW (World Wide Web): Collection of interlinked hypertext web pages and multimedia accessed over the Internet.',
+          'URL (Uniform Resource Locator): Unique web address specifying protocol, domain, and path (e.g., https://example.com/notes).',
+          'IP Address & DNS: Numerical device address (IPv4/IPv6); DNS (Domain Name System) translates domain names into IP addresses.',
+          'Web Browser & Web Server: Client software that renders web pages (Chrome, Firefox); server software hosting and serving pages.',
+          'ISP, HTML, Hyperlink & Cookie: ISP provides connectivity; HTML structures web pages; Hyperlinks connect pages; Cookies store small session/preference data in browsers.',
         ],
       },
     ],
     analogy:
       'The Internet is like the world’s road system, websites are like shops along the roads, a URL is a shop’s street address, and DNS is the phonebook that looks up that address.',
-    examQuestions: [
-      {
-        question: 'Distinguish between the Internet and the World Wide Web (WWW).',
-        answer:
-          'The Internet is the global physical network of interconnected computers and cables, whereas the WWW is a software service (collection of web pages and websites) that runs on top of the Internet using HTTP.',
-      },
-      {
-        question: 'What is DNS and why is it needed?',
-        answer:
-          'DNS (Domain Name System) translates human-friendly domain names (like google.com) into numerical IP addresses that routers use to locate servers.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -67,12 +52,12 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 8 (Lesson 8A: The Internet and the World Wide Web)',
       ],
       internalSubtopics: [
-        'Evolution of the Internet (ARPANET, NSFNET, TCP/IP adoption, Tim Berners-Lee & WWW)',
+        'Evolution of the Internet',
         'Internet vs Intranet vs Extranet',
-        'Key Terminology: WWW, Web Browser, Web Server, URL, Domain Name, DNS, IP Address, ISP, Hyperlink, HTML, Cookie',
+        'Essential Internet Terminology',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'URL anatomy diagram and Internet timeline.',
+      diagramTableNotes: 'URL anatomy and Internet timeline.',
       needsExternalResearch: false,
     },
   },
@@ -84,53 +69,46 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'Data Transmission Modes and Types of Networks',
     contentStatus: 'populated',
     definition:
-      'Data transmission defines how bits travel between two devices over a communication medium, while computer networks group interconnected devices by geographical span and physical layout (topology).',
+      'Data transmission defines the direction and timing of bit flow between communicating devices, while computer networks group interconnected nodes according to geographical coverage and physical topology.',
     internalSubtopics: [
       {
-        title: 'Data Transmission Modes',
-        explanation: 'Based on direction of signal flow between sender and receiver:',
+        title: '1. Data Transmission Modes (Simplex, Half-Duplex, Full-Duplex)',
+        explanation: 'Communication channels operate in three directional modes:',
         points: [
-          'Simplex: One-way communication only; one device always sends, the other always receives (e.g., keyboard to CPU, TV broadcast).',
-          'Half-Duplex: Two-way communication, but only one direction at a time (e.g., walkie-talkie).',
-          'Full-Duplex: Simultaneous two-way communication in both directions at the same time (e.g., telephone call, modern Ethernet).',
+          'Simplex: Data flows in one direction only; one device always transmits and the other always receives (e.g., TV broadcast, keyboard to monitor).',
+          'Half-Duplex: Data flows in both directions, but only one direction at a time (e.g., walkie-talkie radio).',
+          'Full-Duplex: Data flows in both directions simultaneously over separate or multiplexed channels (e.g., telephone call, modern switched Ethernet).',
         ],
       },
       {
-        title: 'Types of Computer Networks',
-        explanation: 'Classified by geographical coverage:',
+        title: '2. Guided & Unguided Transmission Media',
+        explanation:
+          'Guided (wired) media include Twisted-Pair cables (UTP/STP used in LANs), Coaxial cables (shielded copper), and Fiber-Optic cables (glass strands carrying high-speed light pulses immune to electromagnetic interference). Unguided (wireless) media include Radio waves (Wi-Fi, Bluetooth), Microwaves, and Satellites.',
+      },
+      {
+        title: '3. Types of Networks (PAN, LAN, MAN, WAN)',
+        explanation: 'Networks scale by geographic span:',
         points: [
-          'PAN (Personal Area Network): Within ~10 meters around one person (Bluetooth earbuds, smartwatch).',
-          'LAN (Local Area Network): Covers a room, building, or campus; high speed, privately owned (Wi-Fi, Ethernet).',
-          'MAN (Metropolitan Area Network): Spans a city or large campus (city cable TV network).',
-          'WAN (Wide Area Network): Spans countries or continents using leased lines, fiber, and satellites (the Internet is the largest WAN).',
+          'PAN (Personal Area Network): Covers ~10 meters around one person (Bluetooth earbuds, smartwatch).',
+          'LAN (Local Area Network): Connects devices inside a room, office, or campus at high speeds (Ethernet, Wi-Fi).',
+          'MAN (Metropolitan Area Network): Spans a city or large municipality (city fiber/cable rings).',
+          'WAN (Wide Area Network): Spans countries or continents using leased telecom links and satellites (the Internet is the largest WAN).',
         ],
       },
       {
-        title: 'Network Topologies & Media',
-        explanation: 'Physical/logical arrangement of nodes:',
+        title: '4. Network Topologies',
+        explanation: 'Physical/logical arrangement of network nodes:',
         points: [
-          'Bus: All nodes share a single backbone cable (cheap, but backbone break stops all).',
-          'Star: All nodes connect to a central hub/switch (easy troubleshooting; central switch is single point of failure).',
-          'Ring: Nodes form a closed loop passing data in one direction.',
-          'Mesh: Every node connects to multiple/all other nodes (highest fault tolerance, costly cabling).',
+          'Bus Topology: All nodes share one central backbone cable (cheap, but a backbone break halts the whole network).',
+          'Star Topology: Every node connects to a central switch/hub (easy fault isolation; central switch is single point of failure).',
+          'Ring Topology: Nodes connect in a closed loop passing tokens/frames around.',
+          'Mesh Topology: Multiple redundant point-to-point links connect nodes (highest reliability, highest cabling cost).',
         ],
       },
     ],
-    diagramIds: ['network-topologies'],
+    diagramIds: ['transmission-modes', 'network-topologies'],
     analogy:
       'Transmission modes are like roads: Simplex is a one-way street, Half-Duplex is a narrow one-lane bridge where cars take turns, and Full-Duplex is a two-lane highway.',
-    examQuestions: [
-      {
-        question: 'Compare Simplex, Half-Duplex, and Full-Duplex transmission modes with examples.',
-        answer:
-          'Simplex sends data in one direction only (TV broadcast); Half-Duplex sends both ways but one at a time (walkie-talkie); Full-Duplex sends and receives simultaneously (telephone call).',
-      },
-      {
-        question: 'Compare LAN, MAN, and WAN.',
-        answer:
-          'LAN covers a single building/campus at very high speed; MAN covers a city; WAN spans countries/continents (e.g., the Internet).',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -142,13 +120,13 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 7 (Networking Basics, Wireless Networks)',
       ],
       internalSubtopics: [
-        'Data Transmission Modes (Simplex, Half-Duplex, Full-Duplex)',
-        'Serial vs Parallel & Synchronous vs Asynchronous Transmission',
-        'Guided vs Unguided Transmission Media (Twisted Pair, Coaxial, Fiber Optic; Radio, Microwave, Satellite)',
-        'Types of Networks (PAN, LAN, MAN, WAN) & Network Topologies (Bus, Star, Ring, Mesh, Tree)',
+        'Simplex, Half-Duplex & Full-Duplex Modes',
+        'Guided & Unguided Media',
+        'PAN, LAN, MAN & WAN',
+        'Network Topologies',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Simplex/Half-Duplex/Full-Duplex diagram, LAN/MAN/WAN comparison, and topology diagrams in Balagurusamy Ch. 14.',
+      diagramTableNotes: 'Transmission modes & network topologies diagrams.',
       needsExternalResearch: true,
       externalResearchScope: 'Simplex, Half-Duplex, and Full-Duplex definitions and PAN classification.',
     },
@@ -161,56 +139,62 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'Internet Protocols',
     contentStatus: 'populated',
     definition:
-      'A network protocol is a formal set of rules and formats that governs how devices format, address, transmit, route, and verify data packets over a network.',
+      'A network protocol is a standardized set of rules governing packet format, addressing, routing, error checking, and delivery timing so heterogeneous computers can communicate reliably over the Internet.',
     internalSubtopics: [
       {
-        title: 'TCP/IP Core Suite',
-        explanation: 'The backbone protocol suite of the Internet:',
-        points: [
-          'IP (Internet Protocol): Assigns IP addresses and routes packets across networks (IPv4 = 32-bit, IPv6 = 128-bit).',
-          'TCP (Transmission Control Protocol): Connection-oriented, reliable delivery that breaks data into packets, numbers them, and retransmits lost packets.',
-          'UDP (User Datagram Protocol): Connectionless, lightweight, fast delivery without guaranteed order (used in live video, gaming, VoIP).',
-        ],
+        title: '1. IP (Internet Protocol — IPv4 & IPv6)',
+        explanation:
+          'IP operates at the Network layer to give every connected device a unique logical address and route packets across intermediate routers toward their destination. IPv4 uses 32-bit addresses (e.g., 192.168.1.1, ~4.3 billion addresses), while IPv6 uses 128-bit hexadecimal addresses to support billions of modern devices and IoT.',
       },
       {
-        title: 'Web, File Transfer & Email Protocols',
-        explanation: 'Application-layer protocols handle specific user services:',
-        points: [
-          'HTTP / HTTPS: Transfers web pages between browser and server; HTTPS adds TLS encryption for security.',
-          'FTP / SFTP: Transfers files between client and remote server.',
-          'SMTP (Simple Mail Transfer Protocol): Sends/pushes outgoing email from client to server and between servers.',
-          'POP3 & IMAP: Retrieve incoming emails—POP3 downloads and often removes from server; IMAP syncs folders across devices.',
-        ],
+        title: '2. TCP (Transmission Control Protocol)',
+        explanation:
+          'TCP is a connection-oriented Transport-layer protocol that establishes a three-way handshake, breaks messages into numbered segments, checks for errors, and retransmits lost packets so data arrives complete and in exact order. Used by web browsing, email, and file transfers.',
+      },
+      {
+        title: '3. UDP (User Datagram Protocol)',
+        explanation:
+          'UDP is a connectionless, lightweight Transport-layer protocol that sends datagrams immediately without handshakes or retransmission. Because it has minimal delay, UDP is preferred for live video calls, online gaming, and DNS lookups.',
+      },
+      {
+        title: '4. HTTP & HTTPS (Web Transfer)',
+        explanation:
+          'HTTP (Hypertext Transfer Protocol) defines how web browsers request pages (GET, POST) from web servers. HTTPS wraps HTTP inside TLS/SSL encryption so passwords, banking details, and messages cannot be eavesdropped or tampered with in transit.',
+      },
+      {
+        title: '5. FTP & SFTP (File Transfer)',
+        explanation:
+          'FTP (File Transfer Protocol) transfers files between a client and remote server over separate control and data connections. SFTP (SSH File Transfer Protocol) encrypts both commands and file contents.',
+      },
+      {
+        title: '6. Email Protocols: SMTP, POP3 & IMAP',
+        explanation:
+          'SMTP (Simple Mail Transfer Protocol) pushes outgoing mail from your mail app to the mail server and between servers. POP3 (Post Office Protocol v3) downloads incoming mail to one device (often deleting server copies), whereas IMAP (Internet Message Access Protocol) keeps emails synced on the server across phone, tablet, and laptop.',
+      },
+      {
+        title: '7. DNS & DHCP (Addressing Support)',
+        explanation:
+          'DNS (Domain Name System) resolves human-readable names like wikipedia.org into IP addresses. DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses, subnet masks, and gateways when a device joins a Wi-Fi or LAN network.',
       },
     ],
     tables: [
       {
-        caption: 'Common Internet Protocols Summary',
-        headers: ['Protocol', 'Full Form', 'Primary Purpose'],
+        caption: 'Summary of Important Internet Protocols',
+        headers: ['Protocol', 'Full Form', 'Layer / Purpose'],
         rows: [
-          ['TCP', 'Transmission Control Protocol', 'Reliable, ordered packet delivery'],
-          ['IP', 'Internet Protocol', 'Logical addressing and packet routing'],
-          ['HTTP / HTTPS', 'Hypertext Transfer Protocol (Secure)', 'Web page loading (HTTPS encrypts traffic)'],
-          ['FTP', 'File Transfer Protocol', 'Uploading and downloading files'],
-          ['SMTP', 'Simple Mail Transfer Protocol', 'Sending outgoing emails'],
-          ['POP3 / IMAP', 'Post Office Protocol / Internet Message Access', 'Receiving and syncing emails'],
+          ['IP (v4/v6)', 'Internet Protocol', 'Logical addressing & packet routing'],
+          ['TCP', 'Transmission Control Protocol', 'Reliable, ordered connection-oriented delivery'],
+          ['UDP', 'User Datagram Protocol', 'Fast, connectionless low-latency delivery'],
+          ['HTTP / HTTPS', 'Hypertext Transfer Protocol (Secure)', 'Web page loading; HTTPS adds TLS encryption'],
+          ['FTP / SFTP', 'File Transfer Protocol (SSH)', 'Uploading and downloading files'],
+          ['SMTP', 'Simple Mail Transfer Protocol', 'Sending outgoing email'],
+          ['POP3 / IMAP', 'Post Office / Internet Message Access', 'Receiving and syncing incoming email'],
+          ['DNS / DHCP', 'Domain Name System / Dynamic Host Config', 'Name-to-IP lookup / automatic IP assignment'],
         ],
       },
     ],
     analogy:
       'Internet protocols are like postal rules: you write the recipient’s address in a fixed format (IP), use registered mail with a signature for important packages (TCP), and follow standard customs.',
-    examQuestions: [
-      {
-        question: 'Differentiate between TCP and UDP.',
-        answer:
-          'TCP is connection-oriented and guarantees reliable, ordered delivery via acknowledgments (used for web/email), whereas UDP is connectionless and faster without retransmission (used for live streaming and gaming).',
-      },
-      {
-        question: 'What is the difference between SMTP and POP3/IMAP?',
-        answer:
-          'SMTP is used to send outgoing emails, while POP3 and IMAP are used to receive/read incoming emails from a mail server.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -221,13 +205,13 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 8–9 (TCP/IP, HTTP, Email Protocols)',
       ],
       internalSubtopics: [
-        'Meaning & Role of Network Protocols',
-        'TCP/IP Suite (TCP vs UDP, IPv4 vs IPv6)',
-        'Web & File Transfer Protocols (HTTP, HTTPS, FTP, SFTP)',
-        'Email & Remote Access Protocols (SMTP, POP3, IMAP, DNS, DHCP, SSH/Telnet)',
+        'IP, TCP & UDP',
+        'HTTP / HTTPS & FTP / SFTP',
+        'SMTP, POP3 & IMAP',
+        'DNS & DHCP',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Protocol summary table (Port, Layer, Function).',
+      diagramTableNotes: 'Protocol summary table.',
       needsExternalResearch: false,
     },
   },
@@ -239,43 +223,31 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'Internet Applications and Computer Ethics',
     contentStatus: 'populated',
     definition:
-      'Internet applications provide everyday communication, learning, and commercial services online, while Computer Ethics establishes moral principles for responsible, legal, and respectful use of technology.',
+      'Internet applications deliver communication, research, education, banking, and entertainment services over the global network, while Computer Ethics defines the moral rules and legal responsibilities governing safe, honest digital behavior.',
     internalSubtopics: [
       {
-        title: 'Major Internet Applications',
-        explanation: 'Widely used services built over the Internet:',
+        title: '1. Major Internet Applications',
+        explanation: 'Everyday services built atop Internet protocols include:',
         points: [
-          'Communication: Email, Instant Messaging, VoIP, and Video Conferencing (Zoom, Meet).',
-          'Information & Education: Search Engines, Online Encyclopedias, MOOCs, and E-Learning portals.',
-          'Finance & Governance: Internet Banking, UPI payments, E-Commerce, and e-Governance portals.',
-          'Collaboration & Media: Cloud drives, social networks, and streaming platforms.',
+          'Communication & Collaboration: Email, Instant Messaging, VoIP, Video Conferencing, and shared cloud documents.',
+          'Information Retrieval & Education: Search engines, digital libraries, MOOCs, and LMS portals.',
+          'Commerce & Governance: Online banking, UPI/digital payments, E-Commerce, and e-Governance citizen portals.',
+          'Media & Cloud: Video streaming, podcasts, and online backup drives.',
         ],
       },
       {
-        title: 'Computer Ethics & Cybercrimes',
-        explanation: 'Ethical computing protects privacy, intellectual property, and digital safety:',
-        points: [
-          'Privacy & Data Protection: Do not snoop on others’ files, accounts, or personal data.',
-          'Intellectual Property & Plagiarism: Respect software licenses and copyrights; avoid software piracy and copying work without credit.',
-          'Netiquette: Communicate respectfully online; avoid spam, harassment, and misinformation.',
-          'Cybercrime Awareness: Protect against Phishing (fake login/bank links), Malware (viruses, ransomware), and unauthorized Hacking using strong passwords and 2FA.',
-        ],
+        title: '2. Core Principles of Computer Ethics',
+        explanation:
+          'Ethical computing requires respecting user Privacy (never accessing others’ personal data or files), honoring Intellectual Property & Copyright (avoiding software piracy and academic plagiarism by citing sources), and practicing Netiquette (communicating respectfully without spam or cyberbullying).',
+      },
+      {
+        title: '3. Common Cybercrimes & Safe Practices',
+        explanation:
+          'Threats include Phishing (fake emails/websites stealing passwords or bank OTPs), Malware (viruses, trojans, ransomware locking files), and Unauthorized Hacking. Users stay safe by enabling Two-Factor Authentication (2FA), keeping software updated, using strong unique passwords, and verifying HTTPS.',
       },
     ],
     analogy:
       'Computer ethics is like traffic rules and manners on the highway—everyone shares the same digital road, so respecting privacy and copyright keeps everyone safe.',
-    examQuestions: [
-      {
-        question: 'What is Computer Ethics? List four key ethical rules.',
-        answer:
-          'Computer Ethics refers to moral principles guiding responsible computer use: (1) Respect others’ privacy, (2) Do not commit software piracy or plagiarism, (3) Do not spread malware or spam, and (4) Do not access unauthorized systems.',
-      },
-      {
-        question: 'What is Phishing?',
-        answer:
-          'Phishing is a cybercrime where attackers send deceptive emails or fake website links pretending to be a trusted bank or company to steal passwords or financial details.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Fundamentals of Computers (Balagurusamy)',
@@ -287,12 +259,12 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 8–9 & Ethical Issues sections (Spam, Privacy, Software Ownership)',
       ],
       internalSubtopics: [
-        'Major Internet Applications (Email, Search Engines, Video Conferencing, E-Learning, E-Banking, Social Media, Cloud Storage)',
-        'Computer & Cyber Ethics (Privacy, Intellectual Property, Copyright, Plagiarism, Netiquette)',
-        'Cybercrimes & Security Awareness (Phishing, Malware, Hacking, Digital Footprints)',
+        'Major Internet Applications',
+        'Computer Ethics Principles',
+        'Cybercrimes & Security Practices',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Internet applications & ethics principles summary table.',
+      diagramTableNotes: 'Internet applications & ethics summary.',
       needsExternalResearch: true,
       externalResearchScope: 'Structured Computer Ethics principles and cybercrime classifications.',
     },
@@ -305,47 +277,32 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'E-Commerce and Electronic Data Interchange (EDI)',
     contentStatus: 'populated',
     definition:
-      'E-Commerce (Electronic Commerce) is buying, selling, and paying for goods or services over electronic networks like the Internet, while Electronic Data Interchange (EDI) is the standardized computer-to-computer exchange of business documents (such as purchase orders and invoices) without human intervention.',
+      'E-Commerce (Electronic Commerce) is the buying, selling, and settlement of goods, services, or digital products over the Internet. Electronic Data Interchange (EDI) is the standardized computer-to-computer exchange of structured business documents (purchase orders, invoices, shipping notices) without human re-typing.',
     internalSubtopics: [
       {
-        title: 'E-Commerce Business Models',
-        explanation: 'Transactions are grouped by who buys and who sells:',
+        title: '1. E-Commerce Business Models',
+        explanation: 'Transactions are classified by the participating parties:',
         points: [
-          'B2B (Business-to-Business): Companies selling to other companies (e.g., wholesalers supplying retailers).',
-          'B2C (Business-to-Consumer): Businesses selling directly to end customers (e.g., Amazon, Flipkart).',
-          'C2C (Consumer-to-Consumer): Individuals selling to other individuals via a platform (e.g., OLX, eBay).',
-          'C2B (Consumer-to-Business): Individuals offering services/products to businesses (e.g., freelance portals, stock photos).',
+          'B2B (Business-to-Business): Companies trading bulk supplies or software with other businesses (e.g., wholesalers to retailers).',
+          'B2C (Business-to-Consumer): Businesses selling directly to end consumers through online storefronts (e.g., Amazon, Flipkart).',
+          'C2C (Consumer-to-Consumer): Individuals buying from and selling to other individuals via marketplaces (e.g., OLX, eBay).',
+          'C2B (Consumer-to-Business): Individuals offering freelance services, reviews, or stock media to companies.',
         ],
       },
       {
-        title: 'Electronic Data Interchange (EDI)',
+        title: '2. Advantages & Limitations of E-Commerce',
         explanation:
-          'EDI replaces paper mail and fax between trading partners with structured electronic messages following standards like ANSI X12 or UN/EDIFACT:',
-        points: [
-          'Working: Sender’s ERP exports a purchase order → EDI translator converts it to standard format → sent over network → receiver’s translator imports it directly into their billing/inventory system.',
-          'Benefits: Eliminates manual re-typing errors, speeds up order cycles from days to seconds, and lowers paper/postage costs.',
-        ],
+          'Advantages include 24×7 global availability, lower store-rent overhead, wider product selection, and instant digital payments (UPI, cards, wallets). Limitations include lack of physical product inspection, shipping delays, and cybersecurity/fraud risks.',
+      },
+      {
+        title: '3. Electronic Data Interchange (EDI): Working & Benefits',
+        explanation:
+          'EDI follows international message standards such as ANSI X12 and UN/EDIFACT. The buyer’s ERP exports an order → an EDI translator converts it into standard structured segments → sent securely over a network → the supplier’s EDI translator imports it directly into billing and warehouse systems. EDI eliminates paper/postage costs, stops manual data-entry errors, and speeds up order fulfillment from days to seconds.',
       },
     ],
-    characteristicsOrFunctions: [
-      '24×7 global storefront availability without physical geographic limits.',
-      'Lower operational overhead compared to brick-and-mortar stores.',
-      'Instant digital payments (UPI, credit/debit cards, net banking, wallets).',
-    ],
+    diagramIds: ['ecommerce-edi'],
     analogy:
       'E-Commerce is like an online shopping mall open 24 hours a day, while EDI is like two factories’ computers speaking a shared form language so orders enter the warehouse automatically without paper.',
-    examQuestions: [
-      {
-        question: 'Explain B2B, B2C, C2C, and C2B models of E-Commerce with examples.',
-        answer:
-          'B2B: Business to Business (Alibaba/wholesale); B2C: Business to Consumer (Amazon/Flipkart); C2C: Consumer to Consumer (OLX/eBay); C2B: Consumer to Business (freelancers selling services to companies).',
-      },
-      {
-        question: 'What is EDI and what are its main advantages?',
-        answer:
-          'EDI (Electronic Data Interchange) is the standardized computer-to-computer exchange of business documents like invoices and purchase orders. It reduces paper cost, speeds up transactions, and eliminates manual data-entry errors.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Introduction to Computers (Peter Norton, 6th Ed.)',
@@ -357,12 +314,12 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
         'Balagurusamy PDF p. 383 (EDI reference)',
       ],
       internalSubtopics: [
-        'Definition, Advantages & Limitations of E-Commerce',
-        'E-Commerce Business Models (B2B, B2C, C2C, C2B) & Digital Payment Systems',
-        'Electronic Data Interchange (EDI): Meaning, Working, Standards (ANSI X12 / EDIFACT) & Benefits',
+        'E-Commerce Business Models',
+        'Advantages & Limitations',
+        'EDI Working & Benefits',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'E-Commerce models comparison table and EDI workflow diagram.',
+      diagramTableNotes: 'EDI workflow diagram.',
       needsExternalResearch: true,
       externalResearchScope: 'Detailed B2B/B2C/C2C/C2B taxonomy and EDI document exchange workflow.',
     },
@@ -375,43 +332,37 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'Smart Cards and Mobile Communication',
     contentStatus: 'populated',
     definition:
-      'A Smart Card is a pocket-sized plastic card embedded with a microchip (memory or microprocessor) that securely stores and processes data, while Mobile Communication enables wireless voice and data exchange across portable devices using cellular radio networks.',
+      'A Smart Card is a pocket-sized plastic card containing an embedded integrated circuit (microprocessor or secure memory chip) to store and process encrypted data, while Mobile Communication enables wireless voice and packet data exchange across portable devices using cellular radio towers.',
     internalSubtopics: [
       {
-        title: 'Smart Cards: Types & Applications',
-        explanation: 'Smart cards are far more secure than old magnetic-stripe cards:',
+        title: '1. Smart Cards: Structure & Types',
+        explanation: 'Smart cards provide tamper-resistant cryptographic security far superior to magnetic stripes:',
         points: [
-          'Contact Smart Cards: Feature gold metal contact pads that touch a card reader (e.g., EMV chip debit/credit cards, phone SIM cards).',
-          'Contactless Smart Cards: Communicate wirelessly via RFID/NFC when tapped near a reader (e.g., Metro travel cards, tap-to-pay cards).',
-          'Applications: Banking/ATM security, mobile SIM authentication, public transit passes, e-Passports, and campus ID cards.',
+          'Contact Smart Cards: Feature gold-plated electrical pads that physically touch a card reader (e.g., SIM cards, EMV chip bank cards).',
+          'Contactless Smart Cards: Contain an internal loop antenna using RFID / NFC radio waves when tapped near a terminal (e.g., Metro transit cards, tap-to-pay cards).',
+          'Hybrid / Dual-Interface Cards: Support both physical contact and wireless tap.',
         ],
       },
       {
-        title: 'Mobile Communication & Cellular Generations (1G–5G)',
-        explanation: 'Cellular networks divide regions into geographic "cells," each served by a base station tower, handing off calls seamlessly as users move:',
+        title: '2. Applications of Smart Cards',
+        explanation:
+          'Used in mobile subscriber authentication (SIM), banking/ATM EMV payments, public transit passes, e-Passports, healthcare smart IDs, and secure building access.',
+      },
+      {
+        title: '3. Mobile Communication & Cellular Evolution (1G to 5G)',
+        explanation:
+          'Cellular networks divide coverage areas into hexagonal "cells," each served by a base station tower, seamlessly handing off calls as users move:',
         points: [
-          '1G: Analog voice calls only.',
-          '2G (GSM/CDMA): Digital voice, SMS text messaging, and basic encryption.',
-          '3G: Mobile broadband internet and video calling.',
-          '4G (LTE): High-speed IP-based mobile broadband and HD streaming.',
-          '5G: Ultra-low latency (~1 ms), gigabit speeds, and massive IoT device density.',
+          '1G (Analog): Analog voice calls only, poor security.',
+          '2G (GSM / CDMA): Digital voice, SMS text messaging, and encryption.',
+          '3G (UMTS / HSPA): Mobile Internet browsing and video calling.',
+          '4G (LTE): All-IP high-speed mobile broadband and HD video streaming.',
+          '5G: Multi-gigabit throughput, ultra-low latency (~1 ms), and massive IoT device connectivity.',
         ],
       },
     ],
     analogy:
       'A Smart Card is like a tiny locked mini-computer in your wallet, while a cellular mobile network is like passing a baton smoothly from one radio tower to the next as you travel.',
-    examQuestions: [
-      {
-        question: 'Differentiate between Contact and Contactless Smart Cards.',
-        answer:
-          'Contact smart cards require physical insertion into a reader so metal pads touch (e.g., SIM cards), whereas contactless smart cards use built-in RFID/NFC antennas to exchange data wirelessly when tapped (e.g., metro cards).',
-      },
-      {
-        question: 'Summarize the evolution from 1G to 5G mobile networks.',
-        answer:
-          '1G introduced analog voice; 2G brought digital voice and SMS; 3G enabled mobile internet; 4G LTE delivered high-speed HD broadband; 5G provides multi-gigabit speeds, ultra-low latency, and IoT support.',
-      },
-    ],
     resourceMapping: {
       primarySources: [
         'Introduction to Computers (Peter Norton, 6th Ed.)',
@@ -421,12 +372,11 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
         'Peter Norton Ch. 5 (Lesson 5A: Smart Cards, book pp. 180–181) & Ch. 9 (Lesson 9A: Wireless WAN/WLAN)',
       ],
       internalSubtopics: [
-        'Smart Cards: Definition, Structure (Microprocessor / Memory Chip) & Types (Contact, Contactless/RFID/NFC, Hybrid)',
-        'Applications of Smart Cards (SIM cards, EMV Bank Cards, Metro/Transit, National ID)',
-        'Mobile Communication Fundamentals (Cellular Architecture, 1G to 5G Evolution, GSM/CDMA/LTE, Bluetooth, Wi-Fi)',
+        'Smart Card Types & Applications',
+        'Cellular Architecture & 1G–5G Evolution',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'Smart Card types table and 1G–5G mobile evolution table.',
+      diagramTableNotes: 'Smart Card types & 1G–5G evolution.',
       needsExternalResearch: true,
       externalResearchScope: 'Contact vs Contactless Smart Cards and 1G–5G cellular generation details.',
     },
@@ -439,56 +389,53 @@ export const IT_SECTION_C_TOPICS: ITTopic[] = [
     title: 'Internet Protocol TV (IPTV)',
     contentStatus: 'populated',
     definition:
-      'Internet Protocol Television (IPTV) is the delivery of television channels and video content over managed IP-based broadband networks instead of traditional terrestrial radio, satellite dish, or coaxial cable broadcasts.',
-    workingPrinciple:
-      '1. Content Acquisition & Encoding: Live TV or stored movies are compressed (e.g., H.264/H.265) and split into IP data packets at the Head-End.\n2. IP Delivery: Packets travel over a dedicated high-speed IP network using Multicast (for live channels shared by many viewers) or Unicast (for private on-demand streams).\n3. Reception: A Set-Top Box (STB) or Smart TV app decodes the IP packets back into video and audio.',
-    classificationsOrTypes: [
+      'Internet Protocol Television (IPTV) is the delivery of television programming and video services over managed IP-based broadband networks rather than traditional over-the-air radio, satellite dish, or coaxial cable broadcasts.',
+    internalSubtopics: [
       {
-        name: 'Live Television (Multicast)',
-        description: 'Streams real-time TV channels simultaneously to subscribers just like live cable TV.',
+        title: '1. IPTV Architecture & Working',
+        explanation:
+          'Video feeds from broadcasters or studios are compressed (H.264/H.265) and packetized into IP packets at the Head-End. Packets travel through the provider’s managed IP Core/CDN to the subscriber’s Set-Top Box (STB) or Smart TV, which decodes them for display. Live channels use IP Multicast (one stream shared efficiently), while on-demand movies use IP Unicast.',
       },
       {
-        name: 'Time-Shifted TV (Catch-Up)',
-        description: 'Allows viewers to pause, rewind, or replay shows broadcast hours or days earlier.',
+        title: '2. Three Core IPTV Services',
+        explanation: 'IPTV supports interactive viewing beyond passive broadcasting:',
+        points: [
+          'Live Television (Multicast): Real-time broadcast TV channels delivered over IP.',
+          'Time-Shifted TV (Catch-Up): Allows pausing, rewinding live TV, or replaying shows aired earlier.',
+          'Video on Demand (VoD): Lets viewers browse a catalog and stream any movie or series instantly via Unicast.',
+        ],
       },
       {
-        name: 'Video on Demand (VoD)',
-        description: 'Lets users browse a catalog and stream any movie or series immediately using Unicast.',
+        title: '3. Advantages & Limitations',
+        explanation:
+          'Advantages include two-way interactivity, crisp HD/4K quality, and sending only the requested channel instead of wasting bandwidth on every channel. Limitations include strict dependence on stable broadband bandwidth and potential buffering during congestion.',
       },
     ],
     tables: [
       {
-        caption: 'IPTV vs Traditional Cable/Satellite TV',
+        caption: 'IPTV vs Traditional Cable / Satellite TV',
         headers: ['Basis', 'IPTV', 'Traditional Cable / Satellite'],
         rows: [
-          ['Delivery medium', 'Packet-switched IP broadband network', 'Broadcast RF over coaxial cable or satellite dish'],
-          ['Communication', 'Two-way interactive (supports VoD, pause)', 'Mostly one-way broadcast'],
-          ['Bandwidth usage', 'Sends only the channel you are watching', 'Broadcasts all channels simultaneously'],
+          ['Delivery Technology', 'Packet-switched managed IP broadband', 'Broadcast RF over coax cable or satellite dish'],
+          ['Interactivity', 'Two-way interactive (VoD, pause, rewind)', 'Mostly one-way passive broadcast'],
+          ['Bandwidth Efficiency', 'Streams only the currently watched channel', 'Broadcasts all channels simultaneously'],
         ],
       },
     ],
     analogy:
       'Traditional TV is like a radio station broadcasting every song to everyone at once, while IPTV is like ordering only the exact show you want delivered straight to your door.',
-    examQuestions: [
-      {
-        question: 'Explain the three main services offered by IPTV.',
-        answer:
-          '(1) Live TV (real-time multicast channels), (2) Time-Shifted TV (pause, rewind, or catch up on missed broadcasts), and (3) Video on Demand / VoD (streaming movies/shows anytime from a library).',
-      },
-    ],
     resourceMapping: {
       primarySources: ['External Educational Reference (Gap Fill)'],
       relevantChaptersAndPages: [
         'Not covered in Balagurusamy or Peter Norton 6th Ed.; requires standard educational reference.',
       ],
       internalSubtopics: [
-        'Definition & Working Principle of IPTV (Packet-Switched IP Delivery vs Broadcast/Cable)',
-        'IPTV Architecture (Content Source, Head-End, IP Core/CDN, Set-Top Box / Smart TV)',
-        'IPTV Services (Live TV, Time-Shifted TV, Video on Demand / VoD)',
-        'IPTV vs Traditional Cable/Satellite TV & Advantages/Challenges',
+        'IPTV Architecture & Working',
+        'Live TV, Time-Shifted TV & VoD',
+        'IPTV vs Traditional TV',
       ],
       diagramsOrTablesAvailable: true,
-      diagramTableNotes: 'IPTV architecture block diagram and IPTV vs Cable/OTT comparison.',
+      diagramTableNotes: 'IPTV vs Cable/Satellite comparison table.',
       needsExternalResearch: true,
       externalResearchScope: 'Complete topic material: IPTV architecture, unicast/multicast streaming, VoD, and comparison with traditional TV.',
     },

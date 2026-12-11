@@ -4,10 +4,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Circle,
+  Layers,
   Lightbulb,
 } from 'lucide-react';
 import { IT_SECTIONS } from '../data/syllabus';
@@ -19,15 +19,14 @@ export function ITTopicPage() {
   const { topicId } = useParams<{ topicId: string }>();
   const navigate = useNavigate();
   const topic = topicId ? getITTopicById(topicId) : undefined;
-  const [openQuestionIdx, setOpenQuestionIdx] = useState<Record<number, boolean>>(
-    {}
-  );
+  // 'all' shows every subtopic in textbook sequence; a number focuses on one subtopic independently
+  const [activeSubtopic, setActiveSubtopic] = useState<'all' | number>('all');
 
   const { isITTopicCompleted, markITTopicCompleted, toggleITTopicCompletion } =
     useProgress();
 
   useEffect(() => {
-    setOpenQuestionIdx({});
+    setActiveSubtopic('all');
   }, [topicId]);
 
   if (!topic) {
@@ -44,6 +43,7 @@ export function ITTopicPage() {
       : undefined;
 
   const completed = isITTopicCompleted(topic.id);
+  const subtopics = topic.internalSubtopics ?? [];
 
   const handleNextTopic = () => {
     if (!nextTopic) return;
@@ -51,9 +51,10 @@ export function ITTopicPage() {
     navigate(`/it/topic/${nextTopic.id}`);
   };
 
-  const toggleQuestion = (idx: number) => {
-    setOpenQuestionIdx((prev) => ({ ...prev, [idx]: !prev[idx] }));
-  };
+  const visibleSubtopics =
+    activeSubtopic === 'all'
+      ? subtopics
+      : subtopics.slice(activeSubtopic, activeSubtopic + 1);
 
   return (
     <motion.article
@@ -61,7 +62,7 @@ export function ITTopicPage() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
-      className="space-y-6"
+      className="space-y-7"
     >
       <nav aria-label="Breadcrumb" className="text-xs text-[#9BA3AB]">
         <ol className="flex flex-wrap items-center gap-2">
@@ -95,12 +96,16 @@ export function ITTopicPage() {
       </nav>
 
       {/* Topic Heading & Completion Toggle */}
-      <header className="flex flex-col gap-4 rounded-lg border border-white/10 bg-[#14181C] p-6 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1.5">
-          <div className="font-mono text-xs font-semibold text-[#B5F36A]">
-            {section?.label} · Topic {topic.order} of {IT_TOPICS.length}
+      <header className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#12161A] p-6 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#B5F36A]">
+            <span>{section?.label}</span>
+            <span className="text-[#9BA3AB]">·</span>
+            <span>
+              Topic {topic.order} of {IT_TOPICS.length}
+            </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#F5F6F7]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F5F6F7] sm:text-[26px]">
             {topic.title}
           </h1>
         </div>
@@ -108,7 +113,7 @@ export function ITTopicPage() {
         <button
           type="button"
           onClick={() => toggleITTopicCompletion(topic.id)}
-          className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors ${
+          className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
             completed
               ? 'border-[#B5F36A]/40 bg-[#B5F36A]/15 text-[#B5F36A]'
               : 'border-white/15 bg-[#1B2025] text-[#F5F6F7] hover:bg-white/10'
@@ -128,19 +133,23 @@ export function ITTopicPage() {
         </button>
       </header>
 
-      {/* Definition & Main Explanation */}
+      {/* Definition & Main Explanation (Editorial Textbook Layout) */}
       {(topic.definition || topic.explanation) && (
-        <section className="space-y-3 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            Overview &amp; Explanation
-          </h2>
+        <section className="space-y-4">
           {topic.definition && (
-            <p className="text-sm font-medium leading-relaxed text-[#F5F6F7]">
-              {topic.definition}
-            </p>
+            <div className="rounded-xl border-l-2 border-[#B5F36A] bg-[#12161A] px-5 py-4">
+              <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B5F36A]">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Definition</span>
+              </div>
+              <p className="text-[15px] leading-relaxed text-[#F5F6F7]">
+                {topic.definition}
+              </p>
+            </div>
           )}
+
           {topic.explanation && (
-            <div className="space-y-3 text-sm leading-relaxed text-[#F5F6F7]">
+            <div className="space-y-3 px-1 text-[15px] leading-relaxed text-[#D8DDE2]">
               {topic.explanation.split('\n\n').map((para, idx) => (
                 <p key={idx} className="whitespace-pre-line">
                   {para}
@@ -151,136 +160,106 @@ export function ITTopicPage() {
         </section>
       )}
 
-      {/* Working Principle */}
-      {topic.workingPrinciple && (
-        <section className="space-y-2 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-            Working Principle
-          </h2>
-          <p className="whitespace-pre-line text-sm leading-relaxed text-[#F5F6F7]">
-            {topic.workingPrinciple}
-          </p>
-        </section>
-      )}
-
-      {/* Internal Subtopics */}
-      {topic.internalSubtopics && topic.internalSubtopics.length > 0 && (
-        <section className="space-y-4 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#B5F36A]">
-            Key Subtopics
-          </h2>
-          <div className="space-y-4">
-            {topic.internalSubtopics.map((sub, idx) => (
-              <div
-                key={idx}
-                className="space-y-2 rounded-md border border-white/10 bg-[#1B2025]/60 p-4"
-              >
-                <h3 className="text-sm font-bold text-[#F5F6F7]">{sub.title}</h3>
-                <p className="text-xs leading-relaxed text-[#F5F6F7]">
-                  {sub.explanation}
-                </p>
-                {sub.points && sub.points.length > 0 && (
-                  <ul className="space-y-1 pt-1 text-xs leading-relaxed text-[#9BA3AB]">
-                    {sub.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex gap-2">
-                        <span className="text-[#B5F36A]">•</span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Classifications / Types */}
-      {topic.classificationsOrTypes && topic.classificationsOrTypes.length > 0 && (
-        <section className="space-y-3 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            Types &amp; Classifications
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {topic.classificationsOrTypes.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-md border border-white/10 bg-[#1B2025]/50 p-3.5"
-              >
-                <div className="text-xs font-bold text-[#B5F36A]">
-                  {item.name}
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#F5F6F7]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Characteristics / Functions & Applications */}
-      {((topic.characteristicsOrFunctions &&
-        topic.characteristicsOrFunctions.length > 0) ||
-        (topic.applications && topic.applications.length > 0)) && (
-        <section className="grid gap-4 sm:grid-cols-2">
-          {topic.characteristicsOrFunctions &&
-            topic.characteristicsOrFunctions.length > 0 && (
-              <div className="space-y-2.5 rounded-lg border border-white/10 bg-[#14181C] p-5">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
-                  Key Characteristics &amp; Functions
-                </h2>
-                <ul className="space-y-1.5 text-xs leading-relaxed text-[#F5F6F7]">
-                  {topic.characteristicsOrFunctions.map((item, idx) => (
-                    <li key={idx} className="flex gap-2">
-                      <span className="text-[#B5F36A]">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-          {topic.applications && topic.applications.length > 0 && (
-            <div className="space-y-2.5 rounded-lg border border-white/10 bg-[#14181C] p-5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
-                Applications
-              </h2>
-              <ul className="space-y-1.5 text-xs leading-relaxed text-[#F5F6F7]">
-                {topic.applications.map((app, idx) => (
-                  <li key={idx} className="flex gap-2">
-                    <span className="text-[#60A5FA]">•</span>
-                    <span>{app}</span>
-                  </li>
-                ))}
-              </ul>
+      {/* Separated, Independently Navigable Internal Subtopics */}
+      {subtopics.length > 0 && (
+        <section className="space-y-4" aria-label="Internal Subtopics">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#B5F36A]">
+              <Layers className="h-4 w-4" />
+              <span>Internal Subtopics ({subtopics.length})</span>
             </div>
-          )}
-        </section>
-      )}
-
-      {/* Formulas */}
-      {topic.formulas && topic.formulas.length > 0 && (
-        <section className="space-y-3 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-            Key Formulas
-          </h2>
-          <div className="space-y-2">
-            {topic.formulas.map((f, idx) => (
-              <div
-                key={idx}
-                className="rounded-md border border-white/10 bg-[#1B2025]/60 p-3 text-xs"
+            {activeSubtopic !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setActiveSubtopic('all')}
+                className="text-xs font-medium text-[#60A5FA] hover:underline"
               >
-                <div className="font-semibold text-[#F5F6F7]">{f.label}</div>
-                <div className="mt-1 font-mono text-[#B5F36A]">
-                  {f.expression}
-                </div>
-                {f.note && (
-                  <div className="mt-1 text-[#9BA3AB]">{f.note}</div>
-                )}
-              </div>
+                Show All Subtopics
+              </button>
+            )}
+          </div>
+
+          {/* Subtopic Navigation Pills */}
+          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Select subtopic">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubtopic === 'all'}
+              onClick={() => setActiveSubtopic('all')}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                activeSubtopic === 'all'
+                  ? 'border-[#B5F36A]/40 bg-[#B5F36A]/15 text-[#B5F36A]'
+                  : 'border-white/10 bg-[#12161A] text-[#9BA3AB] hover:text-[#F5F6F7]'
+              }`}
+            >
+              All ({subtopics.length})
+            </button>
+            {subtopics.map((sub, idx) => (
+              <button
+                key={sub.title}
+                type="button"
+                role="tab"
+                aria-selected={activeSubtopic === idx}
+                onClick={() => setActiveSubtopic(idx)}
+                className={`max-w-full truncate rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  activeSubtopic === idx
+                    ? 'border-[#B5F36A]/40 bg-[#B5F36A]/15 text-[#B5F36A]'
+                    : 'border-white/10 bg-[#12161A] text-[#9BA3AB] hover:text-[#F5F6F7]'
+                }`}
+              >
+                {sub.title}
+              </button>
             ))}
           </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={String(activeSubtopic)}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16 }}
+              className="space-y-4"
+            >
+              {visibleSubtopics.map((sub) => (
+                <div
+                  key={sub.title}
+                  className="space-y-2.5 rounded-xl border border-white/10 bg-[#12161A] p-5"
+                >
+                  <h2 className="text-base font-bold text-[#F5F6F7]">
+                    {sub.title}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-[#D8DDE2]">
+                    {sub.explanation}
+                  </p>
+                  {sub.points && sub.points.length > 0 && (
+                    <ul className="space-y-1.5 border-t border-white/10 pt-3 text-sm leading-relaxed text-[#9BA3AB]">
+                      {sub.points.map((pt, pIdx) => (
+                        <li key={pIdx} className="flex gap-2.5">
+                          <span className="text-[#B5F36A]">•</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+
+              {typeof activeSubtopic === 'number' &&
+                activeSubtopic < subtopics.length - 1 && (
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setActiveSubtopic(activeSubtopic + 1)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#12161A] px-3 py-1.5 text-xs font-medium text-[#B5F36A] hover:bg-white/[0.04]"
+                    >
+                      <span>Next Subtopic</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+            </motion.div>
+          </AnimatePresence>
         </section>
       )}
 
@@ -299,17 +278,17 @@ export function ITTopicPage() {
           {topic.tables.map((table, tIdx) => (
             <div
               key={tIdx}
-              className="space-y-3 rounded-lg border border-white/10 bg-[#14181C] p-5"
+              className="space-y-3 rounded-xl border border-white/10 bg-[#12161A] p-5"
             >
               <div className="text-xs font-semibold uppercase tracking-wider text-[#B5F36A]">
                 {table.caption}
               </div>
-              <div className="overflow-x-auto rounded-md border border-white/10">
+              <div className="overflow-x-auto rounded-lg border border-white/10">
                 <table className="w-full min-w-[440px] border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-white/15 bg-[#1B2025] text-[#B5F36A]">
                       {table.headers.map((h) => (
-                        <th key={h} className="px-3 py-2 font-semibold">
+                        <th key={h} className="px-3.5 py-2.5 font-semibold">
                           {h}
                         </th>
                       ))}
@@ -321,8 +300,10 @@ export function ITTopicPage() {
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className={`px-3 py-2 leading-relaxed ${
-                              cIdx === 0 ? 'font-medium text-[#F5F6F7]' : 'text-[#9BA3AB]'
+                            className={`px-3.5 py-2.5 leading-relaxed ${
+                              cIdx === 0
+                                ? 'font-medium text-[#F5F6F7]'
+                                : 'text-[#9BA3AB]'
                             }`}
                           >
                             {cell}
@@ -340,7 +321,7 @@ export function ITTopicPage() {
 
       {/* Analogy */}
       {topic.analogy && (
-        <section className="rounded-lg border border-[#B5F36A]/25 bg-[#B5F36A]/5 p-5">
+        <section className="rounded-xl border border-[#B5F36A]/25 bg-[#B5F36A]/[0.04] p-5">
           <div className="flex items-start gap-3">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#B5F36A]" />
             <div className="space-y-1">
@@ -355,77 +336,12 @@ export function ITTopicPage() {
         </section>
       )}
 
-      {/* Examples */}
-      {topic.examples && topic.examples.length > 0 && (
-        <section className="space-y-2.5 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
-            Examples
-          </h2>
-          <ul className="space-y-1.5 text-xs leading-relaxed text-[#F5F6F7]">
-            {topic.examples.map((ex, idx) => (
-              <li key={idx} className="flex gap-2">
-                <span className="text-[#B5F36A]">•</span>
-                <span>{ex}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Exam Questions */}
-      {topic.examQuestions && topic.examQuestions.length > 0 && (
-        <section className="space-y-3 rounded-lg border border-white/10 bg-[#14181C] p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#FACC15]">
-            Examination Questions
-          </h2>
-          <div className="space-y-2.5">
-            {topic.examQuestions.map((q, idx) => {
-              const isOpen = !!openQuestionIdx[idx];
-              return (
-                <div
-                  key={idx}
-                  className="rounded-md border border-white/10 bg-[#1B2025]/60 p-4"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleQuestion(idx)}
-                    className="flex w-full items-start justify-between gap-3 text-left"
-                  >
-                    <span className="text-sm font-medium text-[#F5F6F7]">
-                      Q{idx + 1}. {q.question}
-                    </span>
-                    {isOpen ? (
-                      <ChevronUp className="mt-0.5 h-4 w-4 shrink-0 text-[#9BA3AB]" />
-                    ) : (
-                      <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-[#9BA3AB]" />
-                    )}
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.p
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.18 }}
-                        className="mt-3 overflow-hidden border-t border-white/10 pt-3 text-xs leading-relaxed text-[#9BA3AB]"
-                      >
-                        {q.answer}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Prev / Next Navigation */}
+      {/* Prev / Next Topic Navigation */}
       <footer className="flex items-center justify-between gap-3 border-t border-white/10 pt-5">
         {prevTopic ? (
           <Link
             to={`/it/topic/${prevTopic.id}`}
-            className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-[#14181C] px-3.5 py-2 text-xs font-medium text-[#F5F6F7] hover:bg-[#1B2025]"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#12161A] px-3.5 py-2.5 text-xs font-medium text-[#F5F6F7] transition-colors hover:bg-[#1B2025]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span className="max-w-[180px] truncate sm:max-w-xs">
@@ -440,7 +356,7 @@ export function ITTopicPage() {
           <button
             type="button"
             onClick={handleNextTopic}
-            className="inline-flex items-center gap-2 rounded-md bg-[#B5F36A] px-3.5 py-2 text-xs font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#B5F36A] px-4 py-2.5 text-xs font-semibold text-[#0B0D0F] transition-colors hover:bg-[#a5e658]"
           >
             <span className="max-w-[180px] truncate sm:max-w-xs">
               Next Topic: {nextTopic.order}. {nextTopic.title}

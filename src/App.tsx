@@ -13,6 +13,7 @@ import { HomePage } from './pages/HomePage';
 import { ITOverviewPage } from './pages/ITOverviewPage';
 import { ITSectionPage } from './pages/ITSectionPage';
 import { ITTopicPage } from './pages/ITTopicPage';
+import { ITQuestionAnswersPage } from './pages/ITQuestionAnswersPage';
 import { ITPYQPage } from './pages/ITPYQPage';
 
 function ScrollToTop() {
@@ -35,6 +36,7 @@ export function App() {
               <Route path="/it" element={<ITOverviewPage />} />
               <Route path="/it/section/:sectionId" element={<ITSectionPage />} />
               <Route path="/it/topic/:topicId" element={<ITTopicPage />} />
+              <Route path="/it/questions" element={<ITQuestionAnswersPage />} />
               <Route path="/it/pyqs" element={<ITPYQPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
